@@ -28,7 +28,6 @@ import type { MediaTime, AnyTime, AudioContextTime } from '@/helpers';
 import type { Settings as ExtensionSettings } from '@/settings';
 import { ControllerKind } from '@/settings';
 import { SpeedName } from '@/helpers';
-import type TimeSavedTracker from '@/entry-points/content/TimeSavedTracker';
 import {
   setPlaybackRateAndRememberIt,
   setDefaultPlaybackRateAndRememberIt,
@@ -43,7 +42,6 @@ export type ControllerSettings =
   >;
 
 export interface TelemetryRecord {
-  clonePlaybackError?: never,
   unixTime: Time,
   intrinsicTime: MediaTime,
   elementPlaybackActive: boolean,
@@ -67,7 +65,7 @@ export interface TelemetryRecord {
  * Basically a stub.
  */
 export default class Controller {
-  static controllerType = ControllerKind.ALWAYS_SOUNDED;
+  readonly controllerType = ControllerKind.ALWAYS_SOUNDED;
 
   // I'd be glad to make most of these `private` but this makes it harder to specify types in this file. TODO maybe I'm
   // just too bad at TypeScript.
@@ -91,10 +89,6 @@ export default class Controller {
   constructor(
     videoElement: HTMLMediaElement,
     controllerSettings: ControllerSettings,
-    // It's unused in this type of controller for now. Why do we specify it then? It's a hack. See
-    // https://github.com/WofWca/jumpcutter/blob/d58946c0654ccc4adc94d31751f006976be2e9d5/src/content/AllMediaElementsController.ts#L68
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    __onSilenceSkippingSeek: TimeSavedTracker['onSilenceSkippingSeek'],
   ) {
     this.element = videoElement;
     this.settings = controllerSettings;

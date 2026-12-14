@@ -35,10 +35,7 @@ export default function startTrackingLifetimeTimeSaved(
   TimeSavedTracker_: typeof TimeSavedTracker,
   onStop: (callback: () => void) => void,
   onTimeSettings: ConstructorParameters<typeof TimeSavedTracker>[2],
-): {
-  getLifetimeTimeSaved: () => TimeSavedTracker["timeSavedData"];
-  onSilenceSkippingSeek: TimeSavedTracker["onSilenceSkippingSeek"];
-} {
+): () => TimeSavedTracker["timeSavedData"] {
   const TimeSavedTracker = TimeSavedTracker_;
 
   const wrapperAddOnSettingsChangedListener: ConstructorParameters<
@@ -179,12 +176,7 @@ export default function startTrackingLifetimeTimeSaved(
   // Call this only after `onDetach(saveToStorage)`,
   onStopDestroyTracker();
 
-  return {
-    getLifetimeTimeSaved: () =>
-      getLifetimeTimeSaved(timeSavedTracker.timeSavedData),
-    onSilenceSkippingSeek: (...args) =>
-      timeSavedTracker.onSilenceSkippingSeek(...args),
-  };
+  return () => getLifetimeTimeSaved(timeSavedTracker.timeSavedData);
 }
 
 function isSessionTimeSavedSane(

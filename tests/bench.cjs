@@ -1,8 +1,6 @@
-const {moduleFor,confirmRust}=require('./rust-input.cjs');
+const {detectorInput,confirmRust}=require('./rust-input.cjs');
 // Run with Node 24, passing 1 or 2 unpacked extension directories.
 // Measures the bundled processors (without browser scheduling or YouTube).
-const {readFileSync} = require('node:fs');
-const {join} = require('node:path');
 const assert = require('node:assert/strict');
 const soak=process.env.SOAK==='1';
 const rate=48000, frames=128, seconds=4, loops=soak ? 1800 : 90;
@@ -12,12 +10,10 @@ function load(dir) {
     port = {addEventListener(_,fn){this.send=data=>fn({data})},postMessage(m){this.events.push(m)},events:[]};
   }
   const registerProcessor=(name, cls)=>procs[name]=cls;
-  const fused=Number(JSON.parse(readFileSync(join(dir,'manifest.json'))).version.split('.')[3])>=3;
-  const code=['VolumeFilterProcessor','SilenceDetectorProcessor'].map(
-    name=>readFileSync(join(dir,'content',name+'.js'),'utf8')).join('\n');
+  const {code,fused,wasmModule}=detectorInput(dir);
   const setFrame = new Function('AudioWorkletProcessor','registerProcessor','sampleRate',
     'let currentFrame=0;\n'+code+'\nreturn frame=>currentFrame=frame;')(AudioWorkletProcessor,registerProcessor,rate);
-  return {procs, setFrame, fused, wasmModule:moduleFor(dir)};
+  return {procs, setFrame, fused, wasmModule};
 }
 const input=Array.from({length:rate*seconds/frames},(_,i)=>{
   const left=new Float32Array(frames),right=new Float32Array(frames);

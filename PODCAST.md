@@ -1,12 +1,12 @@
-# Build and validation notes
+# Cadence for YouTube™ 2.0.0 — build and validation
 
-This independent Chromium build was modified on 14 December 2026. It is based on [WofWca’s Jump Cutter v1.32.2](https://github.com/WofWca/jumpcutter/tree/v1.32.2) at `a789161717ab7253f6a4b08db3072034fbc001b0`. It includes the translations at `d9939f0e4ab3b5be2383d4548dbc7d9a61c4365a` and the original license and notices. See [COPYING](COPYING) for the AGPL terms.
+Modified on 14 December 2026. This independent Chromium extension is based on [WofWca’s Jump Cutter v1.32.2](https://github.com/WofWca/jumpcutter/tree/v1.32.2) at `a789161717ab7253f6a4b08db3072034fbc001b0`. It includes the translations at `d9939f0e4ab3b5be2383d4548dbc7d9a61c4365a` and the original license and notices. See [COPYING](COPYING) for the GNU AGPL-3.0-or-later terms.
 
 ## Podcast controls
 
-Build `1.32.2.6` has one popup. **Settings** opens a separate tab with saved channels, keyboard shortcuts and the local file player. Upgrading from the old Advanced view restores pause detection from your saved slider position. It keeps your speech speed, channel presets, listening preferences and time saved.
+Cadence has one popup. **Settings** opens a separate tab with saved channels, keyboard shortcuts and the local file player. Version 2.0.0 removes the cloning controller and the stored `advancedMode`, `experimentalControllerType` and `oppositeDayMode` keys. Upgrading from Advanced mode or the cloning controller restores the pause detector from the saved slider position and sets pause speed relative to speech speed. Speech speed, channel presets and time saved are preserved.
 
-This is an unpacked, YouTube-only local build. Its two Rust modules are packaged in JavaScript chunks and run on the device. No service is needed to analyze audio.
+The only permission is `storage`. A static content script runs on `https://www.youtube.com/*`; neither `scripting` nor explicit `host_permissions` are requested. Both Rust modules ship in JavaScript chunks and run on the device.
 
 - The detector computes a rolling level and adaptive noise floor. Once playback is active, it waits about 380 ms at the default setting and accelerates longer gaps at 2.4 times the speech setting. Gentle waits about 500 ms, Tight about 140 ms. Music, breath noises, audience sounds and quiet word onsets can confuse this heuristic. Turning pause shortening off restores the requested rate.
 - When switching rates, the inherited playback controller requests 1.002 for the 1× setting to avoid repeatedly crossing the normal-speed audio path. The displayed time saved from pauses excludes this small adjustment and ordinary speech speed changes.
@@ -17,7 +17,7 @@ This is an unpacked, YouTube-only local build. Its two Rust modules are packaged
 
 ## Rebuild
 
-The release used Node.js 24.19.0, Yarn Classic 1.22.22 and rustc 1.98.0. Translations, the Rust source and both precompiled modules are included. Rebuild the modules with the [Rust target](https://doc.rust-lang.org/rustc/platform-support/wasm32-unknown-unknown.html) or start with the Yarn install command to use the included modules.
+Use Node.js 24 and Yarn Classic. Start with the complete source archive or clone with `--recurse-submodules` to include the translations. To rebuild both modules from Rust, install the [WebAssembly target](https://doc.rust-lang.org/rustc/platform-support/wasm32-unknown-unknown.html) as shown below. To use the packaged modules, start at `yarn install`.
 
 ```sh
 rustup target add wasm32-unknown-unknown
@@ -28,24 +28,34 @@ yarn build:chromium --env noreport
 yarn test
 ```
 
-`yarn test` exercises the built worklets and checks the manifest scope, bundled WebAssembly and referenced assets. The measurements below are from **v5**. To verify that historical release, run `node tests/check-v5.cjs /path/to/unpacked-v5` with its original files. This compares the v5 SHA-256 digests and recalculates the measurements from [saved results](tests/results-v5.json). The PNG icons have editable SVG files and an optional ImageMagick regeneration script in `chores/podcast-icons.sh`.
+Run `yarn test` after bundling. It tests pause detection, gain and volume handling, detector recovery and voice leveling. It also checks the built manifest, referenced assets and bundled WebAssembly in `dist-chromium`. Prior releases are not required for these checks. To regenerate the PNG icons from editable SVGs, use `chores/podcast-icons.sh` with ImageMagick.
 
 ### Regression checks
 
-For comparisons, set `V4` to the extracted previous release. On a machine with an in-place update this must be the backup copy. The local installation directory keeps its old name across updates.
+Use separate, unmodified copies of v4 (`1.32.2.4`), v5 (`1.32.2.5`) and v6 (`1.32.2.6`). For an in-place update, use the backup, not the replaced installation folder. `tests/update.cjs` runs each earlier worker and the 2.0.0 worker in isolated Node contexts with simulated browser storage.
 
 ```sh
 V4=/path/to/unpacked-v4
 node tests/update.cjs "$V4" dist-chromium
 node tests/update.cjs /path/to/unpacked-v5 dist-chromium
+node tests/update.cjs /path/to/unpacked-v6 dist-chromium
+```
+
+Check fresh installs, removal of retired settings, restoration of the pause curve, preserved preferences and counters, restarts and toolbar icons. For optional detector comparisons and leveler timings, run:
+
+```sh
 node tests/rust-equivalence.cjs "$V4" dist-chromium rust/detector.wasm
 SOAK=1 node tests/bench.cjs "$V4" dist-chromium
 node tests/voice-cost.cjs dist-chromium
 ```
 
-The update test runs the bundled background workers in isolated Node contexts with simulated browser storage. It checks a fresh profile, upgrades from both popup modes, preserved preferences, a restart and icon states. The equivalence test compares the TypeScript fallback with Rust across 76,764 audio blocks. The soak test runs two simulated hours at 48 kHz. Each build produced the same 7,199 transitions.
+The equivalence test compares the TypeScript fallback with Rust across 76,764 audio blocks. The soak test runs two simulated hours at 48 kHz.
 
 The optional leveler cost test executes the packaged stereo worklet on repeated four-second signals. It includes copying, mixing and reused output buffers. Nine one-minute batches and one two-hour run follow warmup. Its timings exclude decoding, the rest of the browser and the page. They cannot establish a battery-life improvement or a whole-browser speedup.
+
+## Historical v5 benchmarks
+
+These results describe **v5 (1.32.2.5), not Cadence 2.0.0**. Run `node tests/check-v5.cjs /path/to/unpacked-v5` with the original v5 files to compare SHA-256 digests and recalculate the measurements from [saved results](tests/results-v5.json). The v4 and v5 soak runs each produced 7,199 transitions. The commands below use `dist-chromium` to repeat the experiments on a new build; record those results separately.
 
 ### Recorded speech
 
@@ -57,7 +67,7 @@ python3 tests/corpus.py dist-chromium /path/to/test-clean.tar.gz > recorded-resu
 
 The test decodes every clip to 48 kHz mono. It compares two copies of that clip at a fixed 8.3 to 1 amplitude ratio, about 18.38 dB. The nominal RMS values are 0.010 and 0.083. Both copies are attenuated together if the louder copy would peak above 0.95. Each pass starts with a fresh leveler. This controls for differences in words and delivery. A subset was used for tuning, so this is a regression set.
 
-| Measurement | Release result |
+| Measurement | Historical v5 result |
 | --- | --- |
 | Input | 2,620 clips, 40 speakers, 5.40 hours |
 | Median change to the quieter copy | +5.91 dB RMS |
@@ -92,7 +102,7 @@ The harness supplies the actual worker’s installation defaults and simulates b
 
 ```sh
 export HEADLESS_SHELL=/path/to/chrome-headless-shell
-for mode in options panel panelFault panelFallback panelIdle startup voiceGraph playback blocked fault strong clone popup popupFallback
+for mode in options panel panelFault panelFallback panelIdle startup voiceGraph playback blocked clone fault strong popup popupFallback
 do
   node tests/headless.cjs "$mode" "$V4" dist-chromium
 done
@@ -113,6 +123,6 @@ The two noisy playback tests mix a very quiet voice at RMS 0.001 with stationary
 
 The listening fixture captures the audible output of the packaged controller and the leveler with synthetic local speech. It saves a host, a deliberately quiet guest and a reply. The script trims the recording setup, preserves the two internal pauses and leaves 300 ms of silence at either end. The measurement script splits the three voices at the two longest gaps. Timing varies by machine and audio buffering.
 
-## Playback variability in v5
+## Historical v5 playback variability
 
 In the first release playback run, 140 ms of the 3,680 ms of active signal overlapped an accelerated rate on the unusually quiet, noisy sentence. The same overlap appeared with the TypeScript fallback. In six follow-up runs, alternating v4 and v5 in the order v4, v5, v5, v4, v4, v5, each measured 20 ms. Those runs measured the requested speed as well as asynchronous rate-change events. Both agreed. The change between runs remains unexplained. A separate earlier popup test paused unexpectedly. It did not repeat in three subsequent complete popup runs. These are reasons to try ordinary episodes before making broad reliability claims.

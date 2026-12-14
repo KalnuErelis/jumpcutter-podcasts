@@ -59,7 +59,7 @@
       {/each}
     </ul>
   {:else}
-    <p>Play a YouTube video and choose <strong>Remember for</strong> in Jump Cutter to save a channel’s listening settings on this device.</p>
+    <p>Play a YouTube video and choose <strong>Remember for</strong> in Cadence to save a channel’s listening settings on this device.</p>
   {/if}
   {#if failed}
     <p role="alert">Couldn’t update saved channels. Please try again.</p>

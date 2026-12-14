@@ -31,7 +31,6 @@ import { isSourceCrossOrigin, requestIdleCallbackPolyfill } from '@/entry-points
 import requestIdlePromise from './helpers/requestIdlePromise';
 import type ElementPlaybackControllerStretching from
   './ElementPlaybackControllerStretching/ElementPlaybackControllerStretching';
-import type ElementPlaybackControllerCloning from './ElementPlaybackControllerCloning/ElementPlaybackControllerCloning';
 import type ElementPlaybackControllerAlwaysSounded from './ElementPlaybackControllerAlwaysSounded';
 import type TimeSavedTracker from './TimeSavedTracker';
 import extensionSettings2ControllerSettings from './helpers/extensionSettings2ControllerSettings';
@@ -48,12 +47,7 @@ import type executeNonSettingsActionsT from './nonSettingsUserActions';
 
 type SomeController =
   ElementPlaybackControllerStretching
-  | ElementPlaybackControllerCloning
   | ElementPlaybackControllerAlwaysSounded;
-
-function controllerKind(controller: SomeController): ControllerKind {
-  return (controller.constructor as ControllerType<ControllerKind>).controllerType;
-}
 
 export type TelemetryMessage =
   SomeController['telemetry']
@@ -77,18 +71,8 @@ export type TelemetryMessage =
 
 let allMediaElementsControllerActive = false;
 
-type ControllerType<T extends ControllerKind> =
-  T extends ControllerKind.STRETCHING ? typeof ElementPlaybackControllerStretching
-  : T extends ControllerKind.CLONING ? typeof ElementPlaybackControllerCloning
-  : T extends ControllerKind.ALWAYS_SOUNDED ? typeof ElementPlaybackControllerAlwaysSounded
-  : never;
-
-const controllerTypeDependsOnSettings = [
-  'experimentalControllerType',
-  'dontAttachToCrossOriginMedia',
-] as const;
 function getAppropriateControllerType(
-  settings: Pick<Settings, typeof controllerTypeDependsOnSettings[number]>,
+  settings: Pick<Settings, 'dontAttachToCrossOriginMedia'>,
   elementSourceIsCrossOrigin: boolean,
 ): ControllerKind {
   // Analyzing audio data of a CORS-restricted media element is impossible because its
@@ -106,13 +90,13 @@ function getAppropriateControllerType(
   // It's better to not attach to an element than to risk muting it as it's more confusing to the user.
   return elementSourceIsCrossOrigin && settings.dontAttachToCrossOriginMedia
     ? ControllerKind.ALWAYS_SOUNDED
-    : settings.experimentalControllerType
+    : ControllerKind.STRETCHING;
 }
 
-async function importAndCreateController<T extends ControllerKind>(
-  kind: T,
-  // Not just `constructorArgs` because e.g. settings can change while `import()` is ongoing.
-  getConstructorArgs: () => ConstructorParameters<ControllerType<T>>
+async function importAndCreateController(
+  kind: ControllerKind,
+  element: HTMLMediaElement,
+  settings: Settings,
 ) {
   let Controller;
   switch (kind) {
@@ -120,13 +104,6 @@ async function importAndCreateController<T extends ControllerKind>(
       Controller = (await import(
         /* webpackExports: ['default'] */
         './ElementPlaybackControllerStretching/ElementPlaybackControllerStretching'
-      )).default;
-      break;
-    }
-    case ControllerKind.CLONING: {
-      Controller = (await import(
-        /* webpackExports: ['default'] */
-        './ElementPlaybackControllerCloning/ElementPlaybackControllerCloning'
       )).default;
       break;
     }
@@ -139,9 +116,8 @@ async function importAndCreateController<T extends ControllerKind>(
     }
     default: assertNever(kind);
   }
-  type Hack = ConstructorParameters<typeof ElementPlaybackControllerCloning>;
-  const controller = new Controller(...(getConstructorArgs() as Hack));
-  return controller;
+  // Read the live settings after import so changes during loading take effect.
+  return new Controller(element, extensionSettings2ControllerSettings(settings));
 }
 
 function isElementIneligibleBecauseMuted(el: HTMLMediaElement, settings: Pick<Settings, 'omitMutedElements'>) {
@@ -161,7 +137,6 @@ export default class AllMediaElementsController {
   // TODO refactor: rename this var? Since there are now 2 time saved trackers.
   // And other such variables.
   timeSavedTracker: TimeSavedTracker | undefined;
-  private onSilenceSkippingSeek?: TimeSavedTracker['onSilenceSkippingSeek'];
   private getLifetimeTimeSaved?: () => TimeSavedTracker['timeSavedData']
 
   private settings?: Settings;
@@ -277,9 +252,9 @@ export default class AllMediaElementsController {
     // A settings update can arrive while a different player is loading.
     const current = this.controller;
     if (!current) return;
-    if (controllerTypeDependsOnSettings.some(key => key in newValues)) {
+    if ('dontAttachToCrossOriginMedia' in newValues) {
       const expected = getAppropriateControllerType(this.settings, !!this.activeMediaElementSourceIsCrossOrigin);
-      if (expected !== controllerKind(current)) {
+      if (expected !== current.controllerType) {
         this.detachFromActiveElement();
         void this.ensureAttachToElement(current.element);
         return;
@@ -329,7 +304,7 @@ export default class AllMediaElementsController {
             canSeek: Number.isFinite(this.activeMediaElement.duration) && !!this.activeMediaElement.seekable.length,
             sessionTimeSaved: this.timeSavedTracker.timeSavedData,
             lifetimeTimeSaved: this.getLifetimeTimeSaved(),
-            controllerType: controllerKind(this.controller),
+            controllerType: this.controller.controllerType,
             elementLikelyCorsRestricted,
             // `undefined` for performance.
             elementCurrentSrc: elementLikelyCorsRestricted ? this.activeMediaElement.currentSrc : undefined,
@@ -414,8 +389,7 @@ export default class AllMediaElementsController {
     if (IS_DEV_MODE) {
       if (el.readyState < HTMLMediaElement.HAVE_METADATA) {
         // We shouldn't be doing that because this probably means that the element has no source or is still loading
-        // so it doesn't make sense to assess whether it's CORS-restricted or whether we can use the cloning
-        // algorithm.
+        // so it doesn't make sense to assess whether it's CORS-restricted.
         // TODO fix: I think this can happen when the video is muted initially and you unmute
         // it while it's still not loaded.
         console.warn('Attaching to an element with `el.readyState < HTMLMediaElement.HAVE_METADATA`');
@@ -509,13 +483,9 @@ export default class AllMediaElementsController {
     onDetach(() => el.removeEventListener('loadstart', onMaybeSourceChange));
 
     const controllerP = importAndCreateController(
-      getAppropriateControllerType(this.settings, elCrossOrigin),
-      () => [
-        el,
-        // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
-        extensionSettings2ControllerSettings(this.settings!),
-        (...args) => this.onSilenceSkippingSeek?.(...args),
-      ]
+      getAppropriateControllerType(settings, elCrossOrigin),
+      el,
+      settings,
     ).then(async controller => {
       if (!current()) return false;
       this.controller = controller;
@@ -524,7 +494,7 @@ export default class AllMediaElementsController {
     }).catch(error => {
       if (current()) {
         this.detachFromActiveElement();
-        console.warn('Jump Cutter could not attach to this player. Keeping native playback.', error);
+        console.warn('Cadence could not attach to this player. Keeping native playback.', error);
       }
       return false;
     });
@@ -533,14 +503,6 @@ export default class AllMediaElementsController {
     if (this.settings.enableHotkeys) {
       hotkeyListenerP = this.ensureInitHotkeyListener();
     }
-
-    let onSilenceSkippingSeek1: typeof this.onSilenceSkippingSeek
-    let onSilenceSkippingSeek2: typeof this.onSilenceSkippingSeek
-    this.onSilenceSkippingSeek = (...args) => {
-      onSilenceSkippingSeek1?.(...args)
-      onSilenceSkippingSeek2?.(...args)
-    }
-    onDetach(() => this.onSilenceSkippingSeek = undefined);
 
     const TimeSavedTrackerPromise = import(
       /* webpackExports: ['default'] */
@@ -558,9 +520,6 @@ export default class AllMediaElementsController {
       );
       onDetach(() => timeSavedTracker.destroy());
 
-      onSilenceSkippingSeek1 =
-        timeSavedTracker.onSilenceSkippingSeek.bind(timeSavedTracker);
-
       return timeSavedTracker
     })();
 
@@ -576,10 +535,7 @@ export default class AllMediaElementsController {
         const TimeSavedTracker = (await TimeSavedTrackerPromise).default
         if (!await controllerP || !current()) return;
 
-        const {
-          getLifetimeTimeSaved,
-          onSilenceSkippingSeek
-        } = startTrackingLifetimeTimeSaved(
+        const getLifetimeTimeSaved = startTrackingLifetimeTimeSaved(
           el,
           this.settings!,
           (newSettingsValues) => {
@@ -596,7 +552,6 @@ export default class AllMediaElementsController {
           onDetach,
           this.onTimeSettings,
         )
-        onSilenceSkippingSeek2 = onSilenceSkippingSeek
 
         this.getLifetimeTimeSaved = getLifetimeTimeSaved
         onDetach(() => {

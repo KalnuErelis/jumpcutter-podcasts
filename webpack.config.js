@@ -105,15 +105,8 @@ module.exports = env => {
 
     entry: {
       content: './src/entry-points/content/main.ts',
-      // Yes, the following are also entry points, but I'm not convinced they should be put in a
-      // separate `./src/entry-points/*` directory.
-      'cloneMediaSources-for-extension-world':
-        './src/entry-points/content/cloneMediaSources/main-for-extension-world.ts',
-      'cloneMediaSources-for-page-world':
-        './src/entry-points/content/cloneMediaSources/main-for-page-world.ts',
       SilenceDetectorProcessor: './src/entry-points/content/SilenceDetector/SilenceDetectorProcessor.ts',
       VoiceLevelProcessor: './src/entry-points/content/VoiceLeveler/VoiceLevelProcessor.ts',
-      VolumeFilterProcessor: './src/entry-points/content/VolumeFilter/VolumeFilterProcessor.ts',
 
       popup: './src/entry-points/popup/main.ts',
       background: './src/entry-points/background/main.ts',
@@ -126,15 +119,7 @@ module.exports = env => {
       path: path.resolve(__dirname, `dist-${env.browser}`),
       filename: (pathData, assetInfo) => {
         const chunkName = pathData.chunk.name;
-        if (
-          [
-            'cloneMediaSources-for-extension-world',
-            'cloneMediaSources-for-page-world',
-            'SilenceDetectorProcessor',
-            'VoiceLevelProcessor',
-            'VolumeFilterProcessor'
-          ].includes(chunkName)
-        ) {
+        if (chunkName === 'SilenceDetectorProcessor' || chunkName === 'VoiceLevelProcessor') {
           return `content/${chunkName}.js`;
         }
         return `${chunkName}/main.js`;
@@ -221,7 +206,8 @@ module.exports = env => {
           { from: 'COPYING' },
           { context: 'src/entry-points', from: 'license.html' },
           { from: 'docs/agplv3-with-text-162x68.png', to: '.' },
-          { context: 'src', from: 'icons/(podcast-64.png|podcast-128.png|podcast-off-64.png|podcast-off-128.png|podcast-steady-64.png|podcast-steady-128.png)' },
+          { context: 'src', from: 'icons/podcast{,-off,-steady}-{16,32,48,64,128}.png' },
+          { context: 'src', from: 'icons/podcast-store-128.png', to: 'icons/podcast-store-128.png' },
           { context: 'src/entry-points', from: 'popup/*.(html|css)', to: 'popup/[name][ext]' },
           { context: 'src/entry-points', from: 'options/*.(html|css)', to: 'options/[name][ext]' },
           { context: 'src/entry-points', from: 'local-file-player/*.(html|css)', to: 'local-file-player/[name][ext]' },
@@ -275,8 +261,6 @@ function injectBrowserSpecificManifestFields(manifest, browser) {
         // https://bugzilla.mozilla.org/show_bug.cgi?id=1517199
         // "109" is required due to Manifest V3 migration:
         // https://extensionworkshop.com/documentation/publish/distribute-manifest-versions/
-        // Also there are some issues on versions < "128",
-        // see comments in `background/main.ts`.
         strict_min_version: "109.0",
       },
       // https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/browser_specific_settings#firefox_gecko_properties

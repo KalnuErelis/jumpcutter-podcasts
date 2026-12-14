@@ -29,7 +29,7 @@ const host=new URL(execFileSync('agent-browser',['--session',session,'get','cdp-
     };
     function send(method,params){return new Promise(r=>{requests.set(++id,r);socket.send(JSON.stringify({id,method,params}))})}
     await send('Runtime.enable',{});
-    const ctx=contexts.find(c=>c.name.includes('Jump Cutter'));assert(ctx);
+    const ctx=contexts.find(c=>c.name?.includes('Cadence'));assert(ctx);
     const r=await send('Runtime.evaluate',{contextId:ctx.id,expression:'('+exercise.toString()+')('+fault+')',awaitPromise:true,returnByValue:true,userGesture:true});
     if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description??r.exceptionDetails.text);
     console.log(JSON.stringify({...r.result.value,exceptions},null,2));

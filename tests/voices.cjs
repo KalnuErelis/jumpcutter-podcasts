@@ -1,4 +1,4 @@
-const {moduleFor,confirmRust}=require('./rust-input.cjs');
+const {detectorInput,confirmRust}=require('./rust-input.cjs');
 // Feed identical synthesized sentences and seeded room noise through compiled worklets.
 // Reference signal activity is a proxy for speech, not a human listening evaluation.
 const { readFileSync, readdirSync } = require('node:fs');
@@ -16,12 +16,10 @@ function load(dir){
     port={addEventListener(_,fn){this.send=data=>fn({data})},postMessage(m){this.events.push(m)},events:[]};
   }
   const register=(name, cls)=>processors[name]=cls;
-  const code=['VolumeFilterProcessor','SilenceDetectorProcessor'].map(
-    name=>readFileSync(join(dir,'content',name+'.js'),'utf8')).join('\n');
+  const {code,fused,wasmModule}=detectorInput(dir);
   const advance=new Function('AudioWorkletProcessor','registerProcessor','sampleRate',
     'let currentFrame=0;\n'+code+'\nreturn frame=>currentFrame=frame;')(AudioWorkletProcessor,register,rate);
-  const old=Number(JSON.parse(readFileSync(join(dir,'manifest.json'))).version.split('.')[3])<3;
-  return {processors,advance,old,dir,wasmModule:moduleFor(dir)};
+  return {processors,advance,fused,dir,wasmModule};
 }
 const versions=builds.map(load);
 const fp={smoothingWindowLength:[.03]},dp={volumeThreshold:[params.volumeThreshold],durationThreshold:[params.durationThreshold],adaptive:[1]};
@@ -63,17 +61,17 @@ for(const file of files){
       }
       test.push({input:[[left,right]],active:energy>frames*.1**2,gap:n>=blocks||(b>=leadBlocks&&n<0)});
     }
-    for(const {processors,advance,old,dir,wasmModule} of versions){
+    for(const {processors,advance,fused,dir,wasmModule} of versions){
       advance(0);
-      const filter=old&&new processors.VolumeFilter({parameterData:fp});
+      const filter=!fused&&new processors.VolumeFilter({parameterData:fp});
       const det=new processors.SilenceDetectorProcessor({processorOptions:{...params,wasmModule}});
-      const meter=[[new Float32Array(frames)]];
+      const meter=!fused&&[[new Float32Array(frames)]];
       let accelerated=0, protectedBlocks=0, activeBlocks=0, gapFast=0, gapTotal=0;
       for(let b=0;b<test.length;b++){
         const {input,active,gap}=test[b];
         advance(b*frames);
-        if(old){filter.process(input,meter,fp);det.process(meter,[],dp)}
-        else det.process(input);
+        if(fused)det.process(input);
+        else {filter.process(input,meter,fp);det.process(meter,[],dp)}
         // Score the decision from this block on the next, without main-thread latency.
         if(active){activeBlocks++;if(!accelerated)protectedBlocks++}
         if(gap){gapTotal++;if(accelerated)gapFast++}

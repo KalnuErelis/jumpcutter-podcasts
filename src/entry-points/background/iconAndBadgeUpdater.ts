@@ -142,36 +142,23 @@ async function temporarilySetBadge(text: string, color: string, settings: Settin
   }, 1500);
 }
 
-let currentPath64: string | undefined;
+let currentIcon: string | undefined;
 function setIcon(settings: Pick<Settings, 'enabled' | 'volumeThreshold' | 'shortenPauses'>) {
-  const iconsDir = '/icons/';
-  let icon64, icon128;
-  // TODO refactor: these image files are just copy-pasted, with only class name being different. DRY.
-  if (!settings.enabled) {
-    icon64 = 'podcast-off-64.png';
-    icon128 = 'podcast-off-128.png';
-  } else if (settings.volumeThreshold === 0 || settings.shortenPauses === false) {
-    icon64 = 'podcast-steady-64.png';
-    icon128 = 'podcast-steady-128.png';
-  } else {
-    icon64 = 'podcast-64.png';
-    icon128 = 'podcast-128.png';
-  }
+  const icon = !settings.enabled ? 'podcast-off'
+    : settings.volumeThreshold === 0 || settings.shortenPauses === false ? 'podcast-steady'
+    : 'podcast';
+  if (icon === currentIcon) return;
 
-  const path64 = iconsDir + icon64;
-  const path128 = iconsDir + icon128;
-
-  // Apparently it doesn't perform this check internally. TODO chore: report bug / fix.
-  if (path64 !== currentPath64) {
-    browserOrChrome.action.setIcon({
-      path: {
-        "64": path64,
-        "128": path128,
-      }
-    });
-
-    currentPath64 = path64;
-  }
+  browserOrChrome.action.setIcon({
+    path: {
+      "16": `/icons/${icon}-16.png`,
+      "32": `/icons/${icon}-32.png`,
+      "48": `/icons/${icon}-48.png`,
+      "64": `/icons/${icon}-64.png`,
+      "128": `/icons/${icon}-128.png`,
+    }
+  });
+  currentIcon = icon;
 }
 
 export function updateIconAndBadge(

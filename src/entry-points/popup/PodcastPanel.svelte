@@ -76,11 +76,11 @@
           <path d="M5 11v4M10 6v14M15 3v20M20 7v12M25 11v4"/>
         </g>
       </svg>
-      Jump Cutter
+      Cadence
     </div>
     <label class="power">
       <span>{settings.enabled ? 'On' : 'Off'}</span>
-      <input id="master" aria-label="Enable Jump Cutter" type="checkbox" role="switch"
+      <input id="master" aria-label="Enable Cadence" type="checkbox" role="switch"
         checked={settings.enabled} on:change={e => update({enabled:e.currentTarget.checked})}/>
     </label>
   </header>

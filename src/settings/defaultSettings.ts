@@ -18,9 +18,7 @@
  * along with Jump Cutter Browser Extension.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { enabledSettingDefaultValue, OppositeDayMode } from './';
-import type { Settings } from './';
-import { ControllerKind } from './ControllerKind';
+import { enabledSettingDefaultValue, type Settings } from './';
 import { HotkeyAction } from '@/hotkeys';
 import { browserHasAudioDesyncBug } from '@/helpers/browserHasAudioDesyncBug';
 import { isMobile } from '@/helpers/isMobile';
@@ -59,8 +57,6 @@ export const defaultSettings: Readonly<Settings> = {
   previousMarginBefore: ElementPlaybackControllerStretchingSpecificDefaults.marginBefore,
   marginAfter:          ElementPlaybackControllerStretchingSpecificDefaults.marginAfter,
   previousMarginAfter:  ElementPlaybackControllerStretchingSpecificDefaults.marginAfter,
-
-  experimentalControllerType: ControllerKind.STRETCHING,
 
   applyTo: 'videoOnly',
 
@@ -227,17 +223,22 @@ export const defaultSettings: Readonly<Settings> = {
   enableDesyncCorrection: browserHasAudioDesyncBug,
 
   simpleSlider: simpleSliderDefaultVal,
-
-  oppositeDayMode: OppositeDayMode.UNDISCOVERED,
 };
 
 // A legacy popup could override the detector independently of the pause slider.
 // Restore the same curve as returning to podcast controls, including on sync import.
-export function migrateStoredSettings(stored: Partial<Settings> & { advancedMode?: boolean }): Partial<Settings> {
-  const { advancedMode, ...settings } = stored;
-  if (advancedMode || settings.experimentalControllerType === ControllerKind.CLONING) {
+export function migrateStoredSettings(stored: Partial<Settings> & {
+  advancedMode?: boolean;
+  experimentalControllerType?: number;
+  oppositeDayMode?: unknown;
+}): Partial<Settings> {
+  const settings = { ...stored };
+  const restorePodcastCurve = Boolean(settings.advancedMode) || settings.experimentalControllerType === 2;
+  delete settings.advancedMode;
+  delete settings.experimentalControllerType;
+  delete settings.oppositeDayMode;
+  if (restorePodcastCurve) {
     Object.assign(settings, podcastSettings(settings.simpleSlider ?? simpleSliderDefaultVal), {
-      experimentalControllerType: defaultSettings.experimentalControllerType,
       silenceSpeedSpecificationMethod: defaultSettings.silenceSpeedSpecificationMethod,
     });
   }

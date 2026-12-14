@@ -14,7 +14,8 @@
   const handlers=new Set(),messages=await(await fetch('/messages')).json();
   const local={...defaults,channelPresets:structuredClone(channels)};
   let sync={channelPresets:{'@synced':channels['@openair']},__lastHandledUpdateToVersion:'0.0.0',simpleSlider:29,
-    advancedMode:true,experimentalControllerType:2,marginBefore:.05,popupChartHeightPx:60};
+    advancedMode:true,experimentalControllerType:2,oppositeDayMode:1,marginBefore:.05,popupChartHeightPx:60};
+  const retired=['advancedMode','experimentalControllerType','oppositeDayMode','popupChartHeightPx'];
   const writes=[];
   const set=async values=>{
     const changes={};
@@ -60,12 +61,12 @@
   await wait(150);
   assert(local.__lastHandledUpdateToVersion===defaults.__lastHandledUpdateToVersion
     &&!local.channelPresets['@synced']&&Object.keys(local.channelPresets).length===2,'sync import');
-  assert(!('advancedMode' in local)&&!('popupChartHeightPx' in local)&&local.marginBefore===0&&local.marginAfter===.4
-    &&local.simpleSlider===29&&local.experimentalControllerType===defaults.experimentalControllerType,'legacy sync import');
+  assert(retired.every(key=>!(key in local))&&local.marginBefore===0&&local.marginAfter===.4
+    &&local.simpleSlider===29,'legacy sync import');
   assert(!button('uploadToSync').disabled,'form validation');
   button('uploadToSync').click();await wait(50);
   assert(!('channelPresets' in sync)&&!('__lastHandledUpdateToVersion' in sync)&&'soundedSpeed' in sync,'sync export');
-  assert(!('advancedMode' in sync)&&!('popupChartHeightPx' in sync),'legacy sync export');
+  assert(retired.every(key=>!(key in sync)),'legacy sync export');
   button('resetToDefaults').click();await wait(120);
   assert(Object.keys(local.channelPresets).length===2,'reset lost presets');
   forget('@greenroom');await until(()=>all('#channels li').length===1,'forget a different channel');

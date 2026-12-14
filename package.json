@@ -1,8 +1,9 @@
 {
-  "name": "jump-cutter-youtube-podcasts",
+  "name": "cadence-for-youtube",
+  "version": "2.0.0",
   "private": true,
   "license": "AGPL-3.0-or-later",
-  "description": "YouTube podcast controls with local Rust audio processing, based on WofWca’s Jump Cutter.",
+  "description": "Cadence for YouTube™ — local Rust pause shortening, voice leveling, and per-channel playback settings, based on WofWca’s Jump Cutter.",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/KalnuErelis/jumpcutter-podcasts.git"
@@ -11,10 +12,13 @@
     "url": "https://github.com/KalnuErelis/jumpcutter-podcasts/issues"
   },
   "homepage": "https://github.com/KalnuErelis/jumpcutter-podcasts#readme",
-  "author": {
-    "name": "WofWca",
-    "email": "wofwca@protonmail.com"
-  },
+  "contributors": [
+    {
+      "name": "WofWca",
+      "email": "wofwca@protonmail.com",
+      "url": "https://github.com/WofWca/jumpcutter"
+    }
+  ],
   "scripts": {
     "_abstract-build": "yarn lint && NODE_ENV=production webpack --mode=production",
     "build:gecko": "yarn run _abstract-build --env browser=gecko",
@@ -32,8 +36,7 @@
   },
   "sideEffects": [
     "./src/{content,popup,background,options,local-file-player}/main.ts",
-    "./src/content/SilenceDetector/SilenceDetectorProcessor.ts",
-    "./src/content/VolumeFilter/VolumeFilterProcessor.ts"
+    "./src/content/SilenceDetector/SilenceDetectorProcessor.ts"
   ],
   "dependencies": {
     "lodash": "^4.17.21",

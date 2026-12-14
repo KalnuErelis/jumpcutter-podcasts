@@ -1,11 +1,15 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Verify updates from the v4 and v5 builds with a local WebExtension storage mock.
+// Verify updates from the v4, v5 and v6 builds with a local WebExtension storage mock.
 // No profile, browsing data or extension account is accessed.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const {join} = require('node:path');
 const [before, current] = process.argv.slice(2);
+const retired = ['advancedMode','experimentalControllerType','oppositeDayMode'];
+function assertRetiredRemoved(stored) {
+  for (const key of retired) assert(!(key in stored),`retired key still stored: ${key}`);
+}
 const noop = () => {};
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 function signal() {
@@ -17,6 +21,7 @@ function signal() {
 }
 async function boot(folder, previous) {
   const manifest = JSON.parse(fs.readFileSync(join(folder, 'manifest.json')));
+  const historical = manifest.version.startsWith('1.');
   const stored = structuredClone(previous || {});
   const icons = [], writes = [];
   const local = {
@@ -31,9 +36,10 @@ async function boot(folder, previous) {
       writes.push(Object.keys(changes));
       Object.assign(stored,structuredClone(changes));
     },
-    async remove(key) {
-      writes.push([key]);
-      delete stored[key];
+    async remove(keys) {
+      const names = Array.isArray(keys) ? keys : [keys];
+      writes.push(names);
+      for (const key of names) delete stored[key];
     },
   };
   const chrome = {
@@ -42,17 +48,20 @@ async function boot(folder, previous) {
     action:{
       setBadgeText:noop, setBadgeBackgroundColor:noop,
       setIcon:({path}) => {
+        if(!historical)assert.deepEqual(Object.keys(path),['16','32','48','64','128']);
         for(const [size,name] of Object.entries(path)) {
+          if(!historical)assert.equal(name,path[64].replace(/64\.png$/,size+'.png'));
           const image=fs.readFileSync(join(folder,name));
+          assert.equal(image.toString('hex',0,8),'89504e470d0a1a0a',name);
           assert.equal(image.readUInt32BE(16), +size);
           assert.equal(image.readUInt32BE(20), +size);
         }
         icons.push(path['64']);
       },
     },
-    scripting:{getRegisteredContentScripts:async()=>[]},
     tabs:{query: async()=>[]}, commands:{onCommand: signal()}, i18n:{getMessage: name=>name},
   };
+  if(historical)chrome.scripting={getRegisteredContentScripts:async()=>[]};
   const ctx=vm.createContext({console,chrome,navigator:{userAgent:'Chrome/159.0.0.0'},clearTimeout,setTimeout,URL});
   ctx.self=ctx;
   vm.runInContext(fs.readFileSync(join(folder,manifest.background.service_worker),'utf8'),ctx);
@@ -76,13 +85,13 @@ if (before === '--defaults') {
 } else (async()=>{
   const {stored:old} = await boot(before);
   const previous=old.__lastHandledUpdateToVersion;
-  assert(['1.32.2.4','1.32.2.5'].includes(previous));
+  assert(['1.32.2.4','1.32.2.5','1.32.2.6'].includes(previous));
   old.soundedSpeed=1.35;
   old.lifetimeTimeSavedComparedToSoundedSpeed=392.375;
   const {stored,icons,change} = await boot(current,old);
-  assert(!('advancedMode' in stored));
+  assertRetiredRemoved(stored);
   for(const [name,value] of Object.entries(old)) {
-    if(name!=='__lastHandledUpdateToVersion'&&name!=='advancedMode') assert.deepEqual(stored[name],value,name);
+    if(name!=='__lastHandledUpdateToVersion'&&!retired.includes(name)) assert.deepEqual(stored[name],value,name);
   }
   const added=Object.keys(stored).filter(k=>!(k in old)).sort();
   const podcastKeys=['channelPresets','levelVoices','rewindOnResume','shortenPauses'];
@@ -92,21 +101,27 @@ if (before === '--defaults') {
   assert.equal(stored.rewindOnResume,false);
   assert.equal(stored.shortenPauses,true);
   const preset={soundedSpeed:1.75,shortenPauses:true,rewindOnResume:true,levelVoices:true,simpleSlider:78};
-  const legacy={...old,enabled:false,advancedMode:true,experimentalControllerType:2,simpleSlider:50,
-    silenceSpeedSpecificationMethod:'absolute',marginBefore:.05,marginAfter:.03,volumeThreshold:.01};
-  if(previous==='1.32.2.5')Object.assign(legacy,{
+  const legacy={...old,enabled:false,oppositeDayMode:1,
+    silenceSpeedSpecificationMethod:'absolute',silenceSpeedRaw:4,marginBefore:.05,marginAfter:.03,volumeThreshold:.01};
+  if(previous!=='1.32.2.4')Object.assign(legacy,{
     channelPresets:{'@sample':preset},shortenPauses:false,levelVoices:true,rewindOnResume:true,
   });
-  const {stored:upgraded}=await boot(current,legacy);
-  assert(!('advancedMode' in upgraded));
-  assert.equal(upgraded.experimentalControllerType,stored.experimentalControllerType);
-  assert.equal(upgraded.silenceSpeedSpecificationMethod,'relativeToSoundedSpeed');
-  assert.equal(upgraded.marginBefore,0);
-  assert.equal(upgraded.marginAfter,.32);
-  assert.equal(upgraded.volumeThreshold,.0033);
-  assert.equal(upgraded.silenceSpeedRaw,2.65);
-  for(const key of ['enabled','simpleSlider','soundedSpeed','lifetimeTimeSavedComparedToSoundedSpeed',...podcastKeys]){
-    assert.deepEqual(upgraded[key],legacy[key]??stored[key],key);
+  for(const [advancedMode,experimentalControllerType,simpleSlider,marginAfter,threshold,speed] of [
+    [true,1,50,.32,.0033,2.65],
+    [false,2,25,.41,.0016,2.3],
+    [true,2,50,.32,.0033,2.65],
+  ]){
+    const {stored:upgraded}=await boot(current,{...legacy,advancedMode,experimentalControllerType,simpleSlider});
+    assertRetiredRemoved(upgraded);
+    assert.equal(upgraded.silenceSpeedSpecificationMethod,'relativeToSoundedSpeed');
+    assert.equal(upgraded.simpleSlider,simpleSlider);
+    assert.equal(upgraded.marginBefore,0);
+    assert.equal(upgraded.marginAfter,marginAfter);
+    assert.equal(upgraded.volumeThreshold,threshold);
+    assert.equal(upgraded.silenceSpeedRaw,speed);
+    for(const key of ['enabled','soundedSpeed','lifetimeTimeSavedComparedToSoundedSpeed',...podcastKeys]){
+      assert.deepEqual(upgraded[key],legacy[key]??stored[key],key);
+    }
   }
   await change('channelPresets',{'@sample':preset});
   const restart = await boot(current,stored);
@@ -121,6 +136,6 @@ if (before === '--defaults') {
   assert.equal(fresh.stored.soundedSpeed,1);
   assert.equal(fresh.stored.simpleSlider,33);
   for(const key of podcastKeys)assert.deepEqual(fresh.stored[key],key==='channelPresets'?{}:key==='shortenPauses');
-  assert(!('advancedMode' in fresh.stored));
+  assertRetiredRemoved(fresh.stored);
   console.log(JSON.stringify({previous,added,legacyUpgraded:true,restart:true,fresh:true,icons}));
 })().catch(err=>{console.error(err.stack.split('\n').slice(-6).join('\n'));process.exitCode=1;});

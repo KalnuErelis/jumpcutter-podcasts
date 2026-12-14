@@ -1,6 +1,6 @@
-# Contributing to the YouTube podcast fork
+# Contributing to Cadence for YouTube™
 
-This is an independent fork. Report problems with podcast controls and Rust processing in [this project's issue tracker](https://github.com/KalnuErelis/jumpcutter-podcasts/issues), not to the upstream maintainer.
+Cadence is an independent fork of [WofWca’s Jump Cutter](https://github.com/WofWca/jumpcutter). Report Cadence bugs and feature requests in [our issue tracker](https://github.com/KalnuErelis/jumpcutter-podcasts/issues), not to the upstream maintainer.
 
 ## Report a playback problem
 
@@ -14,4 +14,8 @@ Follow [the build guide](PODCAST.md) and run `yarn test` after building. Include
 
 Preserve the separate original audio path. Avoid per-sample allocations, logging, or messages across the worklet boundary. Keep saved preferences local and avoid collecting new personal data. Use the offscreen runner for browser checks and an isolated profile for any manual checks.
 
-The historical v3 and v4 test reports describe those versions. New results should identify the exact build, settings, input material, units and limitations. A faster detector benchmark alone cannot establish whole-browser speed, battery life or listening quality.
+Historical v3, v4 and v5 reports describe those versions only. New results should identify the exact build, settings, input material, units and limitations. A faster detector benchmark alone cannot establish whole-browser speed, battery life or listening quality.
+
+## Prepare a Chrome Web Store release
+
+Follow the [release checklist](docs/release-checklist.md). Put `manifest.json` at the extension ZIP root and publish the matching complete source archive on GitHub under AGPL-3.0-or-later. Preserve upstream copyright headers and notices. Before submission, check that [PRIVACY.md](https://github.com/KalnuErelis/jumpcutter-podcasts/blob/main/PRIVACY.md) is publicly readable and the [store assets and listing](docs/chrome-web-store.md) match the build.

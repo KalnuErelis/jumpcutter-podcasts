@@ -19,14 +19,9 @@
  */
 
 import { HotkeyBinding } from '@/hotkeys';
-import { ControllerKind } from './ControllerKind';
 // For JSDoc.
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 import type TimeSavedTracker from '@/entry-points/content/TimeSavedTracker';
-
-// It is impossible to explicitly set `experimentalControllerType` to `ControllerKind.ALWAYS_SOUNDED`.
-// See `AllMediaElementsController.ts`.
-type SettingsControllerKind = Exclude<ControllerKind, ControllerKind.ALWAYS_SOUNDED>;
 
 export interface Settings {
   shortenPauses: boolean,
@@ -51,9 +46,6 @@ export interface Settings {
   previousMarginBefore: number,
   marginAfter: number,
   previousMarginAfter: number,
-
-  // TODO I made this purely for testing. For release we'll probably need something better.
-  experimentalControllerType: SettingsControllerKind,
 
   applyTo: 'videoOnly' | 'audioOnly' | 'both',
 
@@ -126,29 +118,6 @@ export interface Settings {
   __lastHandledUpdateToVersion?: `${number}.${number}.${number}`,
 
   simpleSlider: number,
-
-  /**
-   * Whether we should skip sounded (loud) parts instead of silent parts.
-   *
-   * This is only supported by the cloning algorithm.
-   */
-  oppositeDayMode: OppositeDayMode
-}
-
-export const enum OppositeDayMode {
-  /**
-   * The user (probably) isn't aware of the "opposite day mode".
-   * We have either not shown it anywhere yet, or we did show it,
-   * but the user hasn't interacted with it.
-   */
-  UNDISCOVERED = 'undiscovered',
-  ON = 'on',
-  OFF = 'off',
-  /**
-   * The user has hidden the checkbox from the popup,
-   * by toggling a setting on the options page.
-   */
-  HIDDEN_BY_USER = 'hiddenByUser',
 }
 
 // https://developer.chrome.com/apps/storage#property-onChanged-changes

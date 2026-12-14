@@ -10,10 +10,28 @@ const build=process.argv[modulesOnly?3:2]||'dist-chromium';
 const sha=path=>createHash('sha256').update(readFileSync(path)).digest('hex');
 const manifest=JSON.parse(readFileSync(join(build,'manifest.json')));
 const target=['https://www.youtube.com/*'];
-assert.deepEqual(manifest.host_permissions,target);
-assert.deepEqual(manifest.permissions,['storage','scripting']);
 assert.deepEqual(manifest.content_scripts.map(r=>r.matches),[target]);
 assert.deepEqual(manifest.web_accessible_resources.map(r=>r.matches),[target]);
+if(modulesOnly){
+  assert.deepEqual(manifest.permissions,['storage']);
+  assert(!manifest.host_permissions);
+  assert.deepEqual([...manifest.web_accessible_resources[0].resources].sort(),[
+    'chunks/*.js','content/SilenceDetectorProcessor.js','content/VoiceLevelProcessor.js',
+  ]);
+  for(const icons of [manifest.icons,manifest.action.default_icon]){
+    for(const size of [16,32,48,128])assert(icons[size],`missing ${size}px icon`);
+    for(const [size,file] of Object.entries(icons)){
+      const png=readFileSync(join(build,file));
+      assert.equal(png.toString('hex',0,8),'89504e470d0a1a0a',`invalid PNG header for ${file}`);
+      assert.deepEqual([png.readUInt32BE(16),png.readUInt32BE(20)],[+size,+size],`${file} dimensions`);
+    }
+  }
+  assert(manifest.action.default_icon[64],'missing 64px toolbar icon');
+  assert(existsSync(join(build,'agplv3-with-text-162x68.png')),'missing AGPL logo');
+}else{
+  assert.deepEqual(manifest.host_permissions,target);
+  assert.deepEqual(manifest.permissions,['storage','scripting']);
+}
 for(const filename of [...Object.values(manifest.icons),...Object.values(manifest.action.default_icon),
   ...manifest.content_scripts[0].js,manifest.action.default_popup,manifest.options_ui.page,
   manifest.background.service_worker,'COPYING','license.html','_locales/LICENSE_NOTICES',

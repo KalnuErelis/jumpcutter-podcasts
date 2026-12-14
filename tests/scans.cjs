@@ -16,7 +16,7 @@ let id=0;
 function send(method,params){return new Promise(r=>{requests.set(++id,r);socket.send(JSON.stringify({id,method,params}))})}
 await send('Runtime.enable',{});
 async function evaluate(contextId,expression){const r=await send('Runtime.evaluate',{contextId,expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.text);return r.result.value}
-const ctx=contexts.find(c=>c.name.includes('Jump Cutter'));
+const ctx=contexts.find(c=>c.name?.includes('Cadence'));
 if(!ctx){console.log(contexts.map(c=>[c.name,c.origin]));socket.close();return}
 const result=await evaluate(ctx.id,`(async()=>{
 const old=Element.prototype.getElementsByTagName;

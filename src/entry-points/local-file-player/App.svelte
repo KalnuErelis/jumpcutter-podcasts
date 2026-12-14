@@ -23,7 +23,7 @@ along with Jump Cutter Browser Extension.  If not, see <https://www.gnu.org/lice
   // TODO get rid of svelte?
   import { getMessage } from '@/helpers';
 
-  const defaultDocumentTitle = 'Jump Cutter: local video player'; // TODO translate?
+  const defaultDocumentTitle = 'Cadence: local media player'; // TODO translate?
   document.title = defaultDocumentTitle;
 
   let inputEl: HTMLInputElement;
@@ -50,7 +50,7 @@ along with Jump Cutter Browser Extension.  If not, see <https://www.gnu.org/lice
     currFileInd = ind;
     const file = files[ind];
     // TODO handle `!video.canPlayType(file.type)`?
-    document.title = file.name + ' – Jump Cutter';
+    document.title = file.name + ' – Cadence';
     // For better performance. https://developer.mozilla.org/en-US/docs/Web/API/URL/createObjectURL#Memory_management
     // In the future it should be possible to `v.srcObject = file`:
     // https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/srcObject

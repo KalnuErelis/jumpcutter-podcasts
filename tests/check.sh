@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 set -euo pipefail
 build=${1:-dist-chromium}
-for test in detector gain volume rust-recovery; do
+for test in detector gain rust-recovery; do
   node "tests/$test.cjs" "$build"
 done
 node tests/voice-core.cjs

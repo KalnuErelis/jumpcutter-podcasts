@@ -140,8 +140,6 @@ export default class StretcherAndPitchCorrectorNode {
   connect = this.connectOutputTo;
 
   onSilenceEnd(elementSpeedSwitchedAt: AudioContextTime): void {
-    // If you feel like your head is about to explode, check out `silenceDetector.port.onmessage = ` in
-    // `ElementPlaybackControllerCloning/Lookahead.ts` first. This code kind of does the same.
     // Consider reading it backwards since all we do is compute stretch parameters.
     // TODO refactor: perhaps some pictures or/and unit tests could be of help to readers.
 

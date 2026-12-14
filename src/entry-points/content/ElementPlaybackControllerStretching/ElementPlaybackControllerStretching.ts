@@ -43,7 +43,6 @@ import type StretcherAndPitchCorrectorNode from './StretcherAndPitchCorrectorNod
 import { assertDev, SpeedName } from '@/helpers';
 import SilenceDetectorNode, { type DetectorEngine, SilenceDetectorEventType, SilenceDetectorMessage }
   from '@/entry-points/content/SilenceDetector/SilenceDetectorNode';
-import type TimeSavedTracker from '@/entry-points/content/TimeSavedTracker';
 import {
   setPlaybackRateAndRememberIt,
   setDefaultPlaybackRateAndRememberIt,
@@ -75,17 +74,9 @@ export type ControllerSettings =
     | 'levelVoices'
   > & {
     silenceSpeed: number,
-    /**
-     * Whether we should be skipping sounded (loud) parts
-     * instead of silent parts.
-     *
-     * This is only supported by the cloning controller.
-     */
-    isOppositeDay: boolean
   };
 
 export interface TelemetryRecord {
-  clonePlaybackError?: never,
   unixTime: UnixTime,
   intrinsicTime: MediaTime,
   elementPlaybackActive: boolean,
@@ -141,7 +132,7 @@ function loadDetector() {
  * (and pitch-shift it) so that it's played back at normal speed.
  */
 export default class Controller {
-  static controllerType = ControllerKind.STRETCHING;
+  readonly controllerType = ControllerKind.STRETCHING;
 
   // I'd be glad to make most of these `private` but this makes it harder to specify types in this file. TODO maybe I'm
   // just too bad at TypeScript.
@@ -182,10 +173,6 @@ export default class Controller {
   constructor(
     videoElement: HTMLMediaElement,
     controllerSettings: ControllerSettings,
-    // It's unused in this type of controller for now. Why do we specify it then? It's a hack. See
-    // https://github.com/WofWca/jumpcutter/blob/d58946c0654ccc4adc94d31751f006976be2e9d5/src/content/AllMediaElementsController.ts#L68
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    __onSilenceSkippingSeek: TimeSavedTracker['onSilenceSkippingSeek'],
   ) {
     this.element = videoElement;
     this.settings = controllerSettings;
@@ -535,7 +522,7 @@ export default class Controller {
       ? !isStretcherEnabled(oldSettings)
       : isStretcherEnabled(oldSettings);
     if (needReinit) {
-      const newInstance = new Controller(this.element, newSettings, () => {});
+      const newInstance = new Controller(this.element, newSettings);
       this.destroy().then(() => newInstance.init());
       return newInstance;
     } else {

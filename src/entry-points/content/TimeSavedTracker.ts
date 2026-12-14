@@ -20,7 +20,7 @@
 
 import { Settings, MyStorageChanges, settingsChanges2NewValues } from "@/settings";
 import { addPlaybackStopListener, addPlaybackResumeListener, isPlaybackActive, closestNonNormalSpeed } from './helpers';
-import { assertNever, type TimeDelta } from "@/helpers";
+import { assertNever } from "@/helpers";
 
 /**
  * Not a typical stopwatch, but close.
@@ -270,25 +270,6 @@ export default class TimeSavedTracker {
     this._timeSavedComparedToIntrinsicSpeed = timeSavedComparedToIntrinsicSpeed;
     this._wouldHaveLastedIfSpeedWasSounded = wouldHaveLastedIfSpeedWasSounded;
     this._wouldHaveLastedIfSpeedWasIntrinsic = wouldHaveLastedIfSpeedWasIntrinsic;
-  }
-  // We currently accept `seekDurationRealTime` as an argument, but how about we just subtract ALL seeks' durations
-  // from time saved, and not just the ones' that were initiated by
-  // a Controller for now? Though if the user seeks to an unbuffered area it's gonna take a long time...
-  /** Useful when `silenceSpeed` is infinite, as opposed to `_onElementSpeedChange`. */
-  public onSilenceSkippingSeek(seekDelta: TimeDelta, seekDurationRealTime: TimeDelta): void {
-    // Looks like this call can be skipped if `this._averagingMethod === 'all-time'`. TODO?
-    this._appendPendingSnippetData(this._currentElementSpeed, this._lastHandledSoundedSpeed);
-
-    // Instead of the following, it would be more semantically correct to call `_appendLastSnippetData` a second
-    // time, but it can't handle its `speedDuring` argument being `=== Infinity`.
-    const seekDeltaIntrinsic = seekDelta;
-    const seekDeltaSounded = seekDelta / this._currentElementSpeed;
-    const intrinsicTimeSaved = seekDeltaIntrinsic - seekDurationRealTime * this._currentElementSpeed;
-    const soundedTimeSaved = intrinsicTimeSaved / this._currentElementSpeed;
-    this._timeSavedComparedToSoundedSpeed += soundedTimeSaved;
-    this._timeSavedComparedToIntrinsicSpeed += intrinsicTimeSaved;
-    this._wouldHaveLastedIfSpeedWasSounded += seekDeltaSounded;
-    this._wouldHaveLastedIfSpeedWasIntrinsic += seekDeltaIntrinsic;
   }
   private _onElementSpeedChange = () => {
     const prevSpeed = this._currentElementSpeed;

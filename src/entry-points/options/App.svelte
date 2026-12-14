@@ -181,7 +181,7 @@ along with Jump Cutter Browser Extension.  If not, see <https://www.gnu.org/lice
   {#if initialized}
     <header>
       <img src="/icons/podcast-64.png" alt="" width="32" height="32">
-      <h1>Jump Cutter</h1>
+      <h1>Cadence</h1>
     </header>
     <SavedChannels initial={originalSettings.channelPresets} />
     <h2>General settings</h2>
@@ -444,9 +444,12 @@ along with Jump Cutter Browser Extension.  If not, see <https://www.gnu.org/lice
   {/if}
   {/await}
   <p class="about">
-    Jump Cutter for YouTube Podcasts is an independent fork of
+    Cadence for YouTube™ is an independent fork of
     <a target="_blank" rel="noopener noreferrer" href="https://github.com/WofWca/jumpcutter">WofWca’s Jump Cutter</a>.
+    YouTube is a trademark of Google LLC.<br>
     <a target="_blank" rel="noopener noreferrer" href={browserOrChrome.runtime.getURL('/license.html')}>License and source</a>
+    · <a target="_blank" rel="noopener noreferrer"
+      href="https://github.com/KalnuErelis/jumpcutter-podcasts/blob/main/PRIVACY.md">Privacy Policy</a>
   </p>
 </main>
 <footer>
