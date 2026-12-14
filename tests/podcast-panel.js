@@ -33,6 +33,8 @@
     el.src=URL.createObjectURL(new Blob([pcm],{type:'audio/wav'}));
     await el.play();
   }
+  let optionsOpened=0;
+  window.popupApi.runtime.openOptionsPage=async()=>{optionsOpened++;};
   const frame=document.createElement('iframe');
   frame.width=376;frame.height=700;frame.style='border:0;position:fixed;top:0;left:0;z-index:10;';
   frame.src='/popup/popup.html';
@@ -213,11 +215,11 @@
   el.muted=false;await wait(140);
   el.volume=1;await wait(160);
   assert(!errors.length&&el.playbackRate<1.01,'mute handling');
-  click('.advanced');
-  await until(()=>q('button.back')&&q('canvas'),'advanced chart');
-  click('button.back');
-  await until(()=>q('.podcasts')&&q('#remember'),'return to controls');
-  checks.advanced=true;
+  assert(!doc().body.innerText.includes('Advanced'),'legacy popup entry still visible');
+  click('button.settings');
+  await until(()=>optionsOpened===1,'settings page did not open');
+  assert(q('#remember')&&q('#level').checked&&settings.levelVoices,'opening settings changed listening controls');
+  checks.settings=true;
   click('#master');
   await until(()=>!settings.enabled&&q('.play').disabled,'master off');
   await wait(150);

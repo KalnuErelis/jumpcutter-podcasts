@@ -38,7 +38,7 @@ import {
   settingsChanges2NewValues,
 } from "@/settings";
 import type { Settings } from '@/settings';
-import { defaultSettings } from '@/settings';
+import { defaultSettings, migrateStoredSettings } from '@/settings';
 import runRequiredMigrations from './migrations/runRequiredMigrations';
 
 // Remember that we need to attach the event listeners at the top level since it's a
@@ -50,19 +50,9 @@ import runRequiredMigrations from './migrations/runRequiredMigrations';
 // This is so we don't have to retrieve settings like this `storage.local.get(defaultSettings)` every time and can
 // instead `storage.local.get()`. This at least reduces chunk size, and may be better for performance.
 async function setNewSettingsKeysToDefaults() {
-  const existingSettingsP = storage.get();
-
-  // TODO perf: dynamic import for service worker
-  // const { defaultSettings } = await import(
-  //   /* webpackExports: ['defaultSettings'] */
-  //   '@/settings'
-  // );
-
-  const newSettings = {
-    ...defaultSettings,
-    ...(await existingSettingsP),
-  };
-  await storage.set(newSettings);
+  const stored = await storage.get();
+  await storage.set({ ...defaultSettings, ...migrateStoredSettings(stored) });
+  if ('advancedMode' in stored) await storage.remove('advancedMode');
 }
 
 const currentVersion = browserOrChrome.runtime.getManifest().version;

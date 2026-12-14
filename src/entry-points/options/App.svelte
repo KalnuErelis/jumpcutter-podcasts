@@ -30,9 +30,6 @@ along with Jump Cutter Browser Extension.  If not, see <https://www.gnu.org/lice
     defaultSettings,
     filterOutLocalStorageOnlySettings,
     getSettings,
-    OppositeDayMode_HIDDEN_BY_USER,
-    OppositeDayMode_OFF,
-    OppositeDayMode_UNDISCOVERED,
     setSettings,
     Settings,
   } from "@/settings";
@@ -150,20 +147,6 @@ along with Jump Cutter Browser Extension.  If not, see <https://www.gnu.org/lice
     { v: 'all-time', l: `♾️ ${getMessage('timeSavedAveragingMethodAllTime')}` },
     { v: 'exponential', l: `📉 ${getMessage('timeSavedAveragingMethodExponential')}`, },
   ];
-  const popupChartSpeedOptions: Array<{ v: Settings['popupChartSpeed'], l: string }> = [
-    { v: 'intrinsicTime', l: `▶️= ${getMessage('chartSpeedIntrinsicTime')}` },
-    { v: 'soundedSpeedTime', l: `▶️➗ ${getMessage('chartSpeedSoundedSpeedTime')}` },
-    { v: 'realTime', l: `🌎 ${getMessage('chartSpeedRealTime')}` },
-  ];
-
-  const rangeInputSettingsNamesCapitalized = [
-    { v: 'VolumeThreshold', l: `🔉🎚️ ${getMessage('volumeThreshold')}`, },
-    { v: 'SoundedSpeed', l: `🗣️▶️ ${getMessage('soundedSpeed')}`, },
-    { v: 'SilenceSpeedRaw', l: `🙊⏩ ${getMessage('silenceSpeed')}`, },
-    { v: 'MarginBefore', l: `⏱️⬅️ ${getMessage('marginBefore')}`, },
-    { v: 'MarginAfter', l: `⏱️➡️ ${getMessage('marginAfter')}`, },
-  ] as const;
-  const rangeInputAttrs = ['Min', 'Step', 'Max'] as const;
 
   // TODO add `rel` attribute to the link element?
   let editNativeShortcutsLinkUrl: string;
@@ -181,7 +164,6 @@ along with Jump Cutter Browser Extension.  If not, see <https://www.gnu.org/lice
     default: assertNever(BUILD_DEFINITIONS.BROWSER);
   }
 
-  // Yes, these don't take migartions into account at all. TODO.
   async function downloadFromSync() {
     Object.assign(settings, filterOutLocalStorageOnlySettings(await browserOrChrome.storage.sync.get()));
     settings = settings;
@@ -269,18 +251,8 @@ along with Jump Cutter Browser Extension.  If not, see <https://www.gnu.org/lice
             bind:checked={settings.enableDesyncCorrection}
           />
         {/if}
-        <!-- The English `useSeparateMarginSettingsForDifferentAlgorithms`
-        no longer uses `marginBefore` and `marginAfter` substitutions,
-        but some languages still do, so we need to keep all 3 substitutions
-        until that changes. -->
-        <CheckboxField
-          label="🔄 {getMessage('useSeparateMarginSettingsForDifferentAlgorithms', [
-            getMessage('marginBefore'),
-            getMessage('marginAfter'),
-            getMessage('useExperimentalAlgorithm'),
-          ])}"
-          bind:checked={settings.useSeparateMarginSettingsForDifferentAlgorithms}
-        />
+        <p><a target="_blank" rel="noopener noreferrer"
+          href={browserOrChrome.runtime.getURL('local-file-player/index.html')}>{getMessage('openLocalFile')}</a></p>
       </section>
       <section>
         <h3>{getMessage('hotkeys')}</h3>
@@ -347,116 +319,11 @@ along with Jump Cutter Browser Extension.  If not, see <https://www.gnu.org/lice
       <section>
         <h3>{getMessage('popup')}</h3>
         <section>
-          <h4><!-- 📈 -->{getMessage('chart')}</h4>
-          <NumberField
-            label="⏱️ {getMessage('chartLengthInSeconds')}"
-            bind:value={settings.popupChartLengthInSeconds}
-            required
-            min="0"
-          />
-          <NumberField
-            label="⏱️ {getMessage('chartJumpPeriod')}"
-            bind:value={settings.popupChartJumpPeriod}
-            required
-            min="0"
-            max="100"
-          />
-          <NumberField
-            label="📏 {getMessage('chartWidthPx')}"
-            bind:value={settings.popupChartWidthPx}
-            required
-            min="0"
-          />
-          <NumberField
-            label="📏 {getMessage('chartHeightPx')}"
-            bind:value={settings.popupChartHeightPx}
-            required
-            min="0"
-          />
-          <!-- ▶️ -->
-          <InputFieldBase
-            label="🚶 {getMessage('chartSpeed')}"
-            let:id
-          >
-            <select
-              {id}
-              bind:value={settings.popupChartSpeed}
-            >
-              {#each popupChartSpeedOptions as { v, l }}
-                <option value={v}>{l}</option>
-              {/each}
-            </select>
-          </InputFieldBase>
+          <h4>{getMessage('soundedSpeed')}</h4>
+          <NumberField label={getMessage('min')} bind:value={settings.popupSoundedSpeedMin} />
+          <NumberField label={getMessage('max')} bind:value={settings.popupSoundedSpeedMax} />
+          <NumberField label={getMessage('step')} bind:value={settings.popupSoundedSpeedStep} min={Number.MIN_VALUE} />
         </section>
-        <section>
-          <h4>{getMessage('rangeSlidersAttributes')}</h4>
-          <p>{getMessage('rangeSlidersAttributesNote')}</p>
-          <div style="overflow-x: auto;">
-            <table style="margin: 0.75rem 0;">
-              <thead>
-                <th>{getMessage('input')}</th>
-                {#each [
-                  getMessage('min'),
-                  getMessage('step'),
-                  getMessage('max'),
-                ] as l}
-                  <th>{l}</th>
-                {/each}
-              </thead>
-              <tbody>
-                {#each rangeInputSettingsNamesCapitalized as rangeInputSettingNameCapitalized}
-                  <tr>
-                    <td>{rangeInputSettingNameCapitalized.l}</td>
-                    {#each rangeInputAttrs as attr}
-                      <td>
-                        <!-- TODO is the way we handle 'Step' ok? Maybe we should just convert 0 to `"any"`?
-                        Or use a checkbox that sets it to "any"? -->
-                        <input
-                          style="width: 14ch"
-                          type="number"
-                          step="any"
-                          min={attr === 'Step' ? Number.MIN_VALUE : ''}
-                          bind:value={settings[`popup${rangeInputSettingNameCapitalized.v}${attr}`]}
-                        />
-                      </td>
-                    {/each}
-                  </tr>
-                {/each}
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        {#if settings.enableHotkeys} <!-- TODO Are you sure this needs to be hidden? -->
-          <CheckboxField
-            label="⌨️🚫 {getMessage('disableHotkeysWhileInputFocused')}"
-            bind:checked={settings.popupDisableHotkeysWhileInputFocused}
-          />
-        {/if}
-        <CheckboxField
-          label="☑️ {getMessage('autofocusEnabledInput', getMessage('enable'))}"
-          bind:checked={settings.popupAutofocusEnabledInput}
-        />
-        {#if settings.oppositeDayMode !== OppositeDayMode_UNDISCOVERED}
-          <!-- TODO translate -->
-          <CheckboxField
-            label='🔀 Show the "Opposite day" checkbox'
-            checked={settings.oppositeDayMode !== OppositeDayMode_HIDDEN_BY_USER}
-            on:change={e => {
-              assertDev(e.currentTarget instanceof HTMLInputElement);
-
-              if (e.currentTarget.checked) {
-                settings.oppositeDayMode = OppositeDayMode_OFF;
-              } else {
-                settings.oppositeDayMode = OppositeDayMode_HIDDEN_BY_USER;
-              }
-            }}
-          />
-        {/if}
-        <CheckboxField
-          label="🔗 {getMessage('alwaysShowOpenLocalFileLink', getMessage('openLocalFile'))}"
-          bind:checked={settings.popupAlwaysShowOpenLocalFileLink}
-        />
         <section>
           <h4>{getMessage('popupSpecificHotkeys')}</h4>
           <HotkeysTable

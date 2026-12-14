@@ -4,8 +4,7 @@
 // fixture remains the active tab so real extension ports and controls are used.
 const assert = require('node:assert/strict');
 const { execFileSync } = require('node:child_process');
-const { readFileSync, readdirSync } = require('node:fs');
-const { resolve, join } = require('node:path');
+const { resolve } = require('node:path');
 const { setTimeout: wait } = require('node:timers/promises');
 
 const build = resolve(process.argv[2]);
@@ -69,28 +68,7 @@ async function playSilence() {
   await video.play();
 }
 
-function trackChart() {
-  const timers = new Set();
-  const start = window.setInterval, stop = window.clearInterval;
-  window.setInterval = (...args) => {
-    const id = start(...args);
-    timers.add(id);
-    return id;
-  };
-  window.clearInterval = id => { timers.delete(id); stop(id); };
-  let mounts = 0;
-  new MutationObserver(changes => {
-    for (const change of changes) for (const node of change.addedNodes)
-      if (node.nodeName === 'CANVAS' || node.querySelector?.('canvas')) mounts++;
-  }).observe(document, { subtree: true, childList: true });
-  window.chartStats = () => ({ mounts, intervals: timers.size, canvases: document.querySelectorAll('canvas').length });
-}
-
 async function main() {
-  const dir = join(build, 'chunks');
-  const chartFile = readdirSync(dir).find(file =>
-    file.endsWith('.js') && readFileSync(join(dir, file), 'utf8').includes('prototype.streamTo='));
-  assert(chartFile, 'Cannot identify the chart bundle to simulate a slow first load');
   browser('--extension', build, 'open', site);
   const host = new URL(browser('get', 'cdp-url')).host;
   const target = url => until(url, async () =>
@@ -106,54 +84,34 @@ async function main() {
   await popup.send('Page.enable');
   await popup.send('Runtime.enable');
   await popup.send('Log.enable');
-  await popup.send('Page.addScriptToEvaluateOnNewDocument', { source: '(' + trackChart + ')()' });
   const problems = [];
   popup.events['Runtime.exceptionThrown'] = ({ exceptionDetails: e }) =>
     problems.push(e.exception?.description ?? e.text);
   popup.events['Log.entryAdded'] = ({ entry }) => {
     if (/preload/i.test(entry.text) || entry.level === 'error') problems.push(entry.text);
   };
-  let requests = 0;
-  popup.events['Fetch.requestPaused'] = async ({ requestId }) => {
-    requests++;
-    await wait(750);
-    await popup.send('Fetch.continueRequest', { requestId });
-  };
-  await popup.send('Fetch.enable', { patterns: [{ urlPattern: '*/chunks/' + chartFile }] });
-  await popup.send('Page.reload', { ignoreCache: true });
-  await until('delayed chart loading', () => requests);
-  const hasChart = () => popup.evaluate('!!document.querySelector("canvas")');
-  const isPainted = () => popup.evaluate(
-    'document.querySelector("canvas")?.getContext("2d").getImageData(0, 0, 1, 1).data[3] > 0'
-  );
-  await until('painted chart', isPainted);
-  await wait(300);
-  const started = await popup.evaluate('chartStats()');
-  console.log({ requests, started, problems });
-  assert.deepEqual(problems, []);
-  assert.equal(requests, 1);
-  assert.equal(started.mounts, 1);
-  assert.equal(started.canvases, 1);
-  const clickChart = () => popup.evaluate('document.querySelector("canvas").click()');
-  await clickChart();
-  await until('chart click to pause', () => page.evaluate('document.querySelector("video").paused'));
-  await clickChart();
-  await until('chart click to resume', playingFast);
-  const toggle = () => popup.evaluate('document.querySelector("input[type=checkbox]").click()');
-  await toggle();
-  await until('disabled chart teardown', async () => !(await hasChart()));
-  assert.equal((await popup.evaluate('chartStats()')).intervals, 0);
-  await toggle();
+  const connected = () => popup.evaluate('!!document.querySelector("button.play:enabled")');
+  const disconnected = () => popup.evaluate('!!document.querySelector("button.play:disabled")');
+  const click = selector => popup.evaluate(`document.querySelector("${selector}").click()`);
+  await until('connected podcast controls', connected);
+  assert.equal(await popup.evaluate('document.querySelectorAll(".trace canvas").length'), 1);
+  await click('button.play');
+  await until('pause', () => page.evaluate('document.querySelector("video").paused'));
+  await click('button.play');
+  await until('resume', playingFast);
+  await click('#master');
+  await until('disabled transport', disconnected);
+  await until('native speed', () => page.evaluate('document.querySelector("video").playbackRate === 1'));
+  await click('#master');
   await until('reactivated playback', playingFast);
-  await until('reactivated chart', isPainted);
-  assert.equal((await popup.evaluate('chartStats()')).intervals, started.intervals);
+  await until('reactivated transport', connected);
   await page.send('Page.reload');
-  await until('old chart teardown on tab reload', async () => !(await hasChart()));
-  await wait(200);
-  const stopped = await popup.evaluate('chartStats()');
-  assert.equal(stopped.intervals, 0);
+  await until('disconnected after tab reload', disconnected);
+  await click('button.settings');
+  const options = await connect(await target('/options/index.html'));
+  await until('saved channels page', () => options.evaluate('!!document.querySelector("#channels")'));
   assert.deepEqual(problems, []);
-  console.log({ stopped, pauseResume: true, disableEnable: true, navigation: true });
+  console.log({ pauseResume: true, disableEnable: true, navigation: true, settings: true });
 }
 
 main().catch(error => { console.error(error); process.exitCode = 1; })

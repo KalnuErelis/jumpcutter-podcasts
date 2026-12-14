@@ -21,7 +21,7 @@ This is an independent Chromium extension based on [WofWca’s Jump Cutter](http
 
 The player shows time saved from pauses separately from your chosen speech speed. Go back 15 seconds, play or pause, skip ahead 30 seconds, or choose a sleep timer from 5 to 90 minutes. Closing the popup keeps the countdown running in this tab. Reloading the page, closing it or disabling the extension clears it.
 
-Click **Saved for** to return to the shared settings. The extension’s settings page lets you review, forget and undo removal of a saved channel. **Advanced** opens the original global controls. Choose **Podcast controls** to return to the per-channel settings and voice leveler.
+Click **Saved for** to return to the shared settings. **Settings** opens a separate tab where you can review saved channels, forget a channel, undo removal, or change keyboard shortcuts.
 
 <img src="docs/saved-channels.png" width="714" alt="Two saved channels with different speed and pause settings">
 
@@ -32,12 +32,12 @@ Click **Saved for** to return to the shared settings. The extension’s settings
 3. Open `chrome://extensions`, turn on **Developer mode** and click **Load unpacked**. In Ardia, open **Settings → Profiles → Extensions** instead.
 4. Select the folder containing `manifest.json`. Disable any other copy of Jump Cutter, refresh YouTube and start a podcast.
 
-**Updating from v4?** Back up the old folder. Replace its contents with the new files, keep the same folder path, then click **Reload** on the extension and refresh YouTube. This keeps the extension ID and lets Chrome reuse your settings. Unpacked extensions do not update automatically. [Get v4 for rollback](https://github.com/KalnuErelis/jumpcutter-podcasts/releases/tag/v4).
+**Updating?** Back up the old folder. Replace its contents with the new files, keep the same folder path, then click **Reload** on the extension and refresh YouTube. This keeps the extension ID and lets Chrome reuse your settings. Unpacked extensions do not update automatically. [Earlier releases](https://github.com/KalnuErelis/jumpcutter-podcasts/releases).
 
 ## Local processing and limits
 
 - The manifest targets `https://www.youtube.com/*`. It includes videos beyond podcasts. It requests `storage` and `scripting`. The optional cloning controller uses scripting on the same origin.
-- Audio is processed on your device. This fork has no analytics service or audio upload. The browser stores settings and aggregate listening counters locally. Manual sync in the advanced options excludes channel presets.
+- Audio is processed on your device. This fork has no analytics service or audio upload. The browser stores settings and aggregate listening counters locally. Manual sync in Settings excludes channel presets.
 - A saved preset contains a channel handle or channel ID, speed, pause strength and three switches. It has no video title, URL, transcript or audio. A channel can be recognized only on a matching watch page with an owner link. A renamed handle may need a new preset.
 - The leveler changes the gain of the whole mix. Very faint voices can remain quiet. Music, background noise and poor recordings can affect both effects. It provides sample peak control, with no voice separation or true-peak mastering.
 - If WebAssembly is unavailable, the pause detector can fall back to TypeScript. If the leveler fails, the original audio stays connected. The popup shows the current detector when a player is connected.

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Share the curve between installation, slider changes and leaving advanced mode.
+// Shared by installation, slider changes and channel presets.
 export function podcastSettings(slider: number) {
   const strength = slider / 100;
   return {

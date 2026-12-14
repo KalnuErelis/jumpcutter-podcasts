@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Verify the bundled v4 -> v5 update with a local WebExtension storage mock.
+// Verify updates from the v4 and v5 builds with a local WebExtension storage mock.
 // No profile, browsing data or extension account is accessed.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -30,6 +30,10 @@ async function boot(folder, previous) {
     async set(changes) {
       writes.push(Object.keys(changes));
       Object.assign(stored,structuredClone(changes));
+    },
+    async remove(key) {
+      writes.push([key]);
+      delete stored[key];
     },
   };
   const chrome = {
@@ -71,33 +75,52 @@ if (before === '--defaults') {
   boot(current).then(({stored})=>console.log(JSON.stringify(stored)));
 } else (async()=>{
   const {stored:old} = await boot(before);
-  assert.equal(old.__lastHandledUpdateToVersion,'1.32.2.4');
+  const previous=old.__lastHandledUpdateToVersion;
+  assert(['1.32.2.4','1.32.2.5'].includes(previous));
   old.soundedSpeed=1.35;
   old.lifetimeTimeSavedComparedToSoundedSpeed=392.375;
   const {stored,icons,change} = await boot(current,old);
-  assert.equal(stored.__lastHandledUpdateToVersion,'1.32.2.5');
+  assert(!('advancedMode' in stored));
   for(const [name,value] of Object.entries(old)) {
-    if(name!=='__lastHandledUpdateToVersion') assert.deepEqual(stored[name],value,name);
+    if(name!=='__lastHandledUpdateToVersion'&&name!=='advancedMode') assert.deepEqual(stored[name],value,name);
   }
   const added=Object.keys(stored).filter(k=>!(k in old)).sort();
-  assert.deepEqual(added,['channelPresets','levelVoices','rewindOnResume','shortenPauses']);
+  const podcastKeys=['channelPresets','levelVoices','rewindOnResume','shortenPauses'];
+  assert.deepEqual(added,previous==='1.32.2.4'?podcastKeys:[]);
   assert.deepEqual(stored.channelPresets,{});
   assert.equal(stored.levelVoices,false);
   assert.equal(stored.rewindOnResume,false);
   assert.equal(stored.shortenPauses,true);
   const preset={soundedSpeed:1.75,shortenPauses:true,rewindOnResume:true,levelVoices:true,simpleSlider:78};
+  const legacy={...old,enabled:false,advancedMode:true,experimentalControllerType:2,simpleSlider:50,
+    silenceSpeedSpecificationMethod:'absolute',marginBefore:.05,marginAfter:.03,volumeThreshold:.01};
+  if(previous==='1.32.2.5')Object.assign(legacy,{
+    channelPresets:{'@sample':preset},shortenPauses:false,levelVoices:true,rewindOnResume:true,
+  });
+  const {stored:upgraded}=await boot(current,legacy);
+  assert(!('advancedMode' in upgraded));
+  assert.equal(upgraded.experimentalControllerType,stored.experimentalControllerType);
+  assert.equal(upgraded.silenceSpeedSpecificationMethod,'relativeToSoundedSpeed');
+  assert.equal(upgraded.marginBefore,0);
+  assert.equal(upgraded.marginAfter,.32);
+  assert.equal(upgraded.volumeThreshold,.0033);
+  assert.equal(upgraded.silenceSpeedRaw,2.65);
+  for(const key of ['enabled','simpleSlider','soundedSpeed','lifetimeTimeSavedComparedToSoundedSpeed',...podcastKeys]){
+    assert.deepEqual(upgraded[key],legacy[key]??stored[key],key);
+  }
   await change('channelPresets',{'@sample':preset});
   const restart = await boot(current,stored);
   assert.deepEqual(restart.stored,stored);
   assert.equal(restart.writes.length,0);
   await change('shortenPauses',false);
-  await change('advancedMode',true);
+  await change('shortenPauses',true);
   await change('enabled',false);
   await change('enabled',true);
   assert.deepEqual(icons, ['','steady-','','off-',''].map(style=>'/icons/podcast-'+style+'64.png'));
   const fresh = await boot(current);
   assert.equal(fresh.stored.soundedSpeed,1);
   assert.equal(fresh.stored.simpleSlider,33);
-  for(const key of added) assert.deepEqual(fresh.stored[key],key==='channelPresets'?{}:key==='shortenPauses');
-  console.log(JSON.stringify({retained:Object.keys(old).length-1,added,restart:true,fresh:true,icons}));
+  for(const key of podcastKeys)assert.deepEqual(fresh.stored[key],key==='channelPresets'?{}:key==='shortenPauses');
+  assert(!('advancedMode' in fresh.stored));
+  console.log(JSON.stringify({previous,added,legacyUpgraded:true,restart:true,fresh:true,icons}));
 })().catch(err=>{console.error(err.stack.split('\n').slice(-6).join('\n'));process.exitCode=1;});

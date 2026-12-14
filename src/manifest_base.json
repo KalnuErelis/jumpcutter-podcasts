@@ -1,7 +1,7 @@
 {
   "name": "Jump Cutter – YouTube Podcasts (local)",
-  "version_name": "1.32.2-podcast.5-rust",
-  "version": "1.32.2.5",
+  "version_name": "1.32.2-podcast.6-rust",
+  "version": "1.32.2.6",
   "description": "Shorten podcast pauses, balance quiet and loud voices, and remember your listening settings per YouTube channel.",
   "permissions": ["storage", "scripting"],
   "content_security_policy": {

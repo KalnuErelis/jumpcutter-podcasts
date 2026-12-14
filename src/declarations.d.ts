@@ -21,8 +21,6 @@
 // https://github.com/tsconfig/bases#svelte-tsconfigjson
 /// <reference types="svelte" />
 
-declare module 'tippy.js/dist/tippy.css'; // Not sure if it's the best way to go about suppressing that error.
-
 declare const IS_DEV_MODE: boolean;
 declare const BUILD_DEFINITIONS: {
   BROWSER: 'chromium' | 'gecko',

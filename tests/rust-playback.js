@@ -3,6 +3,8 @@
 (async()=>{
  const wait=t=>new Promise(r=>setTimeout(r,t));
  const settings=structuredClone(defaults);
+ // Even a stale profile, before its background worker has migrated, must open the listening panel.
+ if(mode==='panel')settings.advancedMode=true;
  if(mode==='strong')Object.assign(settings,{silenceSpeedRaw:3.4,volumeThreshold:.01,marginAfter:.14,simpleSlider:100});
  function signal(){
    const listeners=new Set();

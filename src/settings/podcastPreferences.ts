@@ -14,11 +14,10 @@ export interface PodcastPreset {
 
 export type PodcastPreferences = PodcastPreset & {
   channelPresets: Record<string, PodcastPreset>;
-  advancedMode: boolean;
 };
 
 export function currentPreset(base: PodcastPreferences, key?: string): PodcastPreset {
-  const saved = key && !base.advancedMode ? base.channelPresets?.[key] : undefined;
+  const saved = key ? base.channelPresets?.[key] : undefined;
   const source = saved ?? base;
   return {
     soundedSpeed: source.soundedSpeed,
@@ -30,7 +29,7 @@ export function currentPreset(base: PodcastPreferences, key?: string): PodcastPr
 }
 
 export function changePodcast(base: PodcastPreferences, key: string | undefined, changes: Partial<PodcastPreset>) {
-  if (key && !base.advancedMode && base.channelPresets?.[key]) {
+  if (key && base.channelPresets?.[key]) {
     const next = { ...currentPreset(base, key), ...changes };
     return { channelPresets: { ...base.channelPresets, [key]: next } };
   }
@@ -47,7 +46,7 @@ export function togglePreset(base: PodcastPreferences, key: string) {
 
 // Resolve changes locally in each player. Applying a channel never rewrites another tab's defaults.
 export function forChannel(base: Settings, key?: string): Settings {
-  if (base.advancedMode || !key || !base.channelPresets?.[key]) return base;
+  if (!key || !base.channelPresets?.[key]) return base;
   const preset = currentPreset(base, key);
   return { ...base, ...preset, ...podcastSettings(preset.simpleSlider), silenceSpeedSpecificationMethod: 'relativeToSoundedSpeed' };
 }

@@ -56,7 +56,6 @@ export async function startSendingTimeSavedMessagesForBadge(
   const timeSavedTracker = await timeSavedTrackerPromise
   const maybeSendTimeSavedInfo = () => {
     let timeSaved: string
-    // Time calculations from `TimeSaved.svelte`.
     // TODO feat: an option to show speed compared to intrinsic speed,
     // or absolute value.
     switch (settings.timeSavedRepresentation) {

@@ -54,27 +54,6 @@ export interface Settings {
 
   // TODO I made this purely for testing. For release we'll probably need something better.
   experimentalControllerType: SettingsControllerKind,
-  /**
-   * Why do we need this? Controller algorithms are quite different and each have their advantages and disadvantages,
-   * which need to be considered when choosing settings such as margin(Before|After). For example, some people may hate
-   * audio distortion that is caused by the way marginBefore works in specifically the stretching algorithm, so they
-   * may want to set it to 0 for that algorithm specifically, while choosing a different value for the cloning algorithm
-   * as it is devoid of such a disadvantage.
-   *
-   * May want to replace this with a list of settings keys and rename it in the future.
-   * Because we also already added `volumeThreshold` to the list.
-   */
-  useSeparateMarginSettingsForDifferentAlgorithms: boolean,
-  // Settings for the currently active algorithm are not synced (just in case you decided to use them).
-  // Which is a bit confusing and wasteful in terms of storage space. But not too bad.
-  algorithmSpecificSettings: {
-    [P in SettingsControllerKind]: {
-      [P in keyof Pick<
-        Settings,
-        'volumeThreshold' | 'marginBefore' | 'marginAfter'
-      >]: Settings[P];
-    };
-  },
 
   applyTo: 'videoOnly' | 'audioOnly' | 'both',
 
@@ -96,45 +75,9 @@ export interface Settings {
   enableHotkeys: boolean,
   hotkeys: HotkeyBinding[],
 
-  /**
-   * In case input controls and hotkeys are intersecting in popup.
-   * kind of looks like a half-assed solution, no? TODO.
-   */
-  popupDisableHotkeysWhileInputFocused: boolean,
-  /**
-   * This comes in especially handy when `popupDisableHotkeysWhileInputFocused === true`.
-   * TODO but when `popupDisableHotkeysWhileInputFocused === true && popupAutofocusEnabledInput === true` it is
-   * practically impossible to use hotkeys in the popup as removing focus is done with "Esc", which also closes the
-   * popup. These options are considered "Advanced" so I think we can remove then without worrying too much.
-   */
-  popupAutofocusEnabledInput: boolean,
-  popupChartWidthPx: number,
-  popupChartHeightPx: number,
-  popupChartLengthInSeconds: number,
-  /** Expressed as a percentage. */
-  popupChartJumpPeriod: number,
-  popupChartSpeed: 'realTime' | 'intrinsicTime' | 'soundedSpeedTime', // TODO add 'intrinsicTimeRelativeToSounded'
-  popupAlwaysShowOpenLocalFileLink: boolean,
-
-  popupVolumeThresholdMin: number,
-  popupVolumeThresholdMax: number,
-  popupVolumeThresholdStep: number,
-
   popupSoundedSpeedMin: number,
   popupSoundedSpeedMax: number,
   popupSoundedSpeedStep: number,
-
-  popupSilenceSpeedRawMin: number,
-  popupSilenceSpeedRawMax: number,
-  popupSilenceSpeedRawStep: number,
-
-  popupMarginBeforeMin: number,
-  popupMarginBeforeMax: number,
-  popupMarginBeforeStep: number,
-
-  popupMarginAfterMin: number,
-  popupMarginAfterMax: number,
-  popupMarginAfterStep: number,
 
   // But `overrideWebsiteHotkeys` is not applicable to popup-specific hotkeys.
   // TODO refactor use `Array<Omit<HotkeyBinding, 'overrideWebsiteHotkeys'>>`?
@@ -182,7 +125,6 @@ export interface Settings {
 
   __lastHandledUpdateToVersion?: `${number}.${number}.${number}`,
 
-  advancedMode: boolean,
   simpleSlider: number,
 
   /**
@@ -209,11 +151,6 @@ export const enum OppositeDayMode {
   HIDDEN_BY_USER = 'hiddenByUser',
 }
 
-export const OppositeDayMode_UNDISCOVERED = OppositeDayMode.UNDISCOVERED;
-export const OppositeDayMode_ON = OppositeDayMode.ON;
-export const OppositeDayMode_OFF = OppositeDayMode.OFF;
-export const OppositeDayMode_HIDDEN_BY_USER = OppositeDayMode.HIDDEN_BY_USER;
-
 // https://developer.chrome.com/apps/storage#property-onChanged-changes
 export type MyStorageChanges = {
   [P in keyof Settings]?: {
@@ -233,5 +170,3 @@ export * from './togglableSettings';
 export * from './onChanged';
 export * from './localStorageOnlyKeys';
 export * from './filterOutLocalStorageOnlySettings';
-export * from './changeAlgorithmAndMaybeRelatedSettings';
-export * from './popupAdjustableRangeInputs';

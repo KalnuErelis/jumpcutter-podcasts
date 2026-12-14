@@ -47,7 +47,7 @@ async function exercise(fault){
   };
   if(document.querySelector('video'))throw Error('Use an empty test page');
   const storage=chrome.storage.local;
-  const initial=await storage.get(['soundedSpeed','enabled','popupChartWidthPx','advancedMode']);
+  const initial=await storage.get(['soundedSpeed','enabled','popupSoundedSpeedStep']);
   const rate=48000;
   const pcm=new Uint8Array(44+rate*16*2),view=new DataView(pcm.buffer);
   for(const [offset,tag] of [[0,'RIFF'],[8,'WAVEfmt '],[36,'data']])pcm.set(new TextEncoder().encode(tag),offset);
@@ -86,7 +86,7 @@ async function exercise(fault){
     }
     await until(()=>a.playbackRate>1,'initial');
     await wait(180);writes=0;
-    for(let i=1;i<=12;i++)await storage.set({popupChartWidthPx:400+i});
+    for(let i=1;i<=12;i++)await storage.set({popupSoundedSpeedStep:i/100});
     await wait(350);
     const cosmeticWrites=writes;
     await storage.set({soundedSpeed:1.25});

@@ -6,6 +6,7 @@
   import type { Settings } from '@/settings';
   import { ControllerKind_STRETCHING } from '@/settings';
   import type { TelemetryMessage } from '../content/AllMediaElementsController';
+  import { browserOrChrome } from '@/webextensions-api-browser-or-chrome';
   import VoiceTrace from './VoiceTrace.svelte';
 
   type PanelSettings = PodcastPreferences & Pick<Settings, 'enabled' | 'lifetimeTimeSavedComparedToSoundedSpeed'
@@ -207,14 +208,13 @@
         {/each}
       </select>
     </label>
-    <button type="button" class="advanced" on:click={() => update({advancedMode:true})}>
-      Advanced
+    <button type="button" class="settings" on:click={() => browserOrChrome.runtime.openOptionsPage()}>
+      Settings
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3.5 4.5 4.5L6 12.5"/></svg>
     </button>
   </footer>
 </main>
 <style>
-  :global(body:has(.podcasts)) { padding: 0; border: 0; }
   .podcasts {
     --paper:#fcfbf8; --ink:#242324; --soft:#6b6662; --line:#1e151416; --well:#edebe7;
     --orange:#b83a12; --accent:#f86534; --accent-ink:#fff;
@@ -272,7 +272,7 @@
   h2, .copy b { font-size:14px; letter-spacing:-.24px; font-weight:630; margin:0; }
   .stepper { display:flex; align-items:center; gap:4px; margin-right:-5px; }
   .stepper button { width:32px; height:32px; font-size:20px; font-weight:450; }
-  .stepper button:enabled:hover,.advanced:hover { background:var(--well); }
+  .stepper button:enabled:hover,.settings:hover { background:var(--well); }
   output { display:inline-block; min-width:47px; font-weight:660; font-size:15px; text-align:center; }
   .speeds { display:flex; gap:5px; margin-top:7px; }
   .speeds button { flex:1; min-height:33px; background:var(--well); font-size:13px; font-weight:590; }
@@ -280,7 +280,7 @@
   .speeds button[aria-pressed=true]:enabled { background:var(--ink); color:var(--paper); }
   .effects { padding:5px 0; }
   .effect { min-height:54px; gap:12px; }
-  .effect svg,.remember svg,.advanced svg { width:20px; height:20px; fill:none; stroke:currentColor;
+  .effect svg,.remember svg,.settings svg { width:20px; height:20px; fill:none; stroke:currentColor;
     stroke-width:1.65; stroke-linecap:round; stroke-linejoin:round; flex:none; }
   .effect svg { color:var(--soft); }
   .effect:has(input:checked) svg { color:var(--orange); }
@@ -319,8 +319,8 @@
   .sleep:focus-within { outline:2px solid var(--orange); }
   .sleep select { position:absolute; inset:0; width:100%; height:100%; opacity:0; font-size:16px; }
   .sleep select:enabled { cursor:pointer; }
-  .advanced { font-weight:550; gap:3px; min-height:30px; padding:0 6px; margin-right:-8px; }
-  .advanced svg { width:14px; height:14px; }
+  .settings { font-weight:550; gap:3px; min-height:36px; padding:0 6px; margin-right:-8px; }
+  .settings svg { width:14px; height:14px; }
   @media (prefers-reduced-motion: reduce) {
     button, input[type=checkbox], input[type=checkbox]::before { transition:none; }
     button:enabled:active { transform:none; }

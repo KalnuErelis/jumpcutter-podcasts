@@ -25,12 +25,9 @@ import type { ControllerSettings } from
 import { getAbsoluteClampedSilenceSpeed } from '@/settings';
 
 export default function extensionSettings2ControllerSettings(extensionSettings: ExtensionSettings): ControllerSettings {
-  const simple = !extensionSettings.advancedMode;
-  const keepPauses = simple && extensionSettings.shortenPauses === false;
+  const keepPauses = extensionSettings.shortenPauses === false;
   return {
-    levelVoices: simple && !!extensionSettings.levelVoices,
-    // So we don't have to copy all the properties with `...extensionSettings`.
-    advancedMode: extensionSettings.advancedMode,
+    levelVoices: !!extensionSettings.levelVoices,
     soundedSpeed: extensionSettings.soundedSpeed,
     volumeThreshold: keepPauses ? 0 : extensionSettings.volumeThreshold,
     marginBefore: extensionSettings.marginBefore,

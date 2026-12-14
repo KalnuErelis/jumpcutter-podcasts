@@ -72,7 +72,6 @@ export type ControllerSettings =
     | 'marginBefore'
     | 'marginAfter'
     | 'enableDesyncCorrection'
-    | 'advancedMode'
     | 'levelVoices'
   > & {
     silenceSpeed: number,
@@ -550,13 +549,13 @@ export default class Controller {
   }
 
   private detectionSettings() {
-    const { advancedMode, volumeThreshold } = this.settings;
+    const { volumeThreshold } = this.settings;
     return {
       suspended: this.element.muted || this.element.volume === 0 || !volumeThreshold,
-      adaptive: !advancedMode,
+      adaptive: true,
       durationThreshold: this._getSilenceDetectorNodeDurationThreshold(),
       volumeThreshold,
-      inputGain: advancedMode ? 1 : this.element.volume,
+      inputGain: this.element.volume,
     };
   }
 

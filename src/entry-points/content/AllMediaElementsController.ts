@@ -472,7 +472,7 @@ export default class AllMediaElementsController {
       channelWatch.stop();
       this.refreshChannel = undefined;
     });
-    onDetach(rewindAfterBreak(el, () => !settings.advancedMode && settings.rewindOnResume));
+    onDetach(rewindAfterBreak(el, () => settings.rewindOnResume));
     const restoreOtherPlayer = () => {
       if (!this.mayHaveOtherPlayers || !current()) return;
       if (!el.paused && !isElementIneligibleBecauseMuted(el, settings)) return;

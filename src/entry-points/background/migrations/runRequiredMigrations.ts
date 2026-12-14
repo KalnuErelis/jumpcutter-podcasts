@@ -22,12 +22,9 @@ import migrateFrom1_3_0 from "./migrateFrom1_3_0";
 import migrateFrom1_6_0 from "./migrateFrom1_6_0";
 import migrateFrom1_8_0 from "./migrateFrom1_8_0";
 import migrateFrom1_10_0 from "./migrateFrom1_10_0";
-import migrateFrom1_16_7 from "./migrateFrom1_16_7";
 import migrateFrom1_18_2 from "./migrateFrom1_18_2";
 import migrateFrom1_18_3 from "./migrateFrom1_18_3";
-import migrateFrom1_22_1 from "./migrateFrom1_22_1";
 import migrateFrom1_25_1 from "./migrateFrom1_25_1";
-import migrateFrom1_27_5 from "./migrateFrom1_27_5";
 import migrateFrom1_32_1 from "./migrateFrom1_32_1";
 
 function compareVersions(a: string, b: string) {
@@ -65,12 +62,9 @@ if (BUILD_DEFINITIONS.BROWSER !== 'gecko') {
 }
 // Post-Firefox extensions store migrations
 sortedMigrationsFrom.push(
-  { ver: '1.16.7', fn: migrateFrom1_16_7, },
   { ver: '1.18.2', fn: migrateFrom1_18_2, },
   { ver: '1.18.3', fn: migrateFrom1_18_3, },
-  { ver: '1.22.1', fn: migrateFrom1_22_1, },
   { ver: '1.25.1', fn: migrateFrom1_25_1, },
-  { ver: '1.27.5', fn: migrateFrom1_27_5, },
   { ver: '1.32.1', fn: migrateFrom1_32_1, },
 );
 

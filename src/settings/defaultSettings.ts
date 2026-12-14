@@ -22,7 +22,6 @@ import { enabledSettingDefaultValue, OppositeDayMode } from './';
 import type { Settings } from './';
 import { ControllerKind } from './ControllerKind';
 import { HotkeyAction } from '@/hotkeys';
-import { getGeckoLikelyMaxNonMutedPlaybackRate } from '@/helpers';
 import { browserHasAudioDesyncBug } from '@/helpers/browserHasAudioDesyncBug';
 import { isMobile } from '@/helpers/isMobile';
 import { podcastSettings } from './podcastSettings';
@@ -62,17 +61,6 @@ export const defaultSettings: Readonly<Settings> = {
   previousMarginAfter:  ElementPlaybackControllerStretchingSpecificDefaults.marginAfter,
 
   experimentalControllerType: ControllerKind.STRETCHING,
-  useSeparateMarginSettingsForDifferentAlgorithms: true,
-  algorithmSpecificSettings: {
-    [ControllerKind.CLONING]: {
-      volumeThreshold: 0.010,
-      marginBefore: 0.050,
-      marginAfter: 0.030,
-    },
-    [ControllerKind.STRETCHING]: {
-      ...ElementPlaybackControllerStretchingSpecificDefaults,
-    },
-  },
 
   applyTo: 'videoOnly',
 
@@ -179,45 +167,11 @@ export const defaultSettings: Readonly<Settings> = {
     },
   ],
 
-  popupDisableHotkeysWhileInputFocused: true,
-  popupAutofocusEnabledInput: false,
-  popupChartWidthPx: 400,
-  popupChartHeightPx: 50,
-  popupChartLengthInSeconds: 8,
-  // TODO maybe even if `popupChartSpeed === 'intrinsicTime'` the period still should be in real time?
-  // At least as an option? But we're now expressing it as a fraction of chart length.
-  popupChartJumpPeriod: 0,
-  popupChartSpeed: 'soundedSpeedTime',
-  popupAlwaysShowOpenLocalFileLink: true,
-
-  // Remember that "step" also controls what the input does when you control it with the keyboard,
-  // aside from the mouse.
-  popupVolumeThresholdMin: 0,
-  popupVolumeThresholdMax: 0.050,
-  popupVolumeThresholdStep: 0.0001,
-
   popupSoundedSpeedMin: 0.25,
-  popupSoundedSpeedMax: 4, // BUILD_DEFINITIONS.BROWSER === 'gecko' ? getGeckoLikelyMaxNonMutedPlaybackRate()
+  popupSoundedSpeedMax: 4,
   // YouTube has a slider where they use a step of 0.05,
   // let's keep this in line so that people feel at home.
   popupSoundedSpeedStep: 0.05,
-
-  popupSilenceSpeedRawMin: 1,
-  // See the comment in `getAbsoluteClampedSilenceSpeed` definition on why `max` is different
-  // for different browsers.
-  popupSilenceSpeedRawMax: BUILD_DEFINITIONS.BROWSER === 'gecko'
-    // But if the browser gets upgraded, this will remain at 4. Doesn't matter?
-    ? Math.min(8, getGeckoLikelyMaxNonMutedPlaybackRate())
-    : 8,
-  popupSilenceSpeedRawStep: 0.05,
-
-  popupMarginBeforeMin: 0,
-  popupMarginBeforeMax: 0.5,
-  popupMarginBeforeStep: 0.010,
-
-  popupMarginAfterMin: 0,
-  popupMarginAfterMax: 0.5,
-  popupMarginAfterStep: 0.010,
 
   popupSpecificHotkeys: [
     {
@@ -272,8 +226,20 @@ export const defaultSettings: Readonly<Settings> = {
 
   enableDesyncCorrection: browserHasAudioDesyncBug,
 
-  advancedMode: false,
   simpleSlider: simpleSliderDefaultVal,
 
   oppositeDayMode: OppositeDayMode.UNDISCOVERED,
 };
+
+// A legacy popup could override the detector independently of the pause slider.
+// Restore the same curve as returning to podcast controls, including on sync import.
+export function migrateStoredSettings(stored: Partial<Settings> & { advancedMode?: boolean }): Partial<Settings> {
+  const { advancedMode, ...settings } = stored;
+  if (advancedMode || settings.experimentalControllerType === ControllerKind.CLONING) {
+    Object.assign(settings, podcastSettings(settings.simpleSlider ?? simpleSliderDefaultVal), {
+      experimentalControllerType: defaultSettings.experimentalControllerType,
+      silenceSpeedSpecificationMethod: defaultSettings.silenceSpeedSpecificationMethod,
+    });
+  }
+  return settings;
+}

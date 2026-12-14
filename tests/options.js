@@ -13,7 +13,8 @@
   };
   const handlers=new Set(),messages=await(await fetch('/messages')).json();
   const local={...defaults,channelPresets:structuredClone(channels)};
-  let sync={channelPresets:{'@synced':channels['@openair']},__lastHandledUpdateToVersion:'0.0.0',simpleSlider:29};
+  let sync={channelPresets:{'@synced':channels['@openair']},__lastHandledUpdateToVersion:'0.0.0',simpleSlider:29,
+    advancedMode:true,experimentalControllerType:2,marginBefore:.05,popupChartHeightPx:60};
   const writes=[];
   const set=async values=>{
     const changes={};
@@ -25,7 +26,7 @@
   };
   window.browser={
     commands:{getAll:async()=>[]},i18n:{getMessage:s=>messages[s]?.message||s,getUILanguage:()=> 'en'},
-    runtime:{getURL:name=>location.origin+'/'+name.replace(/^\//,''),getManifest:()=>({version:'1.32.2.5'})},
+    runtime:{getURL:name=>location.origin+'/'+name.replace(/^\//,''),getManifest:()=>({version:defaults.__lastHandledUpdateToVersion})},
     storage:{
       onChanged:{addListener:cb=>handlers.add(cb),removeListener:cb=>handlers.delete(cb)},
       local:{get:async k=>structuredClone(typeof k==='string'?{[k]:local[k]}:local),set},
@@ -38,6 +39,8 @@
   await until(()=>all('#channels li').length===2,'no list');
   assert(get('#channels').innerText.includes('1.25×')&&get('#channels').innerText.includes('380 ms'),'preset summary');
   assert(!get('a[href^="mailto:"]')&&!get('a[href*="matrix.to"]'),'inaccurate support link');
+  assert(get('a[href$="/local-file-player/index.html"]'),'local file player is unreachable');
+  assert(!document.body.innerText.includes(messages.chartWidthPx.message),'obsolete chart controls');
   if(screenshots){
     const rect=get('#channels').getBoundingClientRect();
     const res=await fetch('/capture?name=channels&theme=light&width=820&height='+Math.ceil(rect.bottom+12),{method:'POST'});
@@ -57,9 +60,12 @@
   await wait(150);
   assert(local.__lastHandledUpdateToVersion===defaults.__lastHandledUpdateToVersion
     &&!local.channelPresets['@synced']&&Object.keys(local.channelPresets).length===2,'sync import');
+  assert(!('advancedMode' in local)&&!('popupChartHeightPx' in local)&&local.marginBefore===0&&local.marginAfter===.4
+    &&local.simpleSlider===29&&local.experimentalControllerType===defaults.experimentalControllerType,'legacy sync import');
   assert(!button('uploadToSync').disabled,'form validation');
   button('uploadToSync').click();await wait(50);
   assert(!('channelPresets' in sync)&&!('__lastHandledUpdateToVersion' in sync)&&'soundedSpeed' in sync,'sync export');
+  assert(!('advancedMode' in sync)&&!('popupChartHeightPx' in sync),'legacy sync export');
   button('resetToDefaults').click();await wait(120);
   assert(Object.keys(local.channelPresets).length===2,'reset lost presets');
   forget('@greenroom');await until(()=>all('#channels li').length===1,'forget a different channel');

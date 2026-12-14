@@ -1,16 +1,18 @@
 # Build and validation notes
 
-This independent Chromium build was modified on 13 December 2026. It is based on [WofWca’s Jump Cutter v1.32.2](https://github.com/WofWca/jumpcutter/tree/v1.32.2) at `a789161717ab7253f6a4b08db3072034fbc001b0`. It includes the translations at `d9939f0e4ab3b5be2383d4548dbc7d9a61c4365a` and the original license and notices. See [COPYING](COPYING) for the AGPL terms.
+This independent Chromium build was modified on 14 December 2026. It is based on [WofWca’s Jump Cutter v1.32.2](https://github.com/WofWca/jumpcutter/tree/v1.32.2) at `a789161717ab7253f6a4b08db3072034fbc001b0`. It includes the translations at `d9939f0e4ab3b5be2383d4548dbc7d9a61c4365a` and the original license and notices. See [COPYING](COPYING) for the AGPL terms.
 
-## Release 5
+## Podcast controls
 
-The manifest version is `1.32.2.5` and the display version is `1.32.2-podcast.5-rust`. The distribution is an unpacked, YouTube-only local build. Its two Rust modules are packaged in JavaScript chunks and run on the device. No service is needed to analyze audio.
+Build `1.32.2.6` has one popup. **Settings** opens a separate tab with saved channels, keyboard shortcuts and the local file player. Upgrading from the old Advanced view restores pause detection from your saved slider position. It keeps your speech speed, channel presets, listening preferences and time saved.
+
+This is an unpacked, YouTube-only local build. Its two Rust modules are packaged in JavaScript chunks and run on the device. No service is needed to analyze audio.
 
 - The detector computes a rolling level and adaptive noise floor. Once playback is active, it waits about 380 ms at the default setting and accelerates longer gaps at 2.4 times the speech setting. Gentle waits about 500 ms, Tight about 140 ms. Music, breath noises, audience sounds and quiet word onsets can confuse this heuristic. Turning pause shortening off restores the requested rate.
 - When switching rates, the inherited playback controller requests 1.002 for the 1× setting to avoid repeatedly crossing the normal-speed audio path. The displayed time saved from pauses excludes this small adjustment and ordinary speech speed changes.
 - The leveler is opt-in. The browser loads its worklet and compiles the second module when first requested. It measures the louder channel, follows changes at several time scales and applies the same gain to all channels. The RMS envelope, noise checks and sample peak control have no lookahead. They are separate from the pause detector.
-- The original audio stays connected. A parallel worklet contributes just the difference between processed and original samples. Bypassing the leveler fades its contribution over about 12 ms. A failed worklet leaves the original audio path intact. If the detector cannot use WebAssembly, it can recover with the TypeScript detector. The optional cloning algorithm in Advanced has different behavior.
-- Presets are local to the browser profile. The content script checks the URL, watch player, video ID and same-origin channel link. A late owner link or video ID can resolve after in-page navigation. The shared settings stay in effect when the channel is unknown. Advanced mode uses global settings.
+- The original audio stays connected. A parallel worklet contributes just the difference between processed and original samples. Bypassing the leveler fades its contribution over about 12 ms. A failed worklet leaves the original audio path intact. If the detector cannot use WebAssembly, it can recover with the TypeScript detector.
+- Presets are local to the browser profile. The content script checks the URL, watch player, video ID and same-origin channel link. A late owner link or video ID can resolve after in-page navigation. The shared settings stay in effect when the channel is unknown.
 - A countdown belongs to the page. It survives the popup closing and YouTube’s in-page navigation. Browser suspension or a sleeping device can delay a timer. Rewind on resume skips manual seeks, ended media, source changes and recognized live or ad playback.
 
 ## Rebuild
@@ -24,10 +26,9 @@ bash rust/build-voice.sh
 yarn install --frozen-lockfile --ignore-scripts
 yarn build:chromium --env noreport
 yarn test
-node tests/check-v5.cjs dist-chromium
 ```
 
-`yarn test` exercises the built worklets and checks the manifest scope, bundled WebAssembly and referenced assets. The last command also requires the exact release files. It compares all SHA-256 digests and recalculates the reported measurements from [saved results](tests/results-v5.json). A different toolchain can produce different bytes. The earlier reports document previous releases. The PNG icons have their own editable SVG files and an optional ImageMagick regeneration script in `chores/podcast-icons.sh`.
+`yarn test` exercises the built worklets and checks the manifest scope, bundled WebAssembly and referenced assets. The measurements below are from **v5**. To verify that historical release, run `node tests/check-v5.cjs /path/to/unpacked-v5` with its original files. This compares the v5 SHA-256 digests and recalculates the measurements from [saved results](tests/results-v5.json). The PNG icons have editable SVG files and an optional ImageMagick regeneration script in `chores/podcast-icons.sh`.
 
 ### Regression checks
 
@@ -36,12 +37,13 @@ For comparisons, set `V4` to the extracted previous release. On a machine with a
 ```sh
 V4=/path/to/unpacked-v4
 node tests/update.cjs "$V4" dist-chromium
+node tests/update.cjs /path/to/unpacked-v5 dist-chromium
 node tests/rust-equivalence.cjs "$V4" dist-chromium rust/detector.wasm
 SOAK=1 node tests/bench.cjs "$V4" dist-chromium
 node tests/voice-cost.cjs dist-chromium
 ```
 
-The update test runs both bundled background workers in isolated Node contexts with simulated browser storage. It checks a fresh profile, 58 previous keys, four additions, a restart and icon states. The equivalence test compares the TypeScript fallback with Rust across 76,764 audio blocks. The soak test runs two simulated hours at 48 kHz. Each build produced the same 7,199 transitions.
+The update test runs the bundled background workers in isolated Node contexts with simulated browser storage. It checks a fresh profile, upgrades from both popup modes, preserved preferences, a restart and icon states. The equivalence test compares the TypeScript fallback with Rust across 76,764 audio blocks. The soak test runs two simulated hours at 48 kHz. Each build produced the same 7,199 transitions.
 
 The optional leveler cost test executes the packaged stereo worklet on repeated four-second signals. It includes copying, mixing and reused output buffers. Nine one-minute batches and one two-hour run follow warmup. Its timings exclude decoding, the rest of the browser and the page. They cannot establish a battery-life improvement or a whole-browser speedup.
 
@@ -111,6 +113,6 @@ The two noisy playback tests mix a very quiet voice at RMS 0.001 with stationary
 
 The listening fixture captures the audible output of the packaged controller and the leveler with synthetic local speech. It saves a host, a deliberately quiet guest and a reply. The script trims the recording setup, preserves the two internal pauses and leaves 300 ms of silence at either end. The measurement script splits the three voices at the two longest gaps. Timing varies by machine and audio buffering.
 
-## Playback variability in this release
+## Playback variability in v5
 
 In the first release playback run, 140 ms of the 3,680 ms of active signal overlapped an accelerated rate on the unusually quiet, noisy sentence. The same overlap appeared with the TypeScript fallback. In six follow-up runs, alternating v4 and v5 in the order v4, v5, v5, v4, v4, v5, each measured 20 ms. Those runs measured the requested speed as well as asynchronous rate-change events. Both agreed. The change between runs remains unexplained. A separate earlier popup test paused unexpectedly. It did not repeat in three subsequent complete popup runs. These are reasons to try ordinary episodes before making broad reliability claims.

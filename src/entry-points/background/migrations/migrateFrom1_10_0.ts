@@ -74,20 +74,9 @@ function tryAddVolumeThresholdHotkeys(hotkeys: HotkeyBinding[]): boolean {
 }
 
 export default async function(): Promise<void> {
-  const newValues: {
-    popupDisableHotkeysWhileInputFocused: true,
-    hotkeys?: HotkeyBinding[],
-  } = {
-    popupDisableHotkeysWhileInputFocused: true, // Since we now have volume up/down bound to arrows in popup.
-  };
   // Add new hotkeys if the user didn't customize them much.
   const { hotkeys } = await browserOrChrome.storage.local.get('hotkeys') as { hotkeys?: HotkeyBinding[] };
-  if (hotkeys) {
-    const added: boolean = tryAddVolumeThresholdHotkeys(hotkeys);
-    if (added) {
-      newValues.hotkeys = hotkeys;
-    }
+  if (hotkeys && tryAddVolumeThresholdHotkeys(hotkeys)) {
+    await browserOrChrome.storage.local.set({ hotkeys });
   }
-
-  await browserOrChrome.storage.local.set(newValues);
 }
