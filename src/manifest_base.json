@@ -1,8 +1,8 @@
 {
   "name": "Jump Cutter – YouTube Podcasts (local)",
-  "version_name": "1.32.2-podcast.4-rust",
-  "version": "1.32.2.4",
-  "description": "Unofficial YouTube-only build of Jump Cutter with adaptive pause detection and playback recovery for podcasts.",
+  "version_name": "1.32.2-podcast.5-rust",
+  "version": "1.32.2.5",
+  "description": "Shorten podcast pauses, balance quiet and loud voices, and remember your listening settings per YouTube channel.",
   "permissions": ["storage", "scripting"],
   "content_security_policy": {
     "extension_pages": "default-src 'none'; script-src 'self'; img-src 'self'; style-src 'unsafe-inline'; media-src blob:"
@@ -10,8 +10,8 @@
   "action": {
     "default_popup": "popup/popup.html",
     "default_icon": {
-      "64": "icons/icon.svg-64.png",
-      "128": "icons/icon-big-padded.svg-128.png"
+      "64": "icons/podcast-64.png",
+      "128": "icons/podcast-128.png"
     }
   },
   "content_scripts": [
@@ -29,6 +29,7 @@
       "resources": [
         "content/cloneMediaSources-for-page-world.js",
         "content/SilenceDetectorProcessor.js",
+        "content/VoiceLevelProcessor.js",
         "content/VolumeFilterProcessor.js",
         "chunks/*.js"
       ],
@@ -53,8 +54,8 @@
     }
   },
   "icons": {
-    "64": "icons/icon.svg-64.png",
-    "128": "icons/icon-big-padded.svg-128.png"
+    "64": "icons/podcast-64.png",
+    "128": "icons/podcast-128.png"
   },
   "manifest_version": 3,
   "default_locale": "en"

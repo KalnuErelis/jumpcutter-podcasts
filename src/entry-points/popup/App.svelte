@@ -19,6 +19,8 @@ along with Jump Cutter Browser Extension.  If not, see <https://www.gnu.org/lice
 
 <script lang="ts">
   import { browserOrChrome } from '@/webextensions-api-browser-or-chrome';
+  import PodcastPanel from './PodcastPanel.svelte';
+  import { changePodcast, currentPreset } from '@/settings/podcastPreferences';
   import { podcastSettings } from '@/settings/podcastSettings';
   import { onDestroy } from 'svelte';
   import {
@@ -57,6 +59,8 @@ along with Jump Cutter Browser Extension.  If not, see <https://www.gnu.org/lice
     HotkeyAction_TOGGLE_MARGIN_AFTER,
     HotkeyAction_SET_MARGIN_AFTER,
     HotkeyAction_TOGGLE_PAUSE,
+    HotkeyAction_REWIND,
+    HotkeyAction_ADVANCE,
     HotkeyBinding,
     NonSettingsAction
   } from '@/hotkeys';
@@ -91,6 +95,10 @@ along with Jump Cutter Browser Extension.  If not, see <https://www.gnu.org/lice
       | 'popupAlwaysShowOpenLocalFileLink'
       | 'advancedMode'
       | 'simpleSlider'
+      | 'shortenPauses'
+      | 'levelVoices'
+      | 'rewindOnResume'
+      | 'channelPresets'
       | 'onPlaybackRateChangeFromOtherScripts'
       | 'hotkeys'
       | 'popupSpecificHotkeys'
@@ -162,7 +170,7 @@ along with Jump Cutter Browser Extension.  If not, see <https://www.gnu.org/lice
   })();
 
   let nonSettingsActionsPort: Omit<ReturnType<typeof browserOrChrome.tabs.connect>, 'postMessage'> & {
-    postMessage: (actions: Array<HotkeyBinding<NonSettingsAction>>) => void;
+    postMessage: (actions: Array<HotkeyBinding<NonSettingsAction>> | { sleepMinutes: number }) => void;
   } | undefined;
 
   let resolveFirstTelemetryReceivedP: () => void;
@@ -176,7 +184,7 @@ along with Jump Cutter Browser Extension.  If not, see <https://www.gnu.org/lice
   $: if (settings?.enabled === false) disconnect?.();
   $: connected = !!disconnect;
   let Chart: typeof import('./Chart.svelte').default;
-  $: if (connected && !Chart) {
+  $: if (connected && settings?.advancedMode && !Chart) {
     import('./Chart.svelte').then(module => Chart = module.default);
   }
   let considerConnectionFailed = false;
@@ -233,7 +241,8 @@ along with Jump Cutter Browser Extension.  If not, see <https://www.gnu.org/lice
         });
         (function sendGetTelemetryAndScheduleAnother() {
           telemetryPort.postMessage(IS_DEV_MODE ? 'getTelemetry' : undefined);
-          telemetryTimeoutId = setTimeout(sendGetTelemetryAndScheduleAnother, telemetryUpdatePeriod * 1000);
+          const delay = settings?.advancedMode ? telemetryUpdatePeriod * 1000 : latestTelemetryRecord?.paused ? 175 : 60;
+          telemetryTimeoutId = setTimeout(sendGetTelemetryAndScheduleAnother, delay);
         })();
 
         considerConnectionFailed = false; // In case it timed out at first, but then succeeded some time later.
@@ -261,8 +270,13 @@ along with Jump Cutter Browser Extension.  If not, see <https://www.gnu.org/lice
       )).default;
       keydownListener = createKeydownListener(
         nonSettingsActions => nonSettingsActionsPort?.postMessage(nonSettingsActions),
-        () => settings,
-        updateSettingsLocalCopyAndStorage,
+        () => ({ ...settings, ...currentPreset(settings, latestTelemetryRecord?.channel?.key) }),
+        values => {
+          const { soundedSpeed, ...rest } = values;
+          const key = latestTelemetryRecord?.channel?.key;
+          updateSettingsLocalCopyAndStorage(soundedSpeed === undefined ? values :
+            { ...rest, ...changePodcast(settings, key, { soundedSpeed }) });
+        },
       );
     }
   })();
@@ -356,6 +370,15 @@ along with Jump Cutter Browser Extension.  If not, see <https://www.gnu.org/lice
     ? getMessage('relativeToSounded')
     : getMessage('absolute');
 
+  function transport(seconds: number) {
+    if (!seconds) return onChartClick();
+    nonSettingsActionsPort?.postMessage([{
+      action: seconds < 0 ? HotkeyAction_REWIND : HotkeyAction_ADVANCE,
+      actionArgument: Math.abs(seconds),
+      keyCombination: { code: '' },
+    }]);
+  }
+
   function onChartClick() {
     nonSettingsActionsPort?.postMessage([{
       action: HotkeyAction_TOGGLE_PAUSE,
@@ -394,27 +417,13 @@ along with Jump Cutter Browser Extension.  If not, see <https://www.gnu.org/lice
   const displayNewBadgeOnExperimentalAlgorithm = new Date() < new Date('2024-09-30');
 
   function onAdvancedModeChange(isOn: boolean) {
-    settingsKeysToSaveToStorage.add('advancedMode');
-    throttledSaveUnsavedSettingsToStorageAndTriggerCallbacks();
-
-    if (!isOn) {
-      updateSettingsLocalCopyAndStorage({
-        experimentalControllerType: ControllerKind_STRETCHING,
-        marginBefore: 0,
-        // However, it's not very nice to change this setting,
-        // because it can only be changed back from the options page.
-        silenceSpeedSpecificationMethod: 'relativeToSoundedSpeed',
-      })
-
-      // Set the settings according to the `simpleSlider`'s value.
-      onSimpleSliderInput();
-    }
-  }
-  function onSimpleSliderInput() {
-    settingsKeysToSaveToStorage.add('simpleSlider');
-    throttledSaveUnsavedSettingsToStorageAndTriggerCallbacks();
-
-    updateSettingsLocalCopyAndStorage(podcastSettings(settings.simpleSlider))
+    // Restore the podcast controller and its curve in a single settings write.
+    updateSettingsLocalCopyAndStorage(isOn ? { advancedMode: true } : {
+      advancedMode: false,
+      experimentalControllerType: ControllerKind_STRETCHING,
+      silenceSpeedSpecificationMethod: 'relativeToSoundedSpeed',
+      ...podcastSettings(settings.simpleSlider),
+    });
   }
 
   let hotkeysActions: {[P in HotkeyAction]?: HotkeyBinding[]} = {};
@@ -547,9 +556,20 @@ along with Jump Cutter Browser Extension.  If not, see <https://www.gnu.org/lice
 </script>
 
 <svelte:window
-  on:keydown={keydownListener}
+  on:keydown={e => {
+    if (!settings?.advancedMode && e.target instanceof Element && e.target.closest('button,input')) return;
+    keydownListener(e);
+  }}
+  on:pagehide={() => throttledSaveUnsavedSettingsToStorageAndTriggerCallbacks.flush()}
 />
 {#await settingsPromise then _}
+  {#if !settings.advancedMode}
+    <PodcastPanel {settings} record={latestTelemetryRecord} waiting={!considerConnectionFailed}
+      update={updateSettingsLocalCopyAndStorage} {transport}
+      setTimer={sleepMinutes => nonSettingsActionsPort?.postMessage({sleepMinutes})}/>
+  {:else}
+  <button type="button" class="back" on:click={() => onAdvancedModeChange(false)}>‹ Podcast controls</button>
+  <div class="scope">Advanced settings apply across channels. Return to use saved presets and voice leveling.</div>
   <div style="display: flex; justify-content: space-between;">
     <div
       style="
@@ -796,27 +816,6 @@ along with Jump Cutter Browser Extension.  If not, see <https://www.gnu.org/lice
   </div>
   </div>
 
-  {#if !settings.advancedMode}
-  <label
-    style="
-      margin-top: 1rem;
-      display: flex;
-      flex-direction: column;
-    "
-  >
-    <div style="display: flex; justify-content: space-between;">
-      <div>{getMessage("skipLess")}</div>
-      <div>{getMessage("skipMore")}</div>
-    </div>
-    <input
-      type="range"
-      min="0"
-      max="100"
-      bind:value={settings.simpleSlider}
-      on:input={onSimpleSliderInput}
-    />
-  </label>
-  {:else}
   <label
     use:tippy={{
       content: () => getMessage('useExperimentalAlgorithmTooltip'),
@@ -927,7 +926,6 @@ along with Jump Cutter Browser Extension.  If not, see <https://www.gnu.org/lice
       theme: tippyThemeMyTippyAndPreLine,
     }}
   />
-  {/if}
   {#if (
     settings.advancedMode
     || settings.onPlaybackRateChangeFromOtherScripts !== 'updateSoundedSpeed'
@@ -1076,12 +1074,14 @@ along with Jump Cutter Browser Extension.  If not, see <https://www.gnu.org/lice
       {getMessage("popupAdvancedMode")}
     </label>
   </div>
+  {/if}
 {/await}
 
 <style>
-  body > label:not(:first-child) {
-    margin-top: 1rem;
-  }
+  .scope { font-size: .8rem; line-height: 1.4; margin: 0 6px 12px; }
+  .back { border:0; border-radius:6px; background:transparent; color:inherit; font:inherit;
+    font-weight:600; padding:6px; margin-bottom:6px; cursor:pointer; }
+  .back:hover { background:#8882; }
 
   /* Global because otherwise it's not applied. I think it's fine as we have to specify the theme explicitly anyway. */
   :global(.tippy-box[data-theme~='my-tippy']) {

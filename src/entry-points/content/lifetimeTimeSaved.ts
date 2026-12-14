@@ -1,4 +1,4 @@
-import { addOnStorageChangedListener, type Settings } from "@/settings";
+import { type Settings } from "@/settings";
 import type TimeSavedTracker from "./TimeSavedTracker";
 import { getTimeSavedComparedToIntrinsicSpeedFraction, getTimeSavedComparedToSoundedSpeedFraction } from "@/helpers/timeSavedMath";
 
@@ -33,7 +33,8 @@ export default function startTrackingLifetimeTimeSaved(
     >
   ) => void,
   TimeSavedTracker_: typeof TimeSavedTracker,
-  onStop: (callback: () => void) => void
+  onStop: (callback: () => void) => void,
+  onTimeSettings: ConstructorParameters<typeof TimeSavedTracker>[2],
 ): {
   getLifetimeTimeSaved: () => TimeSavedTracker["timeSavedData"];
   onSilenceSkippingSeek: TimeSavedTracker["onSilenceSkippingSeek"];
@@ -46,9 +47,8 @@ export default function startTrackingLifetimeTimeSaved(
     // A wrapper listener that ignores changes
     // to the `timeSavedAveragingMethod` setting,
     // so that the `TimeSavedTracker` always remains in the "all-time" mode.
-    return addOnStorageChangedListener((changes) => {
-      delete changes.timeSavedAveragingMethod;
-      listener(changes);
+    return onTimeSettings((changes) => {
+      if (changes.soundedSpeed) listener({ soundedSpeed: changes.soundedSpeed });
     });
   };
 

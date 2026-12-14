@@ -20,6 +20,7 @@ along with Jump Cutter Browser Extension.  If not, see <https://www.gnu.org/lice
 <script lang="ts">
   import { browserOrChrome } from '@/webextensions-api-browser-or-chrome';
   import { tick } from 'svelte';
+  import SavedChannels from './components/SavedChannels.svelte';
   import HotkeysTable, { PotentiallyInvalidHotkeyBinding } from './components/HotkeysTable.svelte';
   import CheckboxField from './components/CheckboxField.svelte';
   import NumberField from './components/NumberField.svelte';
@@ -76,6 +77,8 @@ along with Jump Cutter Browser Extension.  If not, see <https://www.gnu.org/lice
     // message passing already. Or at least do it as we do in `content/App.svelte'.
     for (const [key_, value] of Object.entries(settings)) {
       const key = key_ as keyof typeof settings;
+      // The channel manager owns these writes. This long-lived form can have a stale copy.
+      if (key === 'channelPresets' || key === '__lastHandledUpdateToVersion') continue;
       // Why can't just do `isEqual`? Because then if we did change a setting and then changed it back,
       // only the first change would get saved.
       if (!keysEverUpdatedByThisScript.has(key)) {
@@ -180,7 +183,7 @@ along with Jump Cutter Browser Extension.  If not, see <https://www.gnu.org/lice
 
   // Yes, these don't take migartions into account at all. TODO.
   async function downloadFromSync() {
-    Object.assign(settings, await browserOrChrome.storage.sync.get() as Partial<Settings>);
+    Object.assign(settings, filterOutLocalStorageOnlySettings(await browserOrChrome.storage.sync.get()));
     settings = settings;
   }
   async function uploadToSync() {
@@ -189,59 +192,17 @@ along with Jump Cutter Browser Extension.  If not, see <https://www.gnu.org/lice
     browserOrChrome.storage.sync.set(filterOutLocalStorageOnlySettings(settings));
   }
 
-  const snowflakeExtensionUrl = BUILD_DEFINITIONS.BROWSER === 'gecko'
-    ? 'https://addons.mozilla.org/firefox/addon/torproject-snowflake/'
-    : 'https://chrome.google.com/webstore/detail/snowflake/mafpmfcccpbjnhfhjnllmmalhifmlcie';
-
-  let contactEmailHref: string | null = BUILD_DEFINITIONS.CONTACT_EMAIL
-    ? `mailto:${BUILD_DEFINITIONS.CONTACT_EMAIL}`
-    : null;
-  ((async () => {
-    if (!BUILD_DEFINITIONS.CONTACT_EMAIL) {
-      return null;
-    }
-
-    const params = new URLSearchParams({
-      subject: 'Jump Cutter',
-      // TODO improvement: i18n?
-      body: `Debug info (you can remove this):`
-        + `\nJump Cutter version: ${browserOrChrome.runtime.getManifest().version}`
-        + `\nLanguage: ${browserOrChrome.i18n.getUILanguage()}`
-        + `\nSystem info: ${navigator.userAgent}`
-        + `\nJump Cutter settings:`
-        + '\n\n```json'
-        // Why `filterSettings`? Because if the URL gets too long,
-        // the app might not open it properly.
-        + `\n${JSON.stringify(filterSettings(await originalSettingsPromise), undefined, 2)}`
-        + '\n```'
-    });
-
-    function filterSettings(settings: Settings): Partial<Settings> {
-      const includeSettings: Array<keyof Settings> = [
-        'enabled',
-        'volumeThreshold',
-        'experimentalControllerType',
-        'soundedSpeed',
-        'silenceSpeedRaw',
-        'silenceSpeedSpecificationMethod',
-        'marginBefore',
-        'marginAfter',
-        'enableDesyncCorrection',
-        'onPlaybackRateChangeFromOtherScripts',
-      ]
-      return Object.fromEntries(
-        includeSettings.map(key => [key, settings[key]])
-      )
-    }
-
-    return `mailto:${BUILD_DEFINITIONS.CONTACT_EMAIL}?${params.toString()}`
-  })())
-    .then(href => contactEmailHref = href)
 </script>
 
 <main>
   {#await settingsPromise then _}
   {#if initialized}
+    <header>
+      <img src="/icons/podcast-64.png" alt="" width="32" height="32">
+      <h1>Jump Cutter</h1>
+    </header>
+    <SavedChannels initial={originalSettings.channelPresets} />
+    <h2>General settings</h2>
     <form
       bind:this={formEl}
       on:submit|preventDefault={saveSettings}
@@ -592,6 +553,7 @@ along with Jump Cutter Browser Extension.  If not, see <https://www.gnu.org/lice
           style="color: red;"
           on:click={onResetToDefaultsClick}
         >🔄 {getMessage('resetToDefaults')}</button>
+        <p>Reset keeps your saved channels. Use Forget above to remove one.</p>
         <br/><br/>
         <!-- TODO: -->
         <!-- <button
@@ -614,61 +576,11 @@ along with Jump Cutter Browser Extension.  If not, see <https://www.gnu.org/lice
     </form>
   {/if}
   {/await}
-  {#if contactEmailHref}
-    <div style="margin: 1rem 0;">
-      <a
-        target="_blank"
-        href={contactEmailHref}
-        rel="extenral noopener noreferrer"
-      >📧 {getMessage('contact')}</a>
-    </div>
-  {/if}
-  <div style="margin: 1rem 0;">
-    <a
-      target="_blank"
-      href="https://matrix.to/#/#jump-cutter-extension:matrix.org"
-      rel="extenral noopener noreferrer"
-    >💬 {getMessage('chat')}</a>
-  </div>
-  <div style="margin: 1rem 0;">
-    <a
-      target="_blank"
-      href="https://hosted.weblate.org/engage/jump-cutter/"
-      rel="extenral noopener noreferrer"
-    >🌐 {getMessage('helpTranslate')}</a>
-  </div>
-  <div style="margin: 1rem 0;">
-    <a
-      target="_blank"
-      href="https://antiwarcommittee.info/en/sunrise/#help"
-      rel="extenral noopener noreferrer"
-    >💸 {getMessage('donate')}</a>
-  </div>
-  <!-- Maybe it makes sense to hide the link in places where Tor is censored, but we don't have a good way
-  to detect it. `i18n.getUILanguage()` is an option, but there may be people speaking the country's language
-  but living somewhere else (e.g. immigrants), and they're expected to be more eager to follow such advice. -->
-  <div style="margin: 1rem 0;">
-    <!-- 🤝🌐💕🧅🖇🦮 -->
-    <a
-      target="_blank"
-      href={snowflakeExtensionUrl}
-      rel="extenral noopener noreferrer"
-    >🤝 {getMessage('runSnowflakeBridge')}</a>
-  </div>
-  <!-- TODO make all this look better. What is this? "about" AND "license"? -->
-  <div style="margin: 1rem 0;">
-    <a
-      target="_blank"
-      href="{browserOrChrome.runtime.getURL('/license.html')}"
-    >⚖️ {getMessage('license')}</a>
-  </div>
-  <div style="margin: 1rem 0;">
-    <a
-      target="_blank"
-      href="https://github.com/WofWca/jumpcutter"
-      rel="extenral noopener noreferrer"
-    >ℹ️ {getMessage('about')}</a>
-  </div>
+  <p class="about">
+    Jump Cutter for YouTube Podcasts is an independent fork of
+    <a target="_blank" rel="noopener noreferrer" href="https://github.com/WofWca/jumpcutter">WofWca’s Jump Cutter</a>.
+    <a target="_blank" rel="noopener noreferrer" href={browserOrChrome.runtime.getURL('/license.html')}>License and source</a>
+  </p>
 </main>
 <footer>
   <a
@@ -721,8 +633,13 @@ main {
   margin-right: auto;
   margin-left: auto;
   /* Needed for Firefox, by deafult it renders the settings page with a serif font */
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font: 15px/1.45 system-ui, sans-serif;
+  accent-color: #c44311;
 }
+header { display: flex; gap: 12px; align-items: center; margin: 26px 0 18px; }
+h1 { font-size: 27px; letter-spacing: -.8px; }
+h2 { font-size: 20px; }
+.about { font-size: 14px; }
 footer {
   padding: 0 var(--main-padding);
 
@@ -741,7 +658,7 @@ section {
   border: 1px solid gray;
   border-radius: 0.25rem;
 }
-h1, h2, h3, h4, h5, h6 {
+h1, h2, h3, h4 {
   margin: 0.625rem 0;
 }
 .status-bar {

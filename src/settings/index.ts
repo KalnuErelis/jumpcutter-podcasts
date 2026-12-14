@@ -29,6 +29,10 @@ import type TimeSavedTracker from '@/entry-points/content/TimeSavedTracker';
 type SettingsControllerKind = Exclude<ControllerKind, ControllerKind.ALWAYS_SOUNDED>;
 
 export interface Settings {
+  shortenPauses: boolean,
+  levelVoices: boolean,
+  rewindOnResume: boolean,
+  channelPresets: Record<string, import('./podcastPreferences').PodcastPreset>,
   volumeThreshold: number,
   previousVolumeThreshold: number,
 

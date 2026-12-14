@@ -90,4 +90,6 @@ export const HotkeyAction_DECREASE_MARGIN_AFTER = HotkeyAction.DECREASE_MARGIN_A
 export const HotkeyAction_TOGGLE_MARGIN_AFTER = HotkeyAction.TOGGLE_MARGIN_AFTER;
 export const HotkeyAction_SET_MARGIN_AFTER = HotkeyAction.SET_MARGIN_AFTER;
 
+export const HotkeyAction_REWIND = HotkeyAction.REWIND
+export const HotkeyAction_ADVANCE = HotkeyAction.ADVANCE
 export const HotkeyAction_TOGGLE_PAUSE = HotkeyAction.TOGGLE_PAUSE

@@ -1,9 +1,8 @@
 {
-  "name": "jump-cutter",
-  "author": {
-    "name": "WofWca",
-    "email": "wofwca@protonmail.com"
-  },
+  "name": "jump-cutter-youtube-podcasts",
+  "private": true,
+  "license": "AGPL-3.0-or-later",
+  "description": "YouTube podcast controls with local Rust audio processing, based on WofWca’s Jump Cutter.",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/KalnuErelis/jumpcutter-podcasts.git"
@@ -12,8 +11,10 @@
     "url": "https://github.com/KalnuErelis/jumpcutter-podcasts/issues"
   },
   "homepage": "https://github.com/KalnuErelis/jumpcutter-podcasts#readme",
-  "license": "AGPL-3.0-or-later",
-  "private": true,
+  "author": {
+    "name": "WofWca",
+    "email": "wofwca@protonmail.com"
+  },
   "scripts": {
     "_abstract-build": "yarn lint && NODE_ENV=production webpack --mode=production",
     "build:gecko": "yarn run _abstract-build --env browser=gecko",
@@ -25,7 +26,9 @@
     "_abstract-serve": "webpack --mode=development --watch",
     "serve:gecko": "yarn run _abstract-serve --env browser=gecko",
     "serve:chromium": "yarn run _abstract-serve --env browser=chromium",
-    "lint": "eslint ./src/"
+    "lint": "eslint ./src/",
+    "test": "bash tests/check.sh dist-chromium",
+    "build:rust": "bash rust/build.sh && bash rust/build-voice.sh"
   },
   "sideEffects": [
     "./src/{content,popup,background,options,local-file-player}/main.ts",

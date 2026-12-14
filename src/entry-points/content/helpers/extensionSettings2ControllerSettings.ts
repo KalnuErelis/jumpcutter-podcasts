@@ -25,16 +25,19 @@ import type { ControllerSettings } from
 import { getAbsoluteClampedSilenceSpeed } from '@/settings';
 
 export default function extensionSettings2ControllerSettings(extensionSettings: ExtensionSettings): ControllerSettings {
+  const simple = !extensionSettings.advancedMode;
+  const keepPauses = simple && extensionSettings.shortenPauses === false;
   return {
+    levelVoices: simple && !!extensionSettings.levelVoices,
     // So we don't have to copy all the properties with `...extensionSettings`.
     advancedMode: extensionSettings.advancedMode,
     soundedSpeed: extensionSettings.soundedSpeed,
-    volumeThreshold: extensionSettings.volumeThreshold,
+    volumeThreshold: keepPauses ? 0 : extensionSettings.volumeThreshold,
     marginBefore: extensionSettings.marginBefore,
     marginAfter: extensionSettings.marginAfter,
     enableDesyncCorrection: extensionSettings.enableDesyncCorrection,
 
-    silenceSpeed: getAbsoluteClampedSilenceSpeed(extensionSettings),
+    silenceSpeed: keepPauses ? extensionSettings.soundedSpeed : getAbsoluteClampedSilenceSpeed(extensionSettings),
 
     isOppositeDay: extensionSettings.oppositeDayMode === OppositeDayMode.ON
   };

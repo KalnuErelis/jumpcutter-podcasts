@@ -18,6 +18,9 @@
  * along with Jump Cutter Browser Extension.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+import SleepTimer from './SleepTimer';
+import { changePodcast, forChannel } from '@/settings/podcastPreferences';
+import { followChannel, rewindAfterBreak, type Channel } from './podcastSession';
 import { browserOrChrome } from '@/webextensions-api-browser-or-chrome';
 import {
   Settings, getSettings, setSettings, addOnStorageChangedListener, MyStorageChanges, ControllerKind,
@@ -66,6 +69,10 @@ export type TelemetryMessage =
      * and if `.duration` is otherwise unknown.
      */
     elementRemainingIntrinsicDuration: number,
+    channel?: Channel,
+    paused: boolean,
+    sleepEnd?: number,
+    canSeek: boolean,
   };
 
 let allMediaElementsControllerActive = false;
@@ -157,7 +164,16 @@ export default class AllMediaElementsController {
   private onSilenceSkippingSeek?: TimeSavedTracker['onSilenceSkippingSeek'];
   private getLifetimeTimeSaved?: () => TimeSavedTracker['timeSavedData']
 
-  private settings: Settings | undefined;
+  private settings?: Settings;
+  private defaults?: Settings;
+  private channel?: Channel;
+  private refreshChannel?: () => void;
+  private readonly sleep = new SleepTimer(() => this.activeMediaElement);
+  private readonly timeListeners = new Set<(changes: MyStorageChanges) => void>();
+  private onTimeSettings = (listener: (changes: MyStorageChanges) => void) => {
+    this.timeListeners.add(listener);
+    return () => { this.timeListeners.delete(listener); };
+  };
   // This is so we don't have to load all the settings keys just for basic functionality.
   // This is pretty stupid. Maybe it could be soumehow refactored to look less stupid.
   private basicSettingsP: Promise<Pick<Settings, 'omitMutedElements'>>;
@@ -189,6 +205,7 @@ export default class AllMediaElementsController {
   }
   private destroy() {
     this.destroyed = true;
+    this.sleep.cancel();
     for (const disconnect of this.disconnectPorts) disconnect();
     this.detachFromActiveElement();
     this._resolveDestroyedPromise();
@@ -214,16 +231,25 @@ export default class AllMediaElementsController {
   }
 
   private async _loadSettings() {
-    this.settings = await getSettings();
+    this.defaults = await getSettings();
+    this.settings = { ...this.defaults };
   }
   private ensureLoadSettings = once(this._loadSettings);
-  private reactToSettingsNewValues(newValues: Partial<Settings>) {
+  private changeByUser(values: Partial<Settings>) {
+    const { soundedSpeed, ...other } = values;
+    const changes = soundedSpeed === undefined || !this.defaults ? values
+      : { ...other, ...changePodcast(this.defaults, this.channel?.key, { soundedSpeed }) };
+    this.reactToSettingsNewValues(changes);
+    void setSettings(changes);
+  }
+
+  private reactToSettingsNewValues(newValues: Partial<Settings>, channelChanged = false) {
     if (newValues.enabled === false) {
       this.destroy();
       return;
     }
 
-    if (Object.keys(newValues).length === 0) return;
+    if (!channelChanged && Object.keys(newValues).length === 0) return;
 
     if (this.basicSettings && newValues.omitMutedElements !== undefined) {
       this.basicSettings.omitMutedElements = newValues.omitMutedElements;
@@ -236,7 +262,18 @@ export default class AllMediaElementsController {
       return;
     }
     const before = extensionSettings2ControllerSettings(this.settings);
-    Object.assign(this.settings, newValues);
+    const defaults = this.defaults!;
+    Object.assign(defaults, newValues);
+    Object.assign(this.settings, forChannel(defaults, this.channel?.key));
+    const timeChanges: MyStorageChanges = {};
+    if (before.soundedSpeed !== this.settings.soundedSpeed) {
+      timeChanges.soundedSpeed = { newValue: this.settings.soundedSpeed };
+    }
+    for (const key of ['timeSavedAveragingMethod', 'timeSavedAveragingWindowLength',
+      'timeSavedExponentialAveragingLatestDataWeight'] as const) {
+      if (key in newValues) Object.assign(timeChanges, { [key]: { newValue: this.settings[key] } });
+    }
+    if (Object.keys(timeChanges).length) for (const notify of this.timeListeners) notify(timeChanges);
     // A settings update can arrive while a different player is loading.
     const current = this.controller;
     if (!current) return;
@@ -259,6 +296,7 @@ export default class AllMediaElementsController {
     let listener: (msg: unknown) => void;
     switch (port.name) {
       case 'telemetry': {
+        this.refreshChannel?.();
         let shouldRespondToNextRequest = true;
         const allowNextRequest = () => shouldRespondToNextRequest = true;
         listener = (msg: unknown) => {
@@ -285,6 +323,10 @@ export default class AllMediaElementsController {
           const elementLikelyCorsRestricted = this.activeMediaElementSourceIsCrossOrigin;
           const telemetryMessage: TelemetryMessage = {
             ...this.controller.telemetry,
+            channel: this.channel,
+            sleepEnd: this.sleep.end,
+            paused: this.activeMediaElement.paused,
+            canSeek: Number.isFinite(this.activeMediaElement.duration) && !!this.activeMediaElement.seekable.length,
             sessionTimeSaved: this.timeSavedTracker.timeSavedData,
             lifetimeTimeSaved: this.getLifetimeTimeSaved(),
             controllerType: controllerKind(this.controller),
@@ -304,6 +346,11 @@ export default class AllMediaElementsController {
           if (this.activeMediaElement == undefined) {
             return
           }
+          if (msg && typeof msg === 'object' && 'sleepMinutes' in msg && typeof msg.sleepMinutes === 'number') {
+            this.sleep.schedule(msg.sleepMinutes);
+            return;
+          }
+          if (!Array.isArray(msg)) return;
           if (executeNonSettingsActions == undefined) {
             executeNonSettingsActions = (await import(
               /* webpackExports: ['default'] */
@@ -355,8 +402,7 @@ export default class AllMediaElementsController {
         // `keydownEventToActions` depends on it), but do not take any action until the onChanged event fires?
         // Better yet, rewrite settings changes with messages API already so the script that made the change doesn't
         // have to react to its own settings changes because it doesn't receive its own settings update message.
-        this.reactToSettingsNewValues(newSettings);
-        setSettings(newSettings);
+        this.changeByUser(newSettings);
       },
       getActiveMediaElement: () => this.activeMediaElement,
       onStop: (callback) => this._destroyedPromise.then(callback),
@@ -415,6 +461,18 @@ export default class AllMediaElementsController {
     assertDev(this.settings)
 
     const settings = this.settings;
+    const channelWatch = followChannel(el, channel => {
+      if (!current()) return;
+      const changed = channel?.key !== this.channel?.key;
+      this.channel = channel;
+      if (changed) this.reactToSettingsNewValues({}, true);
+    });
+    this.refreshChannel = channelWatch.refresh;
+    onDetach(() => {
+      channelWatch.stop();
+      this.refreshChannel = undefined;
+    });
+    onDetach(rewindAfterBreak(el, () => !settings.advancedMode && settings.rewindOnResume));
     const restoreOtherPlayer = () => {
       if (!this.mayHaveOtherPlayers || !current()) return;
       if (!el.paused && !isElementIneligibleBecauseMuted(el, settings)) return;
@@ -496,7 +554,7 @@ export default class AllMediaElementsController {
         el,
         // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
         this.settings!,
-        addOnStorageChangedListener,
+        this.onTimeSettings,
       );
       onDetach(() => timeSavedTracker.destroy());
 
@@ -532,9 +590,11 @@ export default class AllMediaElementsController {
             // because it's not interested in the changes
             // to these "time saved" values.
             Object.assign(this.settings!, newSettingsValues);
+            Object.assign(this.defaults!, newSettingsValues);
           },
           TimeSavedTracker,
           onDetach,
+          this.onTimeSettings,
         )
         onSilenceSkippingSeek2 = onSilenceSkippingSeek
 
@@ -634,8 +694,7 @@ export default class AllMediaElementsController {
               // just be doing `el.playbackRate += increment`;
 
               const settingsNewValues = { soundedSpeed: el_.playbackRate };
-              this.reactToSettingsNewValues(settingsNewValues);
-              setSettings(settingsNewValues);
+              this.changeByUser(settingsNewValues);
               if (IS_DEV_MODE) {
                 console.warn('Updating soundedSpeed because apparently playbackRate was changed by'
                   + ' something other that this extension.');

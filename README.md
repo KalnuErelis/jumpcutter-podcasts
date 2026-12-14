@@ -1,45 +1,61 @@
 # Jump Cutter for YouTube Podcasts
 
-Speed through long pauses in YouTube interviews and podcasts without speeding up the whole conversation. At the default setting, speech plays at 1×. After about 380 ms of quiet, playback speeds up to 2.4× until speech returns.
+Shorten long pauses, make quiet guests easier to hear and save a different playback speed for each YouTube channel. Audio processing runs on your device.
 
-**[Download v4 for Chrome](https://github.com/KalnuErelis/jumpcutter-podcasts/releases/download/v4/Jump-Cutter-Podcasts-v4.zip)** · [Release notes and source](https://github.com/KalnuErelis/jumpcutter-podcasts/releases/tag/v4)
+**[Download the latest Chrome release](https://github.com/KalnuErelis/jumpcutter-podcasts/releases/latest)** · [Install instructions](#install) · [Report a problem](https://github.com/KalnuErelis/jumpcutter-podcasts/issues)
 
-This is an unofficial fork of [WofWca's Jump Cutter](https://github.com/WofWca/jumpcutter/tree/v1.32.2). The Chrome Web Store version is the original extension, not this fork.
+This is an independent Chromium extension based on [WofWca’s Jump Cutter](https://github.com/WofWca/jumpcutter/tree/v1.32.2). Rust compiled to WebAssembly detects pauses and levels voices. TypeScript handles the player and browser, and Svelte renders the controls.
 
-## Install in Chrome
+<p>
+  <img src="docs/podcast-light.png" width="344" alt="Light player with a live waveform, time saved, speed presets and listening controls">
+  <img src="docs/podcast-dark.png" width="344" alt="The same player in dark mode">
+</p>
 
-1. Unzip `Jump-Cutter-Podcasts-v4.zip` into a folder you can keep. Chrome loads the extension from that folder.
-2. Open `chrome://extensions` and turn on **Developer mode**.
-3. Click **Load unpacked** and select the folder that contains `manifest.json`.
-4. Disable any other copy of Jump Cutter. Refresh your YouTube tab and play a podcast.
-5. Open **Jump Cutter** from the Extensions menu. Look for **Rust** or **TypeScript** next to **Enable** during playback. Both use the same pause rules.
+## Try one show
 
-Start with the slider at **33**. If the first words after a pause sound rushed, move it toward **Skip less**. Turn it off for music or anything where timing matters.
+1. Play an interview at `www.youtube.com/watch`. Open Jump Cutter from the toolbar.
+2. Choose **Remember for** before adjusting settings if you want changes to apply to just this channel. With no saved preset, you edit the shared defaults.
+3. Start at **1×**. **Shorten pauses** waits for about 380 ms of quiet at the default setting, then speeds through the rest of the pause. Move toward **Gentle** to keep more space between thoughts. Switch it off for music.
+4. Turn on **Level voices** if the speakers are hard to hear at the same volume. It can also raise background sound. It starts off.
+5. Turn on **Rewind on resume** to hear the last five seconds again after a break of at least 30 seconds. A manual seek cancels that rewind.
 
-This unpacked build does not update automatically. To remove it, click **Remove** on `chrome://extensions`.
+The player shows time saved from pauses separately from your chosen speech speed. Go back 15 seconds, play or pause, skip ahead 30 seconds, or choose a sleep timer from 5 to 90 minutes. Closing the popup keeps the countdown running in this tab. Reloading the page, closing it or disabling the extension clears it.
 
-## What v4 changes
+Click **Saved for** to return to the shared settings. The extension’s settings page lets you review, forget and undo removal of a saved channel. **Advanced** opens the original global controls. Choose **Podcast controls** to return to the per-channel settings and voice leveler.
 
-The default player measures the audio level and detects pauses in a Rust module compiled to WebAssembly. A TypeScript detector takes over if WebAssembly is unavailable. The extension adapts to background noise and recovers after seeks, mute changes and player switches.
+<img src="docs/saved-channels.png" width="714" alt="Two saved channels with different speed and pause settings">
 
-Audio analysis runs on your device. The extension requests site access only to `https://www.youtube.com/*`. It uses `storage` for settings and playback statistics, and `scripting` to run extension code on YouTube.
+## Install
 
-## Build
+1. Open the [latest release](https://github.com/KalnuErelis/jumpcutter-podcasts/releases/latest). Download the **Chrome extension** ZIP, not the source archive.
+2. Unzip it into a folder you can keep. Chrome loads the extension from this folder.
+3. Open `chrome://extensions`, turn on **Developer mode** and click **Load unpacked**. In Ardia, open **Settings → Profiles → Extensions** instead.
+4. Select the folder containing `manifest.json`. Disable any other copy of Jump Cutter, refresh YouTube and start a podcast.
 
-Use Node.js 24 and Yarn Classic 1.22. The repository pins the translations as a Git submodule. The [complete source ZIP](https://github.com/KalnuErelis/jumpcutter-podcasts/releases/download/v4/Jump-Cutter-Source-v4-Rust.zip) already includes them, so you can skip the clone and run the build commands in the extracted folder.
+**Updating from v4?** Back up the old folder. Replace its contents with the new files, keep the same folder path, then click **Reload** on the extension and refresh YouTube. This keeps the extension ID and lets Chrome reuse your settings. Unpacked extensions do not update automatically. [Get v4 for rollback](https://github.com/KalnuErelis/jumpcutter-podcasts/releases/tag/v4).
+
+## Local processing and limits
+
+- The manifest targets `https://www.youtube.com/*`. It includes videos beyond podcasts. It requests `storage` and `scripting`. The optional cloning controller uses scripting on the same origin.
+- Audio is processed on your device. This fork has no analytics service or audio upload. The browser stores settings and aggregate listening counters locally. Manual sync in the advanced options excludes channel presets.
+- A saved preset contains a channel handle or channel ID, speed, pause strength and three switches. It has no video title, URL, transcript or audio. A channel can be recognized only on a matching watch page with an owner link. A renamed handle may need a new preset.
+- The leveler changes the gain of the whole mix. Very faint voices can remain quiet. Music, background noise and poor recordings can affect both effects. It provides sample peak control, with no voice separation or true-peak mastering.
+- If WebAssembly is unavailable, the pause detector can fall back to TypeScript. If the leveler fails, the original audio stays connected. The popup shows the current detector when a player is connected.
+
+## Build and check
+
+Use Node.js 24 and Yarn Classic. Clone with `git clone --recurse-submodules https://github.com/KalnuErelis/jumpcutter-podcasts.git` and enter the project directory. Alternatively, download the **complete source** ZIP from the [latest release](https://github.com/KalnuErelis/jumpcutter-podcasts/releases/latest). It includes the translations that GitHub's automatic source archives omit.
+
+Both WebAssembly modules and their Rust sources are included. To rebuild Rust, install the `wasm32-unknown-unknown` target and run `yarn build:rust` before bundling.
 
 ```sh
-git clone --recurse-submodules --branch v4 https://github.com/KalnuErelis/jumpcutter-podcasts.git
-cd jumpcutter-podcasts
 yarn install --frozen-lockfile --ignore-scripts
 yarn build:chromium --env noreport
-node tests/check-v4.cjs dist-chromium
+yarn test
 ```
 
-Load `dist-chromium` with **Load unpacked**. The check compares your build to the original v4 file hashes. Toolchain differences can change the bytes. See [the Rust build and test instructions](PODCAST.md) to rebuild the included WebAssembly module or inspect the measurements.
+Load `dist-chromium`. The [build and test notes](PODCAST.md) cover the Rust build, file verification, measured results, synthetic fixtures and optional recorded-speech checks. The [contributing guide](CONTRIBUTING.md) explains how to report playback problems without sharing private data.
 
 ## Credits and license
 
-WofWca and contributors created Jump Cutter. This fork modifies [v1.32.2](https://github.com/WofWca/jumpcutter/tree/v1.32.2) for YouTube podcasts. The v4 build dates to 13 December 2026. Its manifest version is `1.32.2.4`.
-
-[GNU AGPL version 3 or later](COPYING) · [Translation credits and notices](https://github.com/WofWca/jumpcutter/blob/d9939f0e4ab3b5be2383d4548dbc7d9a61c4365a/LICENSE_NOTICES) · [Report an issue with this fork](https://github.com/KalnuErelis/jumpcutter-podcasts/issues)
+Based on [Jump Cutter v1.32.2](https://github.com/WofWca/jumpcutter/tree/v1.32.2) by WofWca and contributors. See [COPYING](COPYING) for GNU AGPL version 3 and the original source headers for the later-version option. [Translation credits](https://github.com/WofWca/jumpcutter/blob/d9939f0e4ab3b5be2383d4548dbc7d9a61c4365a/LICENSE_NOTICES) are included. This fork is independent of the upstream project, YouTube and Overcast.

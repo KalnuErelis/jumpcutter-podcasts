@@ -143,19 +143,19 @@ async function temporarilySetBadge(text: string, color: string, settings: Settin
 }
 
 let currentPath64: string | undefined;
-function setIcon(settings: Pick<Settings, 'enabled' | 'volumeThreshold'>) {
+function setIcon(settings: Pick<Settings, 'enabled' | 'volumeThreshold' | 'shortenPauses' | 'advancedMode'>) {
   const iconsDir = '/icons/';
   let icon64, icon128;
   // TODO refactor: these image files are just copy-pasted, with only class name being different. DRY.
   if (!settings.enabled) {
-    icon64 = 'icon-disabled.svg-64.png';
-    icon128 = 'icon-disabled.svg-128.png';
-  } else if (settings.volumeThreshold === 0) {
-    icon64 = 'icon-only-sounded.svg-64.png';
-    icon128 = 'icon-only-sounded.svg-128.png';
+    icon64 = 'podcast-off-64.png';
+    icon128 = 'podcast-off-128.png';
+  } else if (settings.volumeThreshold === 0 || (!settings.advancedMode && settings.shortenPauses === false)) {
+    icon64 = 'podcast-steady-64.png';
+    icon128 = 'podcast-steady-128.png';
   } else {
-    icon64 = 'icon.svg-64.png';
-    icon128 = 'icon.svg-128.png';
+    icon64 = 'podcast-64.png';
+    icon128 = 'podcast-128.png';
   }
 
   const path64 = iconsDir + icon64;

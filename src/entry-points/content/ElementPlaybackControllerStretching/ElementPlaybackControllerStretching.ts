@@ -18,6 +18,7 @@
  * along with Jump Cutter Browser Extension.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+import VoiceLeveler, { type VoiceStatus } from '../VoiceLeveler/VoiceLeveler';
 import detectorBytes from '../../../../rust/detector.wasm';
 import { browserOrChrome } from '@/webextensions-api-browser-or-chrome';
 import { audioContext } from '@/entry-points/content/audioContext';
@@ -72,6 +73,7 @@ export type ControllerSettings =
     | 'marginAfter'
     | 'enableDesyncCorrection'
     | 'advancedMode'
+    | 'levelVoices'
   > & {
     silenceSpeed: number,
     /**
@@ -91,6 +93,7 @@ export interface TelemetryRecord {
   contextTime: AudioContextTime,
   inputVolume: number,
   detectorEngine?: DetectorEngine,
+  voiceStatus?: VoiceStatus,
   lastActualPlaybackRateChange: ControllerInitialized['_lastActualPlaybackRateChange'],
   elementVolume: number,
   totalOutputDelay: TimeDelta,
@@ -159,6 +162,8 @@ export default class Controller {
   _silenceDetectorNode?: SilenceDetectorNode;
   private inputVolume = 0;
   private detectorEngine?: DetectorEngine;
+  private voice?: VoiceLeveler;
+  private resetDetection?: () => void;
   private levelPending = false;
   /**
    * A delay so that we have some time to process the audio before deciding how to manipulate it.
@@ -277,19 +282,20 @@ export default class Controller {
         // as soon as you unpause you'll hear sound, then silence for 0.5s, then sound again (i.e. the
         // first piece of sound is not supposed to be there, it was supposed to be done playing in that tail-time
         // before `audioContext.suspend()`).
-        const safetyMargin = 0.02;
+        // Chromium can spend over a second restarting a suspended audio device.
+        // Leave it available for a quick resume or an immediately following player.
+        const idleGrace = 2;
         suspendAudioContextTimeoutId = (setTimeout as typeof window.setTimeout)(
           suspendAudioContext,
-          (totalTailTime + safetyMargin) * 1000
+          (totalTailTime + idleGrace) * 1000
         );
       };
       const resumeAudioContext = () => {
         clearTimeout(suspendAudioContextTimeoutId);
         audioContext.resume();
       };
-      if (element.paused) {
-        suspendAudioContext();
-      }
+      if (element.paused) scheduleSuspendAudioContext();
+      else if (audioContext.state !== 'running') resumeAudioContext();
       element.addEventListener('pause', scheduleSuspendAudioContext, { passive: true });
       element.addEventListener('play', resumeAudioContext, { passive: true });
       this._destroyedPromise.then(() => {
@@ -315,6 +321,12 @@ export default class Controller {
       toDestinationChainLastConnectedLink = this._stretcherAndPitch;
     }
     toDestinationChainLastConnectedLink.connect(audioContext.destination);
+    // The correction signal must be aligned with the dry samples. The advanced
+    // pitch stretcher has variable latency and always uses its original path.
+    if (!this.isStretcherEnabled()) {
+      const voice = this.voice = new VoiceLeveler(mediaElementSource);
+      this._destroyedPromise.then(() => voice.destroy());
+    }
 
     {
       // A seek or buffer underrun produces zeroes unrelated to the episode's audio.
@@ -327,7 +339,9 @@ export default class Controller {
           this._stretcherAndPitch?.onSilenceEnd(time);
         }
       };
+      this.resetDetection = reset;
       const onVolumeChange = () => {
+        this.voice?.updateVolume();
         // Chromium includes the player's gain in the measured signal. Forget
         // samples captured at the old gain, including zeros produced by mute.
         if (silenceDetector.configure(this.detectionSettings())) reset();
@@ -336,9 +350,14 @@ export default class Controller {
       this._destroyedPromise.then(() => element.removeEventListener('volumechange', onVolumeChange));
       this._destroyedPromise.then(addPlaybackStopListener(element, reset));
       this._destroyedPromise.then(addPlaybackResumeListener(element, reset));
+      const resetVoice = () => this.voice?.reset();
+      element.addEventListener('seeking', resetVoice);
+      element.addEventListener('emptied', resetVoice);
       element.addEventListener('seeking', reset);
       element.addEventListener('seeked', reset);
       this._destroyedPromise.then(() => {
+        element.removeEventListener('seeking', resetVoice);
+        element.removeEventListener('emptied', resetVoice);
         element.removeEventListener('seeking', reset);
         element.removeEventListener('seeked', reset);
       });
@@ -354,7 +373,7 @@ export default class Controller {
         }
         const [silenceStartOrEnd, , messageGeneration] = data;
         if (this.stopping || !this.initialized || generation !== messageGeneration || !isPlaybackActive(element)
-          || element.muted || element.volume === 0) return;
+          || element.muted || element.volume === 0 || !this.settings.volumeThreshold) return;
         const wasSilent = this._lastActualPlaybackRateChange?.name === SpeedName.SILENCE;
         const nowSilent = silenceStartOrEnd === SilenceDetectorEventType.SILENCE_START;
         if (wasSilent === nowSilent) return;
@@ -461,6 +480,11 @@ export default class Controller {
   private _setStateAccordingToNewSettings(newSettings: ControllerSettings, oldSettings: ControllerSettings | null) {
     this.settings = newSettings;
     assertDev(this.isInitialized());
+    this.voice?.setEnabled(newSettings.levelVoices);
+    // Enabling or disabling gap removal starts a fresh listening interval.
+    if (oldSettings && !oldSettings.volumeThreshold !== !newSettings.volumeThreshold) this.resetDetection?.();
+    if (oldSettings && Object.keys(newSettings).every(key => key === 'levelVoices'
+      || newSettings[key as keyof ControllerSettings] === oldSettings[key as keyof ControllerSettings])) return;
 
     // https://html.spec.whatwg.org/multipage/media.html#loading-the-media-resource:dom-media-defaultplaybackrate
     // The most common case where `load` is called is when the current source is replaced with an ad (or
@@ -528,7 +552,7 @@ export default class Controller {
   private detectionSettings() {
     const { advancedMode, volumeThreshold } = this.settings;
     return {
-      suspended: this.element.muted || this.element.volume === 0,
+      suspended: this.element.muted || this.element.volume === 0 || !volumeThreshold,
       adaptive: !advancedMode,
       durationThreshold: this._getSilenceDetectorNodeDurationThreshold(),
       volumeThreshold,
@@ -611,6 +635,7 @@ export default class Controller {
       contextTime: this.audioContext.currentTime,
       inputVolume,
       detectorEngine: this.detectorEngine,
+      voiceStatus: this.voice?.status,
       lastActualPlaybackRateChange: this._lastActualPlaybackRateChange,
       elementVolume: this.element.volume,
       totalOutputDelay: getTotalOutputDelay(

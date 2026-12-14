@@ -32,6 +32,10 @@ const { silenceSpeedRaw, ...ElementPlaybackControllerStretchingSpecificDefaults 
   podcastSettings(simpleSliderDefaultVal);
 
 export const defaultSettings: Readonly<Settings> = {
+  shortenPauses: true,
+  levelVoices: false,
+  rewindOnResume: false,
+  channelPresets: {},
   volumeThreshold: ElementPlaybackControllerStretchingSpecificDefaults.volumeThreshold,
   previousVolumeThreshold:  ElementPlaybackControllerStretchingSpecificDefaults.volumeThreshold,
   silenceSpeedSpecificationMethod: 'relativeToSoundedSpeed',

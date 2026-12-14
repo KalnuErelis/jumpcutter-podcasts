@@ -1,9 +1,17 @@
-# Contributing to Jump Cutter for YouTube Podcasts
+# Contributing to the YouTube podcast fork
 
-Use [this fork's issue tracker](https://github.com/KalnuErelis/jumpcutter-podcasts/issues) for problems with the podcast build. Include your browser version, the detector shown in the popup, your slider setting and steps to reproduce the problem. Keep private recordings and browsing history out of public reports.
+This is an independent fork. Report problems with podcast controls and Rust processing in [this project's issue tracker](https://github.com/KalnuErelis/jumpcutter-podcasts/issues), not to the upstream maintainer.
 
-For development, clone the default branch with `--recurse-submodules`. Run `yarn install --frozen-lockfile --ignore-scripts`, then `yarn serve:chromium`. Load `dist-chromium` as an unpacked extension. After a rebuild, reload the extension on `chrome://extensions` and refresh the YouTube tab.
+## Report a playback problem
 
-For Rust changes, rebuild `rust/detector.wasm` with `bash rust/build.sh` before you build the extension. See [PODCAST.md](PODCAST.md) for the toolchain and playback checks. The saved v4 hashes describe the released build, not a modified build.
+Share the browser version, reported engine, chosen speed, pause setting and whether leveling was on. Describe what you heard and what you expected. If the video is public, a short timestamp and link can help. Leave private links, cookies, account information and exported settings out of reports.
 
-Open a pull request against `main` with the change in playback behavior and the checks you ran.
+For a quiet speaker, compare the same passage with **Level voices** on and off at the same player volume. For a missed syllable, compare **Gentle** and the default pause setting. A minimal synthetic fixture is particularly useful.
+
+## Work on the code
+
+Follow [the build guide](PODCAST.md) and run `yarn test` after building. Include a passing example and a regression case for behavior changes. For Rust edits, rebuild both modules from their sources and confirm the packaged bytes. For popup changes, review the light, dark, connecting and failure states.
+
+Preserve the separate original audio path. Avoid per-sample allocations, logging, or messages across the worklet boundary. Keep saved preferences local and avoid collecting new personal data. Use the offscreen runner for browser checks and an isolated profile for any manual checks.
+
+The historical v3 and v4 test reports describe those versions. New results should identify the exact build, settings, input material, units and limitations. A faster detector benchmark alone cannot establish whole-browser speed, battery life or listening quality.

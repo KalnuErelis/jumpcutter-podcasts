@@ -46,8 +46,6 @@ module.exports = env => {
     'BUILD_DEFINITIONS.BROWSER_MAY_HAVE_EQUAL_OLD_AND_NEW_VALUE_IN_STORAGE_CHANGE_OBJECT':
       JSON.stringify(env.browser !== 'chromium'),
 
-    'BUILD_DEFINITIONS.CONTACT_EMAIL':
-      JSON.stringify('wofwca@protonmail.com'),
   });
 
   return {
@@ -114,6 +112,7 @@ module.exports = env => {
       'cloneMediaSources-for-page-world':
         './src/entry-points/content/cloneMediaSources/main-for-page-world.ts',
       SilenceDetectorProcessor: './src/entry-points/content/SilenceDetector/SilenceDetectorProcessor.ts',
+      VoiceLevelProcessor: './src/entry-points/content/VoiceLeveler/VoiceLevelProcessor.ts',
       VolumeFilterProcessor: './src/entry-points/content/VolumeFilter/VolumeFilterProcessor.ts',
 
       popup: './src/entry-points/popup/main.ts',
@@ -132,6 +131,7 @@ module.exports = env => {
             'cloneMediaSources-for-extension-world',
             'cloneMediaSources-for-page-world',
             'SilenceDetectorProcessor',
+            'VoiceLevelProcessor',
             'VolumeFilterProcessor'
           ].includes(chunkName)
         ) {
@@ -221,14 +221,14 @@ module.exports = env => {
           { from: 'COPYING' },
           { context: 'src/entry-points', from: 'license.html' },
           { from: 'docs/agplv3-with-text-162x68.png', to: '.' },
-          { context: 'src', from: 'icons/(icon.svg-64.png|icon-disabled.svg-64.png|icon-only-sounded.svg-64.png|icon.svg-128.png|icon-disabled.svg-128.png|icon-only-sounded.svg-128.png|icon-big-padded.svg-128.png)' },
+          { context: 'src', from: 'icons/(podcast-64.png|podcast-128.png|podcast-off-64.png|podcast-off-128.png|podcast-steady-64.png|podcast-steady-128.png)' },
           { context: 'src/entry-points', from: 'popup/*.(html|css)', to: 'popup/[name][ext]' },
           { context: 'src/entry-points', from: 'options/*.(html|css)', to: 'options/[name][ext]' },
           { context: 'src/entry-points', from: 'local-file-player/*.(html|css)', to: 'local-file-player/[name][ext]' },
         ],
       }),
       new (require('webpack-bundle-analyzer').BundleAnalyzerPlugin)({
-        analyzerMode: env.noreport ? 'disabled' : 'server',
+        analyzerMode: env.report && !env.noreport ? 'server' : 'disabled',
       }),
     ],
 

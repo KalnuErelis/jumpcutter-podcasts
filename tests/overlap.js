@@ -11,14 +11,19 @@
   const a=make(),b=make();
   try{
     b.volume=0;
-    await a.play();await wait(1000);
-    const active=a.playbackRate>1.1;
+    await a.play();
+    const started=performance.now();
+    // A cold device may still be starting after one second of wall time.
+    // Keep the original one-second requirement on the media clock.
+    while(a.playbackRate<=1.1 && a.currentTime<1 && performance.now()-started<5000)await wait(10);
+    const activation={wallMs:Math.round(performance.now()-started),mediaMs:Math.round(a.currentTime*1000)};
+    const active=a.playbackRate>1.1&&a.currentTime<=1;
     await b.play();await wait(850);
     const zeroPreviewIgnored=a.playbackRate>1.1&&b.playbackRate===1;
     b.volume=.6;await wait(850);
     const audibleTakesOver=a.playbackRate===1&&b.playbackRate>1.1;
     b.pause();await wait(850);
     const mainRestored=a.playbackRate>1.1&&!a.paused;
-    return {active,zeroPreviewIgnored,audibleTakesOver,mainRestored,rates:[a.playbackRate,b.playbackRate]};
+    return {active,activation,zeroPreviewIgnored,audibleTakesOver,mainRestored,rates:[a.playbackRate,b.playbackRate]};
   } finally {for(const v of [a,b]){v.pause();v.remove()} URL.revokeObjectURL(url)}
 })()

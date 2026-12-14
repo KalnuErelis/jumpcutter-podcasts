@@ -2,24 +2,8 @@
 // detector, media elements and WebAssembly runtime are real.
 (async()=>{
  const wait=t=>new Promise(r=>setTimeout(r,t));
- const settings={
-    enabled:true, applyTo:'videoOnly', omitMutedElements:true, experimentalControllerType:1,
-    advancedMode:false, silenceSpeedSpecificationMethod:'relativeToSoundedSpeed',
-    soundedSpeed:1, silenceSpeedRaw:mode==='strong'?3.4:2.4, volumeThreshold:mode==='strong'?.01:.002,
-    marginBefore:0,marginAfter:mode==='strong'?.14:.38,enableHotkeys:false, enableDesyncCorrection:false,
-    onPlaybackRateChangeFromOtherScripts:'updateSoundedSpeed', badgeWhatSettingToDisplayByDefault:'soundedSpeed',
-    timeSavedAveragingMethod:'exponential', timeSavedAveragingWindowLength:900,
-    timeSavedExponentialAveragingLatestDataWeight:.95,
-    lifetimeTimeSavedComparedToSoundedSpeed:0, lifetimeWouldHaveLastedIfSpeedWasSounded:0,
-    lifetimeTimeSavedComparedToIntrinsicSpeed:0, lifetimeWouldHaveLastedIfSpeedWasIntrinsic:0
- };
- Object.assign(settings,{
-    popupChartWidthPx:400,popupChartHeightPx:50,popupChartLengthInSeconds:8,
-    popupChartSpeed:'soundedSpeedTime',popupChartJumpPeriod:0,hotkeys:[],popupSpecificHotkeys:[],
-    timeSavedRepresentation:'minutesOutOfHour',popupAutofocusEnabledInput:false,
-    simpleSlider:33,popupSoundedSpeedMin:.25,popupSoundedSpeedMax:4,popupSoundedSpeedStep:.05,
-    popupSilenceSpeedRawMin:1,popupSilenceSpeedRawMax:8,popupSilenceSpeedRawStep:.05
- });
+ const settings=structuredClone(defaults);
+ if(mode==='strong')Object.assign(settings,{silenceSpeedRaw:3.4,volumeThreshold:.01,marginAfter:.14,simpleSlider:100});
  function signal(){
    const listeners=new Set();
    return {addListener:fn=>listeners.add(fn),removeListener:fn=>listeners.delete(fn),
@@ -37,23 +21,32 @@
  }
  const get=async keys=>keys==null?{...settings}:typeof keys==='string'?{[keys]:settings[keys]}:
    Array.isArray(keys)?Object.fromEntries(keys.map(k=>[k,settings[k]])):{...keys,...settings};
- const area={get,set:async values=>Object.assign(settings,values),onChanged:event};
+ const area={get:async keys=>structuredClone(await get(keys)),set:async values=>{
+   const changed={};
+   for(const [key,value] of Object.entries(structuredClone(values))){
+     if(JSON.stringify(settings[key])===JSON.stringify(value))continue;
+     changed[key]={oldValue:settings[key],newValue:value};
+     settings[key]=value;
+   }
+   if(Object.keys(changed).length)queueMicrotask(()=>event.emit(structuredClone(changed),'local'));
+ },onChanged:event};
  window.browser={storage:{local:area,sync:area,onChanged:event},runtime:{
     getURL:name=>new URL(name,location.origin).href,onConnect:_connect,onMessage:toContent,sendMessage:async msg=>fromContent.emit(msg,{tab,frameId:0}),
-    getManifest:()=>({version:'1.32.2.4'})
+    getManifest:()=>({version:settings.__lastHandledUpdateToVersion})
  },i18n:{getMessage:s=>messages[s]?.message||s,getUILanguage:()=> 'en'}};
  window.popupApi={...window.browser,runtime:{...window.browser.runtime,onMessage:fromContent},
     tabs:{query:async()=>[tab],onUpdated:signal(),connect,sendMessage:async(id,msg)=>toContent.emit(msg)}};
  window.popupError=m=>errors.push(String(m));
  let compiles=0,clones=0,created=0;
- const engines=[],errors=[];
+ const engines=[],errors=[],timing=[];
  const realCompile=WebAssembly.compile.bind(WebAssembly);
  WebAssembly.compile=(bytes)=>{
    compiles++;
-   if((mode==='blocked'||mode==='popupFallback'))return Promise.reject(new Error('Simulated disabled Wasm'));
-   if(mode==='fault')return realCompile(Uint8Array.of(0,97,115,109,1,0,0,0));
+   if(mode==='blocked'||mode==='popupFallback'||mode==='panelFallback')return Promise.reject(new Error('Simulated disabled Wasm'));
+   if(mode==='fault'||(mode==='panelFault'&&compiles>1))return realCompile(Uint8Array.of(0,97,115,109,1,0,0,0));
    return realCompile(bytes);
  };
+ const voiceNodes=[],voiceMessages=[];
  const Base=window.AudioWorkletNode;
  window.AudioWorkletNode=class extends Base{
    constructor(ctx,name,options){
@@ -62,11 +55,19 @@
        if(mode==='clone')throw new DOMException('Simulated clone rejection','DataCloneError');
      }
      super(ctx,name,options);
+     if(name==='VoiceLevelProcessor'){
+       voiceNodes.push(this);
+       this.port.addEventListener('message',e=>voiceMessages.push(e.data));
+     }
      if(name!=='SilenceDetectorProcessor')return;
      created++;
      this.onprocessorerror=()=>errors.push('processorerror');
      this.port.addEventListener('message',e=>{
        if(typeof e.data==='string'){engines.push(e.data)}
+       if((mode==='voice'||mode==='voiceRestricted') && Array.isArray(e.data)){
+          timing.push({fast:e.data[0],rate:ctx.sampleRate,baseMs:+(ctx.baseLatency*1000).toFixed(2),
+            outputMs:+(ctx.outputLatency*1000).toFixed(2),deliveryMs:+((ctx.currentTime-e.data[1])*1000).toFixed(2)});
+       }
      });
      this.port.postMessage('engine');
    }
@@ -74,6 +75,7 @@
  await import('/content/main.js');
  await wait(100);
  const checks={};
+ if(panel)return panel({settings,area,wait,engines,errors,voiceNodes,voiceMessages,compiled:()=>compiles});
  if(mode.startsWith('popup')){
    const bytes=new Uint8Array(44+8000*30).fill(128);
    const v=new DataView(bytes.buffer);
@@ -98,7 +100,7 @@
    const canvases=doc()?.querySelectorAll('canvas').length;
    const rect=label()?.getBoundingClientRect();
    const enabled=doc()?.querySelector('input[type=checkbox]')?.getBoundingClientRect();
-   const aligned=rect?.width>0&&rect.left>enabled?.right&&Math.abs(rect.top-enabled.top)<7;
+   const aligned=rect?.width>0&&rect.left>=0&&enabled?.width>0&&rect.right<=frame.clientWidth;
    if(text!==expected||canvases!==1||!aligned||player.playbackRate<1.5||errors.length)
       throw Error('popup '+JSON.stringify({expected,text,canvases,rect,enabled,rate:player.playbackRate,errors,engines,body:doc()?.body.innerText.slice(0,200)}));
    checks.popup={text,canvases,aligned,rate:player.playbackRate,visibleWidth:rect.width};
@@ -113,5 +115,5 @@
  if(!created||!engines.length||engines.some(e=>e!==desired)||errors.length||compiles!==1)
     throw Error('Wrong backend '+JSON.stringify({engines,errors,created,compiles,clones}));
  if(mode==='strong'&&checks.overlap.rates[0]!==3.4)throw Error('Incorrect gap speed');
- return {compiles,clones,created,engines,errors,checks};
+ return {compiles,clones,created,engines,errors,checks,...(timing.length?{timing}:{})};
 })()

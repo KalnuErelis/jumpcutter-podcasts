@@ -1,83 +1,116 @@
-# Jump Cutter for YouTube podcasts
+# Build and validation notes
 
-This unofficial Chromium build was modified on 13 December 2026. It is based on [WofWca's Jump Cutter v1.32.2](https://github.com/WofWca/jumpcutter/tree/v1.32.2) at a789161717ab7253f6a4b08db3072034fbc001b0. It uses the translations at d9939f0e4ab3b5be2383d4548dbc7d9a61c4365a and retains the original license and notices. See [COPYING](COPYING) for the AGPL terms.
+This independent Chromium build was modified on 13 December 2026. It is based on [WofWca’s Jump Cutter v1.32.2](https://github.com/WofWca/jumpcutter/tree/v1.32.2) at `a789161717ab7253f6a4b08db3072034fbc001b0`. It includes the translations at `d9939f0e4ab3b5be2383d4548dbc7d9a61c4365a` and the original license and notices. See [COPYING](COPYING) for the AGPL terms.
 
-## Release 4
+## Release 5
 
-The display version is `1.32.2-podcast.4-rust`. The manifest version is `1.32.2.4`. See the [installation instructions](README.md#install-in-chrome). The extension runs on `https://www.youtube.com/*`, including music. Turn it off when timing matters. All audio analysis stays on the device. This unpacked extension has no automatic updater.
+The manifest version is `1.32.2.5` and the display version is `1.32.2-podcast.5-rust`. The distribution is an unpacked, YouTube-only local build. Its two Rust modules are packaged in JavaScript chunks and run on the device. No service is needed to analyze audio.
 
-**Listening.** At 1× speech speed the default slider position of 33 preserves roughly 380 ms and targets 2.4× in longer pauses. The maximum setting uses about 140 ms and 3.4×. Speed changes also depend on your voice speed, audio analysis and browser scheduling. If a quiet word speeds up, move the slider toward Skip less. A level detector can mistake music or noise for speech. It does not normalize voices.
-
-## What changed
-
-The default stretching controller compiles one embedded Rust WebAssembly module per content script on demand. It passes the compiled module to the audio worklet. Each player gets its own instance. A reusable buffer receives the channels. Rust uses SIMD for the rolling level measurement and makes the pause decisions. Audible audio takes a separate path. No new permission, server, download or external library is required at playback time.
-
-The v3 TypeScript detector handles unsupported WebAssembly, compile or transfer failures, and worklet instantiation errors. If Rust processing fails during fast playback, the worklet asks for normal speed on that block and continues with TypeScript. The browser applies the change asynchronously. The optional experimental cloning controller remains separate and has no Rust detector. It was outside the v4 verification.
-
-The release retains the adaptive noise floor, volume compensation, seek and mute recovery, and audible-player selection. A manual threshold is available in advanced mode. The production build and test measurements are recorded in `tests/results-v4.json`. The v3 and earlier results and their scripts are historical.
+- The detector computes a rolling level and adaptive noise floor. Once playback is active, it waits about 380 ms at the default setting and accelerates longer gaps at 2.4 times the speech setting. Gentle waits about 500 ms, Tight about 140 ms. Music, breath noises, audience sounds and quiet word onsets can confuse this heuristic. Turning pause shortening off restores the requested rate.
+- When switching rates, the inherited playback controller requests 1.002 for the 1× setting to avoid repeatedly crossing the normal-speed audio path. The displayed time saved from pauses excludes this small adjustment and ordinary speech speed changes.
+- The leveler is opt-in. The browser loads its worklet and compiles the second module when first requested. It measures the louder channel, follows changes at several time scales and applies the same gain to all channels. The RMS envelope, noise checks and sample peak control have no lookahead. They are separate from the pause detector.
+- The original audio stays connected. A parallel worklet contributes just the difference between processed and original samples. Bypassing the leveler fades its contribution over about 12 ms. A failed worklet leaves the original audio path intact. If the detector cannot use WebAssembly, it can recover with the TypeScript detector. The optional cloning algorithm in Advanced has different behavior.
+- Presets are local to the browser profile. The content script checks the URL, watch player, video ID and same-origin channel link. A late owner link or video ID can resolve after in-page navigation. The shared settings stay in effect when the channel is unknown. Advanced mode uses global settings.
+- A countdown belongs to the page. It survives the popup closing and YouTube’s in-page navigation. Browser suspension or a sleeping device can delay a timer. Rewind on resume skips manual seeks, ended media, source changes and recognized live or ad playback.
 
 ## Rebuild
 
-The release used Node.js 24.19.0, Yarn Classic 1.22.22 and rustc 1.98.0. The archive includes translations, the Rust source and a precompiled `rust/detector.wasm`. To compile the module yourself, install the [Rust target](https://doc.rust-lang.org/rustc/platform-support/wasm32-unknown-unknown.html) and run the first two commands. To reuse the included module, start at the Yarn commands.
+The release used Node.js 24.19.0, Yarn Classic 1.22.22 and rustc 1.98.0. Translations, the Rust source and both precompiled modules are included. Rebuild the modules with the [Rust target](https://doc.rust-lang.org/rustc/platform-support/wasm32-unknown-unknown.html) or start with the Yarn install command to use the included modules.
 
 ```sh
 rustup target add wasm32-unknown-unknown
 bash rust/build.sh
+bash rust/build-voice.sh
 yarn install --frozen-lockfile --ignore-scripts
 yarn build:chromium --env noreport
-node tests/check-v4.cjs dist-chromium
+yarn test
+node tests/check-v5.cjs dist-chromium
 ```
 
-The check recalculates the saved medians, compares every saved voice transition, checks the embedded binary and verifies all installed file hashes. Different toolchains can change the bytes. A new installation uses the unpacked `dist-chromium` directory. Do not load a duplicate alongside the existing copy.
+`yarn test` exercises the built worklets and checks the manifest scope, bundled WebAssembly and referenced assets. The last command also requires the exact release files. It compares all SHA-256 digests and recalculates the reported measurements from [saved results](tests/results-v5.json). A different toolchain can produce different bytes. The earlier reports document previous releases. The PNG icons have their own editable SVG files and an optional ImageMagick regeneration script in `chores/podcast-icons.sh`.
 
-## Reproduce the tests
+### Regression checks
 
-The recovery, detector, gain and volume checks only need v4. The comparison benchmarks and historical offscreen runner also require the original v3 build, which is not part of this release. For those checks, set `V3` to the directory that contains its `manifest.json`.
+For comparisons, set `V4` to the extracted previous release. On a machine with an in-place update this must be the backup copy. The local installation directory keeps its old name across updates.
 
 ```sh
-node tests/rust-recovery.cjs dist-chromium
-node tests/detector.cjs dist-chromium
-node tests/gain.cjs dist-chromium
-node tests/volume.cjs dist-chromium
+V4=/path/to/unpacked-v4
+node tests/update.cjs "$V4" dist-chromium
+node tests/rust-equivalence.cjs "$V4" dist-chromium rust/detector.wasm
+SOAK=1 node tests/bench.cjs "$V4" dist-chromium
+node tests/voice-cost.cjs dist-chromium
 ```
 
-With the v3 build available:
+The update test runs both bundled background workers in isolated Node contexts with simulated browser storage. It checks a fresh profile, 58 previous keys, four additions, a restart and icon states. The equivalence test compares the TypeScript fallback with Rust across 76,764 audio blocks. The soak test runs two simulated hours at 48 kHz. Each build produced the same 7,199 transitions.
+
+The optional leveler cost test executes the packaged stereo worklet on repeated four-second signals. It includes copying, mixing and reused output buffers. Nine one-minute batches and one two-hour run follow warmup. Its timings exclude decoding, the rest of the browser and the page. They cannot establish a battery-life improvement or a whole-browser speedup.
+
+### Recorded speech
+
+The optional recorded input is [OpenSLR 12, LibriSpeech test-clean](https://www.openslr.org/12/), distributed by Vassil Panayotov and collaborators under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The recordings originate in LibriVox audiobooks. This package contains measurements and clip IDs only. See Panayotov, Chen, Povey and Khudanpur, *LibriSpeech, an ASR corpus based on public domain audio books*, ICASSP 2015. The script expects the original archive, Python 3.11 or later, Node and FFmpeg. It reads the archive a batch at a time and removes its temporary audio files.
 
 ```sh
-node tests/rust-equivalence.cjs "$V3" dist-chromium rust/detector.wasm
-node tests/bench.cjs "$V3" dist-chromium
-SOAK=1 node tests/bench.cjs "$V3" dist-chromium
+python3 tests/corpus.py dist-chromium /path/to/test-clean.tar.gz > recorded-results.json
 ```
 
-The optional speech checks use local macOS speech synthesis and FFmpeg. Use an empty scratch directory. The five configurations reuse eight sentences with different levels, room noise, low rumble and slider settings. The files include the exact event arrays for comparison. Reference activity is measured in 128-frame blocks at 48 kHz where the clean voice exceeds 10% of its RMS level. The score applies a decision to the following block. The simulated audio clock omits browser delays.
+The test decodes every clip to 48 kHz mono. It compares two copies of that clip at a fixed 8.3 to 1 amplitude ratio, about 18.38 dB. The nominal RMS values are 0.010 and 0.083. Both copies are attenuated together if the louder copy would peak above 0.95. Each pass starts with a fresh leveler. This controls for differences in words and delivery. A subset was used for tuning, so this is a regression set.
+
+| Measurement | Release result |
+| --- | --- |
+| Input | 2,620 clips, 40 speakers, 5.40 hours |
+| Median change to the quieter copy | +5.91 dB RMS |
+| Median change to the louder copy | −0.67 dB RMS |
+| Median gap after processing | 11.77 dB |
+| Clips in which the gap narrowed | 2,620 of 2,620 |
+| Quiet input, active blocks with a fast decision | 587 of 5,350,207 |
+| Longest uninterrupted overlap in the block-level test | 40 ms |
+
+For the last two rows the quiet copy follows a calibration tone and 1.6 seconds of silence. A second 1.6-second gap follows it. A 128-sample block is active when its clean RMS exceeds 10% of the clip’s RMS. The test applies each speed decision to the following block. This proxy omits browser scheduling and decoding. It measures neither words lost nor intelligibility. These are recordings of read speech, with gain adjusted for the test. They do not measure results on actual YouTube shows.
+
+### Synthetic material
+
+The speech fixtures use local macOS speech synthesis and FFmpeg. The five configurations reuse eight sentences at different levels and with seeded noise, rumble and pause settings. The 304 paired v4 and v5 cases matched on every transition, including 1,714 speed changes. The independent voice tests also check stereo balance, player volume, peak handling, filtered noise, mixed voices and a hard handoff to a louder speaker.
 
 ```sh
 bash tests/setup-voices.sh scratch/voices
 bash tests/setup-holdout.sh scratch/rumble
-node tests/voices.cjs scratch/voices "$V3" dist-chromium
-HOLDOUT=1 node tests/voices.cjs scratch/rumble "$V3" dist-chromium
-MAXIMUM=1 node tests/voices.cjs scratch/voices "$V3" dist-chromium
-MAXIMUM=1 HOLDOUT=1 node tests/voices.cjs scratch/rumble "$V3" dist-chromium
-MAXIMUM=1 LOUD_ROOM=1 node tests/voices.cjs scratch/voices "$V3" dist-chromium
+node tests/voice-core.cjs scratch/voices scratch/rumble
+node tests/voices.cjs scratch/voices "$V4" dist-chromium
+HOLDOUT=1 node tests/voices.cjs scratch/rumble "$V4" dist-chromium
+MAXIMUM=1 node tests/voices.cjs scratch/voices "$V4" dist-chromium
+MAXIMUM=1 HOLDOUT=1 node tests/voices.cjs scratch/rumble "$V4" dist-chromium
+MAXIMUM=1 LOUD_ROOM=1 node tests/voices.cjs scratch/voices "$V4" dist-chromium
 ```
 
 ## Offscreen checks
 
-Use the standalone headless shell. This runner rejects regular browser applications. It serves the production files on a temporary loopback origin, mutes output and removes its temporary profile. The playback tests run the packaged content script, popup and audio processor against real media elements. They simulate browser extension storage, messaging and tab APIs. They do not test a signed-in YouTube page or the complete extension host. Some historical scripts in this archive can launch a desktop browser. Use only the v4 runner below for offscreen checks.
+Use the standalone headless shell for the commands below. The runner rejects desktop applications. It serves the production files on a temporary loopback origin, mutes output and removes its temporary profile. Run one media session at a time to avoid audio contention. The older `popup.cjs`, `scans.cjs` and `lifecycle.cjs` scripts use a separate desktop browser workflow and are excluded from these checks.
+
+The harness supplies the actual worker’s installation defaults and simulates browser storage, messaging and tabs. A small watch-page fixture exercises the compiled content script, popup, options and real media elements. It includes a late owner link, unrelated origin and stale video ID. The startup probe adds one timing field to the existing detector events to measure the worklet’s own clock. A separate Web Audio test deliberately crashes a copy of the voice processor. These checks do not cover the complete extension host or a signed-in YouTube session.
 
 ```sh
 export HEADLESS_SHELL=/path/to/chrome-headless-shell
-for mode in graph playback popup popupFallback strong blocked clone fault
+for mode in options panel panelFault panelFallback panelIdle startup voiceGraph playback blocked fault strong clone popup popupFallback
 do
-  node tests/headless.cjs "$mode" "$V3" dist-chromium
+  node tests/headless.cjs "$mode" "$V4" dist-chromium
 done
+# This one takes five real minutes with the popup closed.
+node tests/headless.cjs panelTimer "$V4" dist-chromium
 mkdir -p scratch/speech
 (cd scratch/speech && bash ../../tests/setup-audio.sh)
 export QUIET_B64="$PWD/scratch/speech/quiet.b64"
-node tests/headless.cjs voice "$V3" dist-chromium
-node tests/headless.cjs voiceRestricted "$V3" dist-chromium
+node tests/headless.cjs voice "$V4" dist-chromium
+node tests/headless.cjs voiceRestricted "$V4" dist-chromium
+export VOICE_FOLDER="$PWD/scratch/voices"
+export LISTEN_DIR="$PWD/scratch/demo"
+node tests/headless.cjs listening "$V4" dist-chromium
+python3 tests/measure-demo.py scratch/demo
 ```
 
-The voice modes use a generated quiet sentence with an RMS level of 0.001 mixed over 0.0009 RMS noise. One local page permits WebAssembly and the other blocks it with a content security policy. The playback log measures speed against the known voice in 10 ms intervals. It cannot measure perceived speech quality.
+The two noisy playback tests mix a very quiet voice at RMS 0.001 with stationary noise at 0.0009. One page permits WebAssembly and the other blocks it. A speed change is asynchronous. A small part of a word may play faster before the normal speed returns. The test counts active 10 ms intervals, so even a short delay can be visible.
 
-The graph and Node benchmarks use three fresh batches each for the recorded numbers. The graph check alternates direct audio, v3, v4 Rust and v4 fallback. It compares all speed messages and samples both output channels. The Node check alternates the order of the v3 and Rust worklets. Inspect `tests/rust-graph.js` and `tests/bench.cjs` for the precise timing boundaries.
+The listening fixture captures the audible output of the packaged controller and the leveler with synthetic local speech. It saves a host, a deliberately quiet guest and a reply. The script trims the recording setup, preserves the two internal pauses and leaves 300 ms of silence at either end. The measurement script splits the three voices at the two longest gaps. Timing varies by machine and audio buffering.
+
+## Playback variability in this release
+
+In the first release playback run, 140 ms of the 3,680 ms of active signal overlapped an accelerated rate on the unusually quiet, noisy sentence. The same overlap appeared with the TypeScript fallback. In six follow-up runs, alternating v4 and v5 in the order v4, v5, v5, v4, v4, v5, each measured 20 ms. Those runs measured the requested speed as well as asynchronous rate-change events. Both agreed. The change between runs remains unexplained. A separate earlier popup test paused unexpectedly. It did not repeat in three subsequent complete popup runs. These are reasons to try ordinary episodes before making broad reliability claims.
