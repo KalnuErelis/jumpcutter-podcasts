@@ -31,3 +31,8 @@ declare const BUILD_DEFINITIONS: {
 
   CONTACT_EMAIL: string,
 }
+
+declare module '*.wasm' {
+  const bytes: Uint8Array<ArrayBuffer>;
+  export default bytes;
+}

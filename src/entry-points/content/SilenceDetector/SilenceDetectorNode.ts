@@ -18,41 +18,41 @@
  * along with Jump Cutter Browser Extension.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+import type { DetectionSettings, DetectorOptions } from './SilenceDetectorMessage';
+
 export * from './SilenceDetectorMessage';
 
 export default class SilenceDetectorNode extends AudioWorkletNode {
-  volumeThresholdParam: AudioParam;
-  durationThresholdParam: AudioParam;
-  constructor(context: AudioContext, durationThreshold: number) {
+  private settings: DetectionSettings;
+
+  constructor(context: AudioContext, options: DetectorOptions) {
     super(context, 'SilenceDetectorProcessor', {
-      parameterData: {
-        durationThreshold,
-      },
-      // TODO in Gecko 91.0a1 (https://hg.mozilla.org/mozilla-central/file/3350b68026ed51868a2100acb87d1833d61ac486)
-      // passing `processorOptions` gives an error: "DataCloneError: The object could not be cloned".
-      // Need to report this bug.
-      // Revert this commit when it's gone.
-      // processorOptions: { initialDuration: 0 },
+      processorOptions: options,
       numberOfOutputs: 0,
     });
-    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
-    this.volumeThresholdParam = this.parameters.get('volumeThreshold')!;
-    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
-    this.durationThresholdParam = this.parameters.get('durationThreshold')!;
-    // TODO a workaround. Otherwise when you create an instance of `SilenceDetectorNode`, it appears to not have
-    // the below `volumeThreshold` & `durationThreshold` setters.
-    // Need to report this bug.
+    this.settings = options;
     if (BUILD_DEFINITIONS.BROWSER === 'gecko') {
       Object.setPrototypeOf(this, SilenceDetectorNode.prototype);
     }
   }
-  set volumeThreshold(v: number) {
-    this.volumeThresholdParam.value = v;
+
+  configure(settings: DetectionSettings) {
+    const previous = this.settings;
+    if (settings.volumeThreshold === previous.volumeThreshold
+      && settings.inputGain === previous.inputGain
+      && settings.durationThreshold === previous.durationThreshold
+      && settings.adaptive === previous.adaptive
+      && settings.suspended === previous.suspended) return false;
+    this.settings = settings;
+    this.port.postMessage(settings);
+    return true;
   }
+
   get durationThreshold() {
-    return this.durationThresholdParam.value;
+    return this.settings.durationThreshold;
   }
-  set durationThreshold(v: number) {
-    this.durationThresholdParam.value = v;
+
+  set durationThreshold(value: number) {
+    this.configure({ ...this.settings, durationThreshold: value });
   }
 }

@@ -6,12 +6,14 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/WofWca/jumpcutter.git"
+    "url": "git+https://github.com/KalnuErelis/jumpcutter-podcasts.git"
   },
   "bugs": {
-    "url": "https://github.com/WofWca/jumpcutter/issues"
+    "url": "https://github.com/KalnuErelis/jumpcutter-podcasts/issues"
   },
-  "homepage": "https://github.com/WofWca/jumpcutter#readme",
+  "homepage": "https://github.com/KalnuErelis/jumpcutter-podcasts#readme",
+  "license": "AGPL-3.0-or-later",
+  "private": true,
   "scripts": {
     "_abstract-build": "yarn lint && NODE_ENV=production webpack --mode=production",
     "build:gecko": "yarn run _abstract-build --env browser=gecko",

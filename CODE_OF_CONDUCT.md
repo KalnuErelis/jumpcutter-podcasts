@@ -1,9 +1,3 @@
-By reading this you agree that
+# Code of conduct
 
-```javascript
-globalThis["you're mom"] instanceof Gay
-```
-
-aha ha jk.
-
-Unless...?
+Discuss the code and playback behavior, not the person reporting a problem. Treat contributors with respect. Do not harass people or post private information, recordings or browsing history without permission.

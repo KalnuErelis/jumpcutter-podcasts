@@ -21,26 +21,21 @@
 import { enabledSettingDefaultValue, MyStorageChanges, Settings } from '@/settings';
 import { mainStorageAreaName } from '@/settings/mainStorageAreaName';
 import { browserOrChrome } from '@/webextensions-api-browser-or-chrome';
-import requestIdlePromise from './helpers/requestIdlePromise';
 
-(async function () { // Just for top-level `await`
 
-async function importAndInit() {
+let revision = 0;
+async function importAndInit(initialRevision: number) {
   const init = (await import(
     /* webpackExports: ['default'] */
     './init'
   )).default
-  await requestIdlePromise({ timeout: 5000 })
-  init();
+  if (revision === initialRevision) await init();
 }
 
 const keys: Partial<Settings> = { enabled: enabledSettingDefaultValue } as const;
-const enabledOnInitialization = (
-  (await browserOrChrome.storage[mainStorageAreaName].get(keys)) as Settings
-).enabled;
-if (enabledOnInitialization) {
-  importAndInit();
-}
+browserOrChrome.storage[mainStorageAreaName].get(keys).then(settings => {
+  if (settings.enabled && revision === 0) importAndInit(0);
+});
 // Not using `addOnStorageChangedListener` from '@/settings' because it's heavy because of `filterOutUnchangedValues`.
 // TODO use it when (if?) it's gone.
 browserOrChrome.storage.onChanged.addListener(function (changes: MyStorageChanges, areaName) {
@@ -54,9 +49,7 @@ browserOrChrome.storage.onChanged.addListener(function (changes: MyStorageChange
   // 1. In Gecko, it is currently possible that `newValue === oldValue`. See `filterOutUnchangedValues` in '@/settings'.
   // 2. When the extension is first installed and the storage is empty, `enabled` may be set to `true` with the first
   //    settings change and `newValue === true && oldValue === undefined`.
-  if (maybeEnabledChange?.newValue === true && maybeEnabledChange.oldValue === false) {
-    importAndInit();
-  }
+  if (maybeEnabledChange?.oldValue === undefined || maybeEnabledChange.newValue === maybeEnabledChange.oldValue) return;
+  revision++;
+  if (maybeEnabledChange.newValue) importAndInit(revision);
 });
-
-})();

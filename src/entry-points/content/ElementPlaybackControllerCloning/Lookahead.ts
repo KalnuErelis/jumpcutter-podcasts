@@ -26,7 +26,6 @@ import once from 'lodash/once';
 import throttle from 'lodash/throttle';
 import SilenceDetectorNode, { SilenceDetectorEventType, SilenceDetectorMessage }
   from '@/entry-points/content/SilenceDetector/SilenceDetectorNode';
-import VolumeFilterNode from '@/entry-points/content/VolumeFilter/VolumeFilterNode';
 import lookaheadVolumeFilterSmoothing from './lookaheadVolumeFilterSmoothing.json'
 import {
   getOrCreateMediaElementSourceAndUpdateMap
@@ -202,40 +201,30 @@ export default class Lookahead {
     const addWorkletProcessor = (url: string) =>
       ctx.audioWorklet.addModule(browserOrChrome.runtime.getURL(url));
 
-    // TODO refactor: DRY
-    // const smoothingWindowLenght = 0.03;
-    // const smoothingWindowLenght = 0.15;
-    // TODO improvement: `lookaheadVolumeFilterSmoothing` must depend on the element's playbackRate.
-    const smoothingWindowLenght = lookaheadVolumeFilterSmoothing;
-    // TODO refactor: DRY the creation and destruction of these 2 nodes?
-    const volumeFilterP = addWorkletProcessor('content/VolumeFilterProcessor.js').then(() => {
-      const volumeFilter = new VolumeFilterNode(ctx, smoothingWindowLenght, smoothingWindowLenght);
-      this._destroyedPromise.then(() => destroyAudioWorkletNode(volumeFilter));
-      return volumeFilter;
-    });
-
-    const silenceDetectorDurationThreshold = this._getSilenceDetectorNodeDurationThreshold();
+    const smoothingWindowLength = lookaheadVolumeFilterSmoothing;
     const silenceDetectorP = addWorkletProcessor('content/SilenceDetectorProcessor.js').then(() => {
-      const silenceDetector = new SilenceDetectorNode(ctx, silenceDetectorDurationThreshold);
-      this._destroyedPromise.then(() => destroyAudioWorkletNode(silenceDetector));
+      const silenceDetector = new SilenceDetectorNode(ctx, {
+        durationThreshold: this._getSilenceDetectorNodeDurationThreshold(),
+        volumeThreshold: this.settings.volumeThreshold,
+        adaptive: false,
+        smoothingWindowLength,
+      });
+      this._destroyedPromise.then(() => {
+        src.disconnect(silenceDetector);
+        destroyAudioWorkletNode(silenceDetector);
+      });
       return silenceDetector;
     });
 
-    // When `smoothingWindowLenght` is pretty big, it needs to be taken into account.
+    // When `smoothingWindowLength` is pretty big, it needs to be taken into account.
     // It kinda acts as a delay, so `marginBefore` gets decreased and `marginAfter` gets increased.
     // The following is to compensate for this.
     // TODO refactor: Though the delay value is up for debate. Some might say it should be half
-    // equal to `smoothingWindowLenght`, or smaller than a half.
-    const volumeSmoothingCausedDelay = smoothingWindowLenght / 2;
+    // equal to `smoothingWindowLength`, or smaller than a half.
+    const volumeSmoothingCausedDelay = smoothingWindowLength / 2;
 
-    toAwait.push(volumeFilterP.then(async volumeFilter => {
-      src.connect(volumeFilter);
-      const silenceDetector = await silenceDetectorP;
-      volumeFilter.connect(silenceDetector);
-    }));
     toAwait.push(silenceDetectorP.then(silenceDetector => {
-      silenceDetector.volumeThreshold = this.settings.volumeThreshold;
-
+      src.connect(silenceDetector);
       silenceDetector.port.onmessage = msg => {
         const [eventType, eventTimeAudioContextTime] = msg.data as SilenceDetectorMessage;
         const realTimePassedSinceEvent = ctx.currentTime - eventTimeAudioContextTime;

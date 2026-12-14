@@ -25,7 +25,7 @@ import type { MediaTime, AnyTime } from '@/helpers';
 import { isPlaybackActive, destroyAudioWorkletNode, requestIdleCallbackPolyfill,
   maybeClosestNonNormalSpeed } from '@/entry-points/content/helpers';
 import { ControllerKind } from '@/settings';
-import type { Settings as ExtensionSettings } from '@/settings';
+import type { ControllerSettings } from '../ElementPlaybackControllerStretching/ElementPlaybackControllerStretching';
 import throttle from 'lodash/throttle';
 import type TimeSavedTracker from '@/entry-points/content/TimeSavedTracker';
 import VolumeFilterNode from '@/entry-points/content/VolumeFilter/VolumeFilterNode';
@@ -50,24 +50,7 @@ type ControllerInitialized =
   & { initialized: true }
   & Required<Pick<Controller, 'initialized'>>;
 
-export type ControllerSettings =
-  Pick<
-    ExtensionSettings,
-    'volumeThreshold'
-    | 'soundedSpeed'
-    | 'marginBefore'
-    | 'marginAfter'
-    | 'enableDesyncCorrection'
-  > & {
-    silenceSpeed: number,
-    /**
-     * Whether we should be skipping sounded (loud) parts
-     * instead of silent parts.
-     *
-     * This is only supported by the cloning controller.
-     */
-    isOppositeDay: boolean
-  };
+export type { ControllerSettings };
 
 export interface TelemetryRecord {
   clonePlaybackError?: true,

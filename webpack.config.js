@@ -69,6 +69,7 @@ module.exports = env => {
 
     module: {
       rules: [
+        { test: /\.wasm$/, type: 'asset/bytes' },
         {
           test: /\.tsx?$/,
           use: 'ts-loader',

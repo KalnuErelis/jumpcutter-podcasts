@@ -26,7 +26,6 @@ import type AllMediaElementsController from './AllMediaElementsController';
 import broadcastStatus from './broadcastStatus';
 import once from 'lodash/once';
 import watchAllElements from './watchAllElements';
-import requestIdlePromise from './helpers/requestIdlePromise';
 
 const broadcastStatus2 = (allMediaElementsController?: AllMediaElementsController) => allMediaElementsController
   ? allMediaElementsController.broadcastStatus()
@@ -36,12 +35,15 @@ export default async function init(): Promise<void> {
   // TODO would be better to pass them as a parameter from `main.ts`.
   const settingsP = getSettings('applyTo');
 
+  let stopped = false;
+  let stopWatchingElements = () => { /* Settings are still loading. */ };
   let allMediaElementsController: AllMediaElementsController | undefined;
   const ensureInitAllMediaElementsController = once(async function () {
     const AllMediaElementsController = (await import(
       /* webpackExports: ['default'] */
       './AllMediaElementsController'
     )).default
+    if (stopped) return;
     allMediaElementsController = new AllMediaElementsController();
     return allMediaElementsController;
   });
@@ -71,6 +73,7 @@ export default async function init(): Promise<void> {
   const removeListener = addOnStorageChangedListener((changes: MyStorageChanges) => {
     if (changes.enabled?.newValue === false) {
       browserOrChrome.runtime.onMessage.removeListener(onMessage);
+      stopped = true;
       stopWatchingElements();
       removeListener();
     }
@@ -85,11 +88,11 @@ export default async function init(): Promise<void> {
     tagNames.push('AUDIO');
   }
 
-  await requestIdlePromise({ timeout: 5000 })
-  const stopWatchingElements = watchAllElements(
+  if (stopped) return;
+  stopWatchingElements = watchAllElements(
     tagNames,
     newElements => ensureInitAllMediaElementsController().then(allMediaElementsController => {
-      allMediaElementsController.onNewMediaElements(...newElements);
+      if (!stopped) return allMediaElementsController?.onNewMediaElements(...newElements);
     })
   )
 }

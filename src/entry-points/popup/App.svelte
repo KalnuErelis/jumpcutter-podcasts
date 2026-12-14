@@ -19,6 +19,7 @@ along with Jump Cutter Browser Extension.  If not, see <https://www.gnu.org/lice
 
 <script lang="ts">
   import { browserOrChrome } from '@/webextensions-api-browser-or-chrome';
+  import { podcastSettings } from '@/settings/podcastSettings';
   import { onDestroy } from 'svelte';
   import {
     addOnStorageChangedListener, getSettings, setSettings, Settings, settingsChanges2NewValues,
@@ -167,12 +168,17 @@ along with Jump Cutter Browser Extension.  If not, see <https://www.gnu.org/lice
   let resolveFirstTelemetryReceivedP: () => void;
   const firstTelemetryReceivedP = new Promise<void>(r => resolveFirstTelemetryReceivedP = r);
   let latestTelemetryRecord: TelemetryMessage | undefined;
+  $: engine = latestTelemetryRecord && 'detectorEngine' in latestTelemetryRecord
+    ? latestTelemetryRecord.detectorEngine : undefined;
   const telemetryUpdatePeriod = 0.02;
   let disconnect: undefined | (() => void);
-  // Well, actaully we don't currently require this, because this component gets destroyed only when the document gets
-  // destroyed.
   onDestroy(() => disconnect?.());
+  $: if (settings?.enabled === false) disconnect?.();
   $: connected = !!disconnect;
+  let Chart: typeof import('./Chart.svelte').default;
+  $: if (connected && !Chart) {
+    import('./Chart.svelte').then(module => Chart = module.default);
+  }
   let considerConnectionFailed = false;
   let gotAtLeastOneContentStatusResponse = false;
   let keydownListener: ReturnType<typeof createKeydownListener> | (() => {}) = () => {};
@@ -200,36 +206,48 @@ along with Jump Cutter Browser Extension.  If not, see <https://www.gnu.org/lice
         const frameId = sender.frameId!;
         elementLastActivatedAt = message.elementLastActivatedAt;
 
-        // TODO how do we close it on popup close? Do we have to?
-        // https://developer.chrome.com/extensions/messaging#port-lifetime
         const telemetryPort = browserOrChrome.tabs.connect(tab.id!, { name: 'telemetry', frameId });
+        const actionsPort = browserOrChrome.tabs.connect(tab.id!, { name: 'nonSettingsActions', frameId });
+        nonSettingsActionsPort = actionsPort;
+        let telemetryTimeoutId: ReturnType<typeof setTimeout>;
+        const disconnectPorts = () => {
+          if (disconnect !== disconnectPorts) return;
+          disconnect = undefined;
+          clearTimeout(telemetryTimeoutId);
+          telemetryPort.disconnect();
+          actionsPort.disconnect();
+          nonSettingsActionsPort = undefined;
+          latestTelemetryRecord = undefined;
+          elementLastActivatedAt = undefined;
+          considerConnectionFailed = true;
+        };
+        disconnect = disconnectPorts;
+        telemetryPort.onDisconnect.addListener(disconnectPorts);
+        actionsPort.onDisconnect.addListener(disconnectPorts);
         telemetryPort.onMessage.addListener(msg => {
-          if (!msg) {
+          if (!msg || disconnect !== disconnectPorts) {
             return;
           }
           latestTelemetryRecord = msg as TelemetryMessage;
           resolveFirstTelemetryReceivedP();
         });
-        let telemetryTimeoutId: ReturnType<typeof setTimeout>;
         (function sendGetTelemetryAndScheduleAnother() {
           telemetryPort.postMessage(IS_DEV_MODE ? 'getTelemetry' : undefined);
           telemetryTimeoutId = setTimeout(sendGetTelemetryAndScheduleAnother, telemetryUpdatePeriod * 1000);
         })();
 
-        nonSettingsActionsPort = browserOrChrome.tabs.connect(tab.id!, { name: 'nonSettingsActions', frameId });
-
-        disconnect = () => {
-          clearTimeout(telemetryTimeoutId);
-          telemetryPort.disconnect();
-          nonSettingsActionsPort!.disconnect();
-          nonSettingsActionsPort = undefined;
-          disconnect = undefined;
-        }
         considerConnectionFailed = false; // In case it timed out at first, but then succeeded some time later.
       }
     };
     browserOrChrome.runtime.onMessage.addListener(onMessageListener);
-    browserOrChrome.tabs.sendMessage(tab.id!, 'checkContentStatus') // TODO DRY.
+    if ((await settingsPromise).enabled) {
+      try {
+        await browserOrChrome.tabs.sendMessage(tab.id!, 'checkContentStatus');
+      } catch (error) {
+        // Unsupported pages have no receiver. The tab-load check below handles that state.
+        if (IS_DEV_MODE) console.debug('Content status unavailable', error);
+      }
+    }
   })();
 
   (async () => {
@@ -396,18 +414,7 @@ along with Jump Cutter Browser Extension.  If not, see <https://www.gnu.org/lice
     settingsKeysToSaveToStorage.add('simpleSlider');
     throttledSaveUnsavedSettingsToStorageAndTriggerCallbacks();
 
-    updateSettingsLocalCopyAndStorage({
-      // If you decide to change these values,
-      // remember to also update them in `defaultSettings.ts`.
-      // When adjusting the values, keep in mind that _each_ of them
-      // affects how much we skip, that is adjusting even just one of them
-      // would make the extension skip more,
-      // and adjusting all of them at the same time would make it skip
-      // even more. So, keep them within sane, moderate limits.
-      volumeThreshold: 0.001 + settings.simpleSlider * 0.00015,
-      silenceSpeedRaw: 1.5 + settings.simpleSlider * 0.020,
-      marginAfter: 0.03 + 0.0020 * (100 - settings.simpleSlider)
-    })
+    updateSettingsLocalCopyAndStorage(podcastSettings(settings.simpleSlider))
   }
 
   let hotkeysActions: {[P in HotkeyAction]?: HotkeyBinding[]} = {};
@@ -573,6 +580,9 @@ along with Jump Cutter Browser Extension.  If not, see <https://www.gnu.org/lice
           >
           <span>{getMessage('enable')}</span>
         </label>
+        {#if settings.enabled && engine}
+          <small class="audio-engine" title="Active audio detector">{engine === 'rust' ? 'Rust' : 'TypeScript'}</small>
+        {/if}
       </div>
       {#if settings.advancedMode}
       <div style="margin-bottom: 0.375rem;">
@@ -723,10 +733,8 @@ along with Jump Cutter Browser Extension.  If not, see <https://www.gnu.org/lice
     <!-- How about {#if settings.popupChartHeightPx > 0 && settings.popupChartWidthPx > 0} -->
     <!-- Keep in mind that on Firefox for Android YouTube won't play
     the video when the popup is open. This does _not_ apply to all websites. -->
-    {#await import(
-      /* webpackExports: ['default'] */
-      './Chart.svelte'
-    )}
+    <!-- The first sample identifies the controller and gives the chart a stable key. -->
+    {#if !Chart || !latestTelemetryRecord}
       <div
         style={
           'min-width: var(--popupChartWidth);'
@@ -741,17 +749,17 @@ along with Jump Cutter Browser Extension.  If not, see <https://www.gnu.org/lice
           ⏳ {getMessage('loading')}...
         {/await}
       </div>
-    {:then { default: Chart }}
+    {:else}
       <!-- Need `{#key}` because the Chart component does not properly support switching from one controller
       type to another on the fly because it is is stateful (i.e. depends on older `TelemetryRecord`s).
       Try removing this and see if it works.
       If you're gonna remove this, consider also removing the `controllerType` property from `TelemetryRecord`.
       (a.k.a. revert this commit). -->
-      {#key latestTelemetryRecord?.controllerType}
-      <Chart
+      {#key latestTelemetryRecord.controllerType}
+      <svelte:component
+        this={Chart}
         {latestTelemetryRecord}
         volumeThreshold={settings.volumeThreshold}
-        loadedPromise={settingsPromise}
         widthPx={settings.popupChartWidthPx}
         heightPx={settings.popupChartHeightPx}
         lengthSeconds={settings.popupChartLengthInSeconds}
@@ -762,7 +770,7 @@ along with Jump Cutter Browser Extension.  If not, see <https://www.gnu.org/lice
         {telemetryUpdatePeriod}
       />
       {/key}
-    {/await}
+    {/if}
     <!-- TODO it an element is cross-origin and we called `createMediaElementSource` for it and it appears
     to produce sound, don't show the warning. -->
     {#if latestTelemetryRecord?.elementLikelyCorsRestricted}
@@ -1092,5 +1100,11 @@ along with Jump Cutter Browser Extension.  If not, see <https://www.gnu.org/lice
 
   .capitalize-first-letter::first-letter {
     text-transform: capitalize;
+  }
+  .audio-engine {
+    margin-inline-start: 0.5rem;
+    font-size: 0.95em;
+    opacity: 0.8;
+    white-space: nowrap;
   }
 </style>

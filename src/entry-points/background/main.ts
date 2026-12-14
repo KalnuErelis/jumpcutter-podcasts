@@ -235,7 +235,7 @@ async function updateMediaSourceCloningScriptRegistered(
     await browserOrChrome.scripting.registerContentScripts([
       {
         id: cloneMediaSourcesScriptId,
-        matches: ["http://*/*", "https://*/*"],
+        matches: ["https://www.youtube.com/*"],
         js: ["content/cloneMediaSources-for-extension-world.js"],
         runAt: "document_start",
         persistAcrossSessions: true,

@@ -27,6 +27,7 @@ import { getAbsoluteClampedSilenceSpeed } from '@/settings';
 export default function extensionSettings2ControllerSettings(extensionSettings: ExtensionSettings): ControllerSettings {
   return {
     // So we don't have to copy all the properties with `...extensionSettings`.
+    advancedMode: extensionSettings.advancedMode,
     soundedSpeed: extensionSettings.soundedSpeed,
     volumeThreshold: extensionSettings.volumeThreshold,
     marginBefore: extensionSettings.marginBefore,

@@ -1,4 +1,4 @@
 [submodule "translations"]
 	path = src/_locales
-	url = ./
+	url = https://github.com/WofWca/jumpcutter.git
 	branch = translations

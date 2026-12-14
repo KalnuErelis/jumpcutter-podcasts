@@ -1,0 +1,8292 @@
+{
+  "recorded": "2026-12-13",
+  "versions": {
+    "v2": "1.32.2.2",
+    "v3": "1.32.2.3"
+  },
+  "installed": {
+    "version": "1.32.2-podcast.3",
+    "enabled": true,
+    "pinned": true,
+    "state": "ENABLED",
+    "sites": [
+      "https://www.youtube.com/*"
+    ],
+    "sameId": true,
+    "oldLogCount": 3,
+    "currentLogCount": 3,
+    "sameEntries": true,
+    "newMessages": [],
+    "verifiedFiles": 116
+  },
+  "productionFileHashes": {
+    "COPYING": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0",
+    "_locales/LICENSE_NOTICES": "32b53ee6f53ffa8887419618b47a48adb2a022816fe7ee86da1aee93b3c580c4",
+    "_locales/am/messages.json": "5a614ecb0b54feec40c8809d21dfea4d229a1ed38bb471befd545db61f38ebe2",
+    "_locales/arz/messages.json": "f09e6a6efe09b364c52815fd20cb627345a5b495329480b03377b762fc3e6244",
+    "_locales/bg/messages.json": "b13d405d1e1d68ca0265e79e2bb111b01f2d894c60b0c8f422fbaf71349cb8f0",
+    "_locales/bn/messages.json": "2c1f4c884ec518b6dde5075b39e5f9cb4f081289f1b3d198ab99227b17443a6a",
+    "_locales/ca/messages.json": "827cce6c9f4344f5ddec255560b2d582cb9b1836215816b2fc9c293f41e2db13",
+    "_locales/de/messages.json": "5ae6941b2ec2411d993a4d3681bb8448b8893ca7f64078848007480fdf54c6f9",
+    "_locales/en/messages.json": "eceef6e0a357d42d648ccf9b35f20b7d79f61821ed9968390fe8d1559106d9b7",
+    "_locales/es/messages.json": "39b9c820050f9253a39c484af6e35a198a0c185796993242338a4ae696ce9429",
+    "_locales/fi/messages.json": "b73759ebf5a6f1758f16b2e3a2eaa9510b9926f026c46a88eefb3b9cd429a98f",
+    "_locales/fr/messages.json": "f6b73570c36ee855b4b35ec5a397ecb269ea26fa0da063922aae48ff17eb31f2",
+    "_locales/hr/messages.json": "bb66e361fd720c637174e333eed455718d8cac02490f06c79652140c3a025848",
+    "_locales/id/messages.json": "ec2104df97f1f3200b4831475f64a196c65156c26a31462d07f7a9363ed3d515",
+    "_locales/is/messages.json": "fa2781b5c66f0552ce81f2df6a068ea0a1a31e792b29031de71366b8738cf6a0",
+    "_locales/ja/messages.json": "1941db9a0657c68b758e5ac2e74162a57a90865f87393e93a0f50987f64bb0bf",
+    "_locales/lt/messages.json": "23b1c88e861626ea0eb4c3dc36b6863f3ea9fdc455971415647ce3823c741da5",
+    "_locales/lv/messages.json": "f8782d97e5bb7851871a740c9507c7ed866ba667b2bb80f6870d015f6d0c4dd7",
+    "_locales/nb/messages.json": "58db72badcf21ef6f1d75c88d690d65f147676462b6f2dad6754758c1bc5b6ff",
+    "_locales/nb_NO/messages.json": "58db72badcf21ef6f1d75c88d690d65f147676462b6f2dad6754758c1bc5b6ff",
+    "_locales/pl/messages.json": "ac36f20e990615b1ceb84316e7fad26204c4ae10d98c226261c2d7f1c06f4ae1",
+    "_locales/pt_BR/messages.json": "e4efb2387536f3a1619c5099631336023c8975390408ee62e278696fc3448cdd",
+    "_locales/pt_PT/messages.json": "0230bd6dde2af3ff3ac766955a8cd4d74846b9621a12320da1226bdb6a76086e",
+    "_locales/ro/messages.json": "c724fe86026e012267870027374671c7f0c128880e8b33be83f9fd89b93b2617",
+    "_locales/ru/messages.json": "1b6fc98bc057b5c8837c21c951e4b90d5e52993c548179313ee548138bf9bd3e",
+    "_locales/sv/messages.json": "2421bb0fc01faeb765e89b12c32a18e02d12f8db14cc0f5a12ff612a6d9d71ab",
+    "_locales/ta/messages.json": "92a67dd35925ce81c4b22f2ba7916f59e4f595b88f1d27e568153fec6d96a758",
+    "_locales/tr/messages.json": "d65dce329562bf5a33163d377db6408122192425810f466932fd0c607bb67771",
+    "_locales/uk/messages.json": "2de5a10058ce2258f75a8ae648f75e32108dbd83b404dc27a8ae53a21cc7fd0a",
+    "_locales/zh_CN/messages.json": "bb420111155f77eeafa6b9fa9a14b72e248eae719d2883b62082022d056d286c",
+    "_locales/zh_Hans/messages.json": "bb420111155f77eeafa6b9fa9a14b72e248eae719d2883b62082022d056d286c",
+    "_locales/zh_Hant/messages.json": "5717e5d7e6a254cb5ff86d985892e5fa3ad63c12c7d59311e77a782e69a40b30",
+    "_locales/zh_TW/messages.json": "5717e5d7e6a254cb5ff86d985892e5fa3ad63c12c7d59311e77a782e69a40b30",
+    "agplv3-with-text-162x68.png": "fc30755d6769d7e484aad5417874535252fa4fdf16323cfddfdbf4a531ce1213",
+    "background/main.js": "0e9aa8692bb08a1c345b279dfd83a9e9db38b26e97f9b35a825d2bf675e24850",
+    "background/main.js.LICENSE.txt": "eebc192ced8f528c1694a3341c2db6b90db5c163980914abc683464ac951d58c",
+    "chunks/239.js": "af084a176da154011add72345fb786645115e916d6d39ea6702aee4b831d35c1",
+    "chunks/239.js.LICENSE.txt": "0aa1c087dcaeff09711010e40306f3cdae9082f1aa4ccaca536ba83c7f067338",
+    "chunks/244.js": "d53b769699a2edf1784698fcc2b8684669292e2efe5d0f5a5180198cafe97dfd",
+    "chunks/255.js": "578326cbe50bc25e390e4e7718af94471365218c31509165216fc803517dc98c",
+    "chunks/255.js.LICENSE.txt": "995069e453304abd1e57bdf9de4070164827db7d2840e48da4acb0474ca05865",
+    "chunks/259.js": "e5a95aca93557f3aeec5f5a5201dde8594c88867c4ce068322f1e6281bd7843e",
+    "chunks/29.js": "04c62f2171ae68d4058bfd7dd6e4a76b43fe168cb0d2469c60c9b86e9516d0fc",
+    "chunks/29.js.LICENSE.txt": "7684e1a300f8a363c623d0273e0c580a32e1c23b356868d72c48e6536f8edfa6",
+    "chunks/290.js": "8f6e46c968f4eaab596f14b747348557d046977bb96f3c4806eceeaa7068295f",
+    "chunks/290.js.LICENSE.txt": "7684e1a300f8a363c623d0273e0c580a32e1c23b356868d72c48e6536f8edfa6",
+    "chunks/305.js": "b6836e19170dc11e673ed0de6dba391c6a170fceda619b57e1486740f360135c",
+    "chunks/305.js.LICENSE.txt": "581781f9433fda464b1391e398e404e222532aa7d94836cb027ad2079878b763",
+    "chunks/330.js": "a8ea52c837c205a7d25e2aa522457fd4effd1a0e93179a568ed8dcd9ada1140e",
+    "chunks/330.js.LICENSE.txt": "680545267721a8f19e73ec0b1801140dc1282668833bfa748fd9bf07ab99acca",
+    "chunks/350.js": "3c1b939f48e11e5e597993f7e20b24a14a6ae6e71456892d014bd5cd1259f73d",
+    "chunks/356.js": "4db39b416888a8973b2f1d8e969407affccbe0fcfe192aa2fdf0ddf84e5c6839",
+    "chunks/356.js.LICENSE.txt": "7684e1a300f8a363c623d0273e0c580a32e1c23b356868d72c48e6536f8edfa6",
+    "chunks/375.js": "aa0c575c20c42d79dfea845de1ff308134b7b30a947f06c136ae7e73e88640f6",
+    "chunks/375.js.LICENSE.txt": "2bfdea820c9a63818a74cb4d6621abd4e7b7fdc8316e55e29a2a3dfecb9816de",
+    "chunks/444.js": "aba445ccc2061a02d4a7aec58ddd62fa77d33b25c5bc3066ae4524fc3cac68eb",
+    "chunks/444.js.LICENSE.txt": "7684e1a300f8a363c623d0273e0c580a32e1c23b356868d72c48e6536f8edfa6",
+    "chunks/481.js": "1ac568e1aab097eb87f6dbcc0bdd3eae3dbacc4fd0e04d7ee52499b996937ad1",
+    "chunks/481.js.LICENSE.txt": "7684e1a300f8a363c623d0273e0c580a32e1c23b356868d72c48e6536f8edfa6",
+    "chunks/526.js": "4adbea92a10dbbcb6f58de5faafa3f4601316c8301881da5d995c41c7468f107",
+    "chunks/526.js.LICENSE.txt": "2bfdea820c9a63818a74cb4d6621abd4e7b7fdc8316e55e29a2a3dfecb9816de",
+    "chunks/553.js": "a21a8554524844ff12771622bf76781a8c9ee791ae36347c6cc88b9d6fb9fe52",
+    "chunks/553.js.LICENSE.txt": "6c16d264d8e8763490659dad3778a9235f9d0372af589485da8931551be5570f",
+    "chunks/576.js": "7681b49d8beff5269ce2e80cb5df9ab2d3c4aa36871f3f3dcb1bf263e569010a",
+    "chunks/577.js": "66e25f0aebc69f020ffd2d39d91871daf9afdc252ad9843afce597ad576ba011",
+    "chunks/577.js.LICENSE.txt": "7684e1a300f8a363c623d0273e0c580a32e1c23b356868d72c48e6536f8edfa6",
+    "chunks/59.js": "a17422b48e98849e190384d0ee3351992300790834ee7ed72ad1665cd948a32a",
+    "chunks/60.js": "e6e62d1713b9f819cd981022896e78c738a8b8dbf231d1ca38a213bd625a1220",
+    "chunks/602.js": "eb65c60677e4a83c788ff11481e635ba070a9913527c16b0d353e208181da62d",
+    "chunks/604.js": "82bb62d239e93f5dbde1177aba34164e067bcce15b9fcfcaf55938664668e3f8",
+    "chunks/604.js.LICENSE.txt": "96434354d14449c1adac6656223ab39fadc107bc19672d9ce4f1296e80ed878f",
+    "chunks/633.js": "5952baf7dc1e301fd601a8acc3dafe648b054da5eb264d9fb25d41d551c53e8f",
+    "chunks/639.js": "d30b8997a74a8beed94245c1b419767a5f5840bbb3bf03bb128669f7bd17d651",
+    "chunks/650.js": "ad19475ff3fb020657ce0f3242ae2db6616a17b1403b822dcec00bc9a0cb4f4e",
+    "chunks/655.js": "1caaa09262bbdb93dfca3b558fb26ed4ade256cc4d0b290c2e956a4a258e60c7",
+    "chunks/655.js.LICENSE.txt": "e4e662a9f9ff64018a5d74eaa84482619683badedcc521f4bf8050890ee341c0",
+    "chunks/702.js": "9f0db9348c6bc30c4a8979fa9d0d4476c118b111af4fdbc5fc0ccb4f552ad665",
+    "chunks/717.js": "1ec848d5ce646633d835b7ade9a9018653577f25a9ffce97ce1db54d1751001f",
+    "chunks/717.js.LICENSE.txt": "7684e1a300f8a363c623d0273e0c580a32e1c23b356868d72c48e6536f8edfa6",
+    "chunks/730.js": "63c2637410b9643c0ccc89e6ae32be30a561c55e4caf0694d9142cd145ca39d3",
+    "chunks/730.js.LICENSE.txt": "2bfdea820c9a63818a74cb4d6621abd4e7b7fdc8316e55e29a2a3dfecb9816de",
+    "chunks/8.js": "10c226918cfc0804175d317a5e3c5c20f2d4b655aa67c1e18f8743d5653304c6",
+    "chunks/838.js": "4d10e64c00b71f5a2c822948121be192657c226639832414857276f9d48c8a5e",
+    "chunks/838.js.LICENSE.txt": "511a992de0a3eb4eaab0a44b00a901a1f23e1990effcd30278480c33c40b372a",
+    "chunks/868.js": "6e4b225d0e450ff380ee44d076590a5e8191540f00a8fa389e6b1290b0d59fd6",
+    "chunks/909.js": "f046acc49e34958ff9438cb49e7873fd22d585471e448ffcfd3dee63b26d4cc6",
+    "content/SilenceDetectorProcessor.js": "a91ab8b24049bc32f2cc7e90b15440a79dff129de41676346887a9250d325a68",
+    "content/SilenceDetectorProcessor.js.LICENSE.txt": "c48709b5f2bc63283a4320894c96bdfc4aadd7a75bdca601352497a6d2e5d59a",
+    "content/VolumeFilterProcessor.js": "9310bba21e0c72d446d4f2f376f50b5aa1eb2db4fa8ead49b1abe3f844fd7a79",
+    "content/VolumeFilterProcessor.js.LICENSE.txt": "2bfdea820c9a63818a74cb4d6621abd4e7b7fdc8316e55e29a2a3dfecb9816de",
+    "content/cloneMediaSources-for-extension-world.js": "13651cdad9b8447356ece1735e6f00df786286f5b0994a0232a13d65f684ef9c",
+    "content/cloneMediaSources-for-extension-world.js.LICENSE.txt": "bacc5bd8e1a5e0f378a1bbe6010ec010a0a585339c4d1490af477feade1a1fbc",
+    "content/cloneMediaSources-for-page-world.js": "f9700f70c17d15c26277b810f32134a868482c4efa5c917a070f4d703c9feade",
+    "content/cloneMediaSources-for-page-world.js.LICENSE.txt": "7684e1a300f8a363c623d0273e0c580a32e1c23b356868d72c48e6536f8edfa6",
+    "content/main.js": "217702deb50ab5b627f0a8e723a1549a106469a707b4469945fdbc5809b4508f",
+    "content/main.js.LICENSE.txt": "69dfee67d6577bbd249298b60b67c3b6b35bb6da04b36bab19cb84555e5516a8",
+    "icons/icon-big-padded.svg-128.png": "29f678b79e9a5b2f6e380451d4bfadd960ccc3a453eeb0afdc55e51a3585e407",
+    "icons/icon-disabled.svg-128.png": "70fc3d6dd59399fb151c481c8529f2826b077242e3cea186c3dd291a4c5690f9",
+    "icons/icon-disabled.svg-64.png": "239b9bad3b1e462e5b10be691a2dcb41475aeb5efcb80d36b961523aa3510f6f",
+    "icons/icon-only-sounded.svg-128.png": "45df5ec192500b11e1fb5297fddd1d2f496c597b71aa2169b35cfb18a5ed5d2a",
+    "icons/icon-only-sounded.svg-64.png": "5ee5b1c3922b3916b90ad34cd72b2ed3698695a008fe637640a6f5fca1f0c521",
+    "icons/icon.svg-128.png": "1ce1f6843a04ed9a5b801675a95577243198b839b9e953e4331f07d2468847ba",
+    "icons/icon.svg-64.png": "d2387333d1510bd6b109b0d65baad405c70805db1af902b9f03203afacec7ad1",
+    "license.html": "d004cc8f55cfd1718069e9c6564b45fdb0bba38b9c42645cb7cce084f931e3f4",
+    "local-file-player/index.css": "e8e2624d51294879bb4d90a85b05af6537566bc7b255115336d020bc59d44cb5",
+    "local-file-player/index.html": "f7b22eec4dc84689461b963367748490d9b5d3e6c2349ba6f9dd4970d9c48606",
+    "local-file-player/main.js": "f6b9a03974a92d27ca13c469c8c6ba9112597d15a622b57f7c3561312fd863f7",
+    "local-file-player/main.js.LICENSE.txt": "69dfee67d6577bbd249298b60b67c3b6b35bb6da04b36bab19cb84555e5516a8",
+    "manifest.json": "417a79dc49a15375e095f5ed3f5ad36839cbc5a23e1afa07d08845485def8de6",
+    "options/index.html": "59f7ff47f5223b7a326441044e75eb3030d91e10646e2cda7ca4973a5797e9b0",
+    "options/main.js": "0e2a51a06f56abda4b4ed2f7fd6c4c7556a3b2a1c90a66f239337efe8c447110",
+    "options/main.js.LICENSE.txt": "75b72bf99adf36296afa72e6b5f1ffc13d2950ba6e75da18db83f15bebac4a8c",
+    "popup/main.js": "36a4e691b86d16084323362239b629c333cfd79f6b216f70376ff3ca6be9a70e",
+    "popup/main.js.LICENSE.txt": "75b72bf99adf36296afa72e6b5f1ffc13d2950ba6e75da18db83f15bebac4a8c",
+    "popup/popup.css": "a6083eb4ab66d035b5cedd691a918f591074153b0d5b0f52158898d7f43c4089",
+    "popup/popup.html": "cf56b919c43ceddce758b1fa303e167719ae648f81bc9d164da5965a01ee097f"
+  },
+  "node": {
+    "runtime": "24.19.0",
+    "sixMinutes": [
+      {
+        "i": 0,
+        "n": 0,
+        "ms": 51.58,
+        "events": 359,
+        "frame": 17280000
+      },
+      {
+        "i": 1,
+        "n": 0,
+        "ms": 36.83,
+        "events": 359,
+        "frame": 17280000
+      },
+      {
+        "i": 0,
+        "n": 1,
+        "ms": 49.67,
+        "events": 359,
+        "frame": 17280000
+      },
+      {
+        "i": 1,
+        "n": 1,
+        "ms": 38.33,
+        "events": 359,
+        "frame": 17280000
+      },
+      {
+        "i": 0,
+        "n": 2,
+        "ms": 46.79,
+        "events": 359,
+        "frame": 17280000
+      },
+      {
+        "i": 1,
+        "n": 2,
+        "ms": 37.26,
+        "events": 359,
+        "frame": 17280000
+      },
+      {
+        "i": 0,
+        "n": 3,
+        "ms": 46.27,
+        "events": 359,
+        "frame": 17280000
+      },
+      {
+        "i": 1,
+        "n": 3,
+        "ms": 36.57,
+        "events": 359,
+        "frame": 17280000
+      },
+      {
+        "i": 0,
+        "n": 4,
+        "ms": 48.69,
+        "events": 359,
+        "frame": 17280000
+      },
+      {
+        "i": 1,
+        "n": 4,
+        "ms": 34.61,
+        "events": 359,
+        "frame": 17280000
+      },
+      {
+        "i": 0,
+        "n": 5,
+        "ms": 43.93,
+        "events": 359,
+        "frame": 17280000
+      },
+      {
+        "i": 1,
+        "n": 5,
+        "ms": 30.68,
+        "events": 359,
+        "frame": 17280000
+      },
+      {
+        "i": 0,
+        "n": 6,
+        "ms": 48.79,
+        "events": 359,
+        "frame": 17280000
+      },
+      {
+        "i": 1,
+        "n": 6,
+        "ms": 32.5,
+        "events": 359,
+        "frame": 17280000
+      }
+    ],
+    "i": [
+      "v2",
+      "v3"
+    ],
+    "twoHoursV3": {
+      "i": 0,
+      "n": 0,
+      "ms": 604.09,
+      "events": 7199,
+      "frame": 345600000
+    }
+  },
+  "voices": {
+    "regular": [
+      {
+        "dir": "v2",
+        "file": "guest.pcm",
+        "gain": 0.04,
+        "noise": 0,
+        "activeBlocks": 2162,
+        "fastActive": 1,
+        "gapFast": 899,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v3",
+        "file": "guest.pcm",
+        "gain": 0.04,
+        "noise": 0,
+        "activeBlocks": 2162,
+        "fastActive": 1,
+        "gapFast": 899,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "guest.pcm",
+        "gain": 0.004,
+        "noise": 0,
+        "activeBlocks": 2162,
+        "fastActive": 4,
+        "gapFast": 993,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v3",
+        "file": "guest.pcm",
+        "gain": 0.004,
+        "noise": 0,
+        "activeBlocks": 2162,
+        "fastActive": 1,
+        "gapFast": 967,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "guest.pcm",
+        "gain": 0.001,
+        "noise": 0,
+        "activeBlocks": 2162,
+        "fastActive": 42,
+        "gapFast": 1045,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v3",
+        "file": "guest.pcm",
+        "gain": 0.001,
+        "noise": 0,
+        "activeBlocks": 2162,
+        "fastActive": 6,
+        "gapFast": 1019,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "guest.pcm",
+        "gain": 0.0005,
+        "noise": 0,
+        "activeBlocks": 2162,
+        "fastActive": 72,
+        "gapFast": 1046,
+        "gapTotal": 1200,
+        "events": 9
+      },
+      {
+        "dir": "v3",
+        "file": "guest.pcm",
+        "gain": 0.0005,
+        "noise": 0,
+        "activeBlocks": 2162,
+        "fastActive": 13,
+        "gapFast": 1045,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v2",
+        "file": "guest.pcm",
+        "gain": 0.04,
+        "noise": 0.0003,
+        "activeBlocks": 2162,
+        "fastActive": 1,
+        "gapFast": 899,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v3",
+        "file": "guest.pcm",
+        "gain": 0.04,
+        "noise": 0.0003,
+        "activeBlocks": 2162,
+        "fastActive": 1,
+        "gapFast": 899,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "guest.pcm",
+        "gain": 0.004,
+        "noise": 0.0003,
+        "activeBlocks": 2162,
+        "fastActive": 6,
+        "gapFast": 984,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v3",
+        "file": "guest.pcm",
+        "gain": 0.004,
+        "noise": 0.0003,
+        "activeBlocks": 2162,
+        "fastActive": 2,
+        "gapFast": 969,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "guest.pcm",
+        "gain": 0.001,
+        "noise": 0.0003,
+        "activeBlocks": 2162,
+        "fastActive": 73,
+        "gapFast": 1046,
+        "gapTotal": 1200,
+        "events": 9
+      },
+      {
+        "dir": "v3",
+        "file": "guest.pcm",
+        "gain": 0.001,
+        "noise": 0.0003,
+        "activeBlocks": 2162,
+        "fastActive": 12,
+        "gapFast": 1042,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v2",
+        "file": "guest.pcm",
+        "gain": 0.0005,
+        "noise": 0.0003,
+        "activeBlocks": 2162,
+        "fastActive": 523,
+        "gapFast": 1046,
+        "gapTotal": 1200,
+        "events": 13
+      },
+      {
+        "dir": "v3",
+        "file": "guest.pcm",
+        "gain": 0.0005,
+        "noise": 0.0003,
+        "activeBlocks": 2162,
+        "fastActive": 36,
+        "gapFast": 1046,
+        "gapTotal": 1200,
+        "events": 9
+      },
+      {
+        "dir": "v2",
+        "file": "guest.pcm",
+        "gain": 0.04,
+        "noise": 0.0009,
+        "activeBlocks": 2162,
+        "fastActive": 1,
+        "gapFast": 898,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v3",
+        "file": "guest.pcm",
+        "gain": 0.04,
+        "noise": 0.0009,
+        "activeBlocks": 2162,
+        "fastActive": 1,
+        "gapFast": 898,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "guest.pcm",
+        "gain": 0.004,
+        "noise": 0.0009,
+        "activeBlocks": 2162,
+        "fastActive": 18,
+        "gapFast": 979,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v3",
+        "file": "guest.pcm",
+        "gain": 0.004,
+        "noise": 0.0009,
+        "activeBlocks": 2162,
+        "fastActive": 7,
+        "gapFast": 975,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "guest.pcm",
+        "gain": 0.001,
+        "noise": 0.0009,
+        "activeBlocks": 2162,
+        "fastActive": 696,
+        "gapFast": 1046,
+        "gapTotal": 1200,
+        "events": 11
+      },
+      {
+        "dir": "v3",
+        "file": "guest.pcm",
+        "gain": 0.001,
+        "noise": 0.0009,
+        "activeBlocks": 2162,
+        "fastActive": 41,
+        "gapFast": 1046,
+        "gapTotal": 1200,
+        "events": 9
+      },
+      {
+        "dir": "v2",
+        "file": "guest.pcm",
+        "gain": 0.04,
+        "noise": 0.0015,
+        "activeBlocks": 2162,
+        "fastActive": 1,
+        "gapFast": 897,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v3",
+        "file": "guest.pcm",
+        "gain": 0.04,
+        "noise": 0.0015,
+        "activeBlocks": 2162,
+        "fastActive": 1,
+        "gapFast": 897,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "guest.pcm",
+        "gain": 0.004,
+        "noise": 0.0015,
+        "activeBlocks": 2162,
+        "fastActive": 15,
+        "gapFast": 966,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v3",
+        "file": "guest.pcm",
+        "gain": 0.004,
+        "noise": 0.0015,
+        "activeBlocks": 2162,
+        "fastActive": 11,
+        "gapFast": 966,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v2",
+        "file": "host.pcm",
+        "gain": 0.04,
+        "noise": 0,
+        "activeBlocks": 1590,
+        "fastActive": 0,
+        "gapFast": 895,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v3",
+        "file": "host.pcm",
+        "gain": 0.04,
+        "noise": 0,
+        "activeBlocks": 1590,
+        "fastActive": 0,
+        "gapFast": 895,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "host.pcm",
+        "gain": 0.004,
+        "noise": 0,
+        "activeBlocks": 1590,
+        "fastActive": 1,
+        "gapFast": 913,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v3",
+        "file": "host.pcm",
+        "gain": 0.004,
+        "noise": 0,
+        "activeBlocks": 1590,
+        "fastActive": 0,
+        "gapFast": 910,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "host.pcm",
+        "gain": 0.001,
+        "noise": 0,
+        "activeBlocks": 1590,
+        "fastActive": 9,
+        "gapFast": 950,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v3",
+        "file": "host.pcm",
+        "gain": 0.001,
+        "noise": 0,
+        "activeBlocks": 1590,
+        "fastActive": 5,
+        "gapFast": 925,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "host.pcm",
+        "gain": 0.0005,
+        "noise": 0,
+        "activeBlocks": 1590,
+        "fastActive": 18,
+        "gapFast": 955,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v3",
+        "file": "host.pcm",
+        "gain": 0.0005,
+        "noise": 0,
+        "activeBlocks": 1590,
+        "fastActive": 9,
+        "gapFast": 932,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "host.pcm",
+        "gain": 0.04,
+        "noise": 0.0003,
+        "activeBlocks": 1590,
+        "fastActive": 0,
+        "gapFast": 895,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v3",
+        "file": "host.pcm",
+        "gain": 0.04,
+        "noise": 0.0003,
+        "activeBlocks": 1590,
+        "fastActive": 0,
+        "gapFast": 895,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "host.pcm",
+        "gain": 0.004,
+        "noise": 0.0003,
+        "activeBlocks": 1590,
+        "fastActive": 6,
+        "gapFast": 913,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v3",
+        "file": "host.pcm",
+        "gain": 0.004,
+        "noise": 0.0003,
+        "activeBlocks": 1590,
+        "fastActive": 1,
+        "gapFast": 911,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "host.pcm",
+        "gain": 0.001,
+        "noise": 0.0003,
+        "activeBlocks": 1590,
+        "fastActive": 19,
+        "gapFast": 1031,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v3",
+        "file": "host.pcm",
+        "gain": 0.001,
+        "noise": 0.0003,
+        "activeBlocks": 1590,
+        "fastActive": 9,
+        "gapFast": 928,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "host.pcm",
+        "gain": 0.0005,
+        "noise": 0.0003,
+        "activeBlocks": 1590,
+        "fastActive": 288,
+        "gapFast": 1046,
+        "gapTotal": 1200,
+        "events": 11
+      },
+      {
+        "dir": "v3",
+        "file": "host.pcm",
+        "gain": 0.0005,
+        "noise": 0.0003,
+        "activeBlocks": 1590,
+        "fastActive": 18,
+        "gapFast": 940,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "host.pcm",
+        "gain": 0.04,
+        "noise": 0.0009,
+        "activeBlocks": 1590,
+        "fastActive": 0,
+        "gapFast": 895,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v3",
+        "file": "host.pcm",
+        "gain": 0.04,
+        "noise": 0.0009,
+        "activeBlocks": 1590,
+        "fastActive": 0,
+        "gapFast": 895,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "host.pcm",
+        "gain": 0.004,
+        "noise": 0.0009,
+        "activeBlocks": 1590,
+        "fastActive": 10,
+        "gapFast": 911,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v3",
+        "file": "host.pcm",
+        "gain": 0.004,
+        "noise": 0.0009,
+        "activeBlocks": 1590,
+        "fastActive": 6,
+        "gapFast": 911,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "host.pcm",
+        "gain": 0.001,
+        "noise": 0.0009,
+        "activeBlocks": 1590,
+        "fastActive": 1590,
+        "gapFast": 1046,
+        "gapTotal": 1200,
+        "events": 1
+      },
+      {
+        "dir": "v3",
+        "file": "host.pcm",
+        "gain": 0.001,
+        "noise": 0.0009,
+        "activeBlocks": 1590,
+        "fastActive": 20,
+        "gapFast": 941,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "host.pcm",
+        "gain": 0.04,
+        "noise": 0.0015,
+        "activeBlocks": 1590,
+        "fastActive": 0,
+        "gapFast": 894,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v3",
+        "file": "host.pcm",
+        "gain": 0.04,
+        "noise": 0.0015,
+        "activeBlocks": 1590,
+        "fastActive": 0,
+        "gapFast": 894,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "host.pcm",
+        "gain": 0.004,
+        "noise": 0.0015,
+        "activeBlocks": 1590,
+        "fastActive": 9,
+        "gapFast": 907,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v3",
+        "file": "host.pcm",
+        "gain": 0.004,
+        "noise": 0.0015,
+        "activeBlocks": 1590,
+        "fastActive": 9,
+        "gapFast": 907,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "reply.pcm",
+        "gain": 0.04,
+        "noise": 0,
+        "activeBlocks": 1081,
+        "fastActive": 1,
+        "gapFast": 895,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v3",
+        "file": "reply.pcm",
+        "gain": 0.04,
+        "noise": 0,
+        "activeBlocks": 1081,
+        "fastActive": 1,
+        "gapFast": 894,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "reply.pcm",
+        "gain": 0.004,
+        "noise": 0,
+        "activeBlocks": 1081,
+        "fastActive": 1,
+        "gapFast": 903,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v3",
+        "file": "reply.pcm",
+        "gain": 0.004,
+        "noise": 0,
+        "activeBlocks": 1081,
+        "fastActive": 1,
+        "gapFast": 899,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "reply.pcm",
+        "gain": 0.001,
+        "noise": 0,
+        "activeBlocks": 1081,
+        "fastActive": 7,
+        "gapFast": 937,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v3",
+        "file": "reply.pcm",
+        "gain": 0.001,
+        "noise": 0,
+        "activeBlocks": 1081,
+        "fastActive": 2,
+        "gapFast": 908,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "reply.pcm",
+        "gain": 0.0005,
+        "noise": 0,
+        "activeBlocks": 1081,
+        "fastActive": 18,
+        "gapFast": 964,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v3",
+        "file": "reply.pcm",
+        "gain": 0.0005,
+        "noise": 0,
+        "activeBlocks": 1081,
+        "fastActive": 7,
+        "gapFast": 928,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "reply.pcm",
+        "gain": 0.04,
+        "noise": 0.0003,
+        "activeBlocks": 1081,
+        "fastActive": 1,
+        "gapFast": 894,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v3",
+        "file": "reply.pcm",
+        "gain": 0.04,
+        "noise": 0.0003,
+        "activeBlocks": 1081,
+        "fastActive": 1,
+        "gapFast": 894,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "reply.pcm",
+        "gain": 0.004,
+        "noise": 0.0003,
+        "activeBlocks": 1081,
+        "fastActive": 2,
+        "gapFast": 903,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v3",
+        "file": "reply.pcm",
+        "gain": 0.004,
+        "noise": 0.0003,
+        "activeBlocks": 1081,
+        "fastActive": 1,
+        "gapFast": 900,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "reply.pcm",
+        "gain": 0.001,
+        "noise": 0.0003,
+        "activeBlocks": 1081,
+        "fastActive": 47,
+        "gapFast": 942,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v3",
+        "file": "reply.pcm",
+        "gain": 0.001,
+        "noise": 0.0003,
+        "activeBlocks": 1081,
+        "fastActive": 6,
+        "gapFast": 914,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "reply.pcm",
+        "gain": 0.0005,
+        "noise": 0.0003,
+        "activeBlocks": 1081,
+        "fastActive": 352,
+        "gapFast": 1020,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v3",
+        "file": "reply.pcm",
+        "gain": 0.0005,
+        "noise": 0.0003,
+        "activeBlocks": 1081,
+        "fastActive": 22,
+        "gapFast": 942,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "reply.pcm",
+        "gain": 0.04,
+        "noise": 0.0009,
+        "activeBlocks": 1081,
+        "fastActive": 1,
+        "gapFast": 894,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v3",
+        "file": "reply.pcm",
+        "gain": 0.04,
+        "noise": 0.0009,
+        "activeBlocks": 1081,
+        "fastActive": 1,
+        "gapFast": 894,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "reply.pcm",
+        "gain": 0.004,
+        "noise": 0.0009,
+        "activeBlocks": 1081,
+        "fastActive": 11,
+        "gapFast": 900,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v3",
+        "file": "reply.pcm",
+        "gain": 0.004,
+        "noise": 0.0009,
+        "activeBlocks": 1081,
+        "fastActive": 3,
+        "gapFast": 900,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "reply.pcm",
+        "gain": 0.001,
+        "noise": 0.0009,
+        "activeBlocks": 1081,
+        "fastActive": 934,
+        "gapFast": 1046,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v3",
+        "file": "reply.pcm",
+        "gain": 0.001,
+        "noise": 0.0009,
+        "activeBlocks": 1081,
+        "fastActive": 46,
+        "gapFast": 937,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "reply.pcm",
+        "gain": 0.04,
+        "noise": 0.0015,
+        "activeBlocks": 1081,
+        "fastActive": 1,
+        "gapFast": 894,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v3",
+        "file": "reply.pcm",
+        "gain": 0.04,
+        "noise": 0.0015,
+        "activeBlocks": 1081,
+        "fastActive": 1,
+        "gapFast": 894,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "reply.pcm",
+        "gain": 0.004,
+        "noise": 0.0015,
+        "activeBlocks": 1081,
+        "fastActive": 9,
+        "gapFast": 899,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v3",
+        "file": "reply.pcm",
+        "gain": 0.004,
+        "noise": 0.0015,
+        "activeBlocks": 1081,
+        "fastActive": 7,
+        "gapFast": 899,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "slow.pcm",
+        "gain": 0.04,
+        "noise": 0,
+        "activeBlocks": 1503,
+        "fastActive": 0,
+        "gapFast": 896,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v3",
+        "file": "slow.pcm",
+        "gain": 0.04,
+        "noise": 0,
+        "activeBlocks": 1503,
+        "fastActive": 0,
+        "gapFast": 894,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "slow.pcm",
+        "gain": 0.004,
+        "noise": 0,
+        "activeBlocks": 1503,
+        "fastActive": 3,
+        "gapFast": 905,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v3",
+        "file": "slow.pcm",
+        "gain": 0.004,
+        "noise": 0,
+        "activeBlocks": 1503,
+        "fastActive": 1,
+        "gapFast": 900,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "slow.pcm",
+        "gain": 0.001,
+        "noise": 0,
+        "activeBlocks": 1503,
+        "fastActive": 16,
+        "gapFast": 916,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v3",
+        "file": "slow.pcm",
+        "gain": 0.001,
+        "noise": 0,
+        "activeBlocks": 1503,
+        "fastActive": 9,
+        "gapFast": 910,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "slow.pcm",
+        "gain": 0.0005,
+        "noise": 0,
+        "activeBlocks": 1503,
+        "fastActive": 34,
+        "gapFast": 931,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v3",
+        "file": "slow.pcm",
+        "gain": 0.0005,
+        "noise": 0,
+        "activeBlocks": 1503,
+        "fastActive": 16,
+        "gapFast": 918,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "slow.pcm",
+        "gain": 0.04,
+        "noise": 0.0003,
+        "activeBlocks": 1503,
+        "fastActive": 0,
+        "gapFast": 896,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v3",
+        "file": "slow.pcm",
+        "gain": 0.04,
+        "noise": 0.0003,
+        "activeBlocks": 1503,
+        "fastActive": 0,
+        "gapFast": 895,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "slow.pcm",
+        "gain": 0.004,
+        "noise": 0.0003,
+        "activeBlocks": 1503,
+        "fastActive": 4,
+        "gapFast": 907,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v3",
+        "file": "slow.pcm",
+        "gain": 0.004,
+        "noise": 0.0003,
+        "activeBlocks": 1503,
+        "fastActive": 2,
+        "gapFast": 903,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "slow.pcm",
+        "gain": 0.001,
+        "noise": 0.0003,
+        "activeBlocks": 1503,
+        "fastActive": 61,
+        "gapFast": 932,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v3",
+        "file": "slow.pcm",
+        "gain": 0.001,
+        "noise": 0.0003,
+        "activeBlocks": 1503,
+        "fastActive": 15,
+        "gapFast": 917,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "slow.pcm",
+        "gain": 0.0005,
+        "noise": 0.0003,
+        "activeBlocks": 1503,
+        "fastActive": 204,
+        "gapFast": 1046,
+        "gapTotal": 1200,
+        "events": 11
+      },
+      {
+        "dir": "v3",
+        "file": "slow.pcm",
+        "gain": 0.0005,
+        "noise": 0.0003,
+        "activeBlocks": 1503,
+        "fastActive": 58,
+        "gapFast": 938,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v2",
+        "file": "slow.pcm",
+        "gain": 0.04,
+        "noise": 0.0009,
+        "activeBlocks": 1503,
+        "fastActive": 1,
+        "gapFast": 896,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v3",
+        "file": "slow.pcm",
+        "gain": 0.04,
+        "noise": 0.0009,
+        "activeBlocks": 1503,
+        "fastActive": 0,
+        "gapFast": 896,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "slow.pcm",
+        "gain": 0.004,
+        "noise": 0.0009,
+        "activeBlocks": 1503,
+        "fastActive": 20,
+        "gapFast": 913,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v3",
+        "file": "slow.pcm",
+        "gain": 0.004,
+        "noise": 0.0009,
+        "activeBlocks": 1503,
+        "fastActive": 4,
+        "gapFast": 907,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "slow.pcm",
+        "gain": 0.001,
+        "noise": 0.0009,
+        "activeBlocks": 1503,
+        "fastActive": 1371,
+        "gapFast": 1046,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v3",
+        "file": "slow.pcm",
+        "gain": 0.001,
+        "noise": 0.0009,
+        "activeBlocks": 1503,
+        "fastActive": 61,
+        "gapFast": 932,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v2",
+        "file": "slow.pcm",
+        "gain": 0.04,
+        "noise": 0.0015,
+        "activeBlocks": 1503,
+        "fastActive": 1,
+        "gapFast": 894,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v3",
+        "file": "slow.pcm",
+        "gain": 0.04,
+        "noise": 0.0015,
+        "activeBlocks": 1503,
+        "fastActive": 0,
+        "gapFast": 894,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "slow.pcm",
+        "gain": 0.004,
+        "noise": 0.0015,
+        "activeBlocks": 1503,
+        "fastActive": 11,
+        "gapFast": 909,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v3",
+        "file": "slow.pcm",
+        "gain": 0.004,
+        "noise": 0.0015,
+        "activeBlocks": 1503,
+        "fastActive": 6,
+        "gapFast": 909,
+        "gapTotal": 1200,
+        "events": 5
+      }
+    ],
+    "rumble": [
+      {
+        "dir": "v2",
+        "file": "answer.pcm",
+        "gain": 0.022,
+        "noise": 0.00018,
+        "activeBlocks": 1466,
+        "fastActive": 1,
+        "gapFast": 898,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v3",
+        "file": "answer.pcm",
+        "gain": 0.022,
+        "noise": 0.00018,
+        "activeBlocks": 1466,
+        "fastActive": 1,
+        "gapFast": 898,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "answer.pcm",
+        "gain": 0.003,
+        "noise": 0.00018,
+        "activeBlocks": 1466,
+        "fastActive": 2,
+        "gapFast": 914,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v3",
+        "file": "answer.pcm",
+        "gain": 0.003,
+        "noise": 0.00018,
+        "activeBlocks": 1466,
+        "fastActive": 1,
+        "gapFast": 908,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "answer.pcm",
+        "gain": 0.00135,
+        "noise": 0.00018,
+        "activeBlocks": 1466,
+        "fastActive": 3,
+        "gapFast": 936,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v3",
+        "file": "answer.pcm",
+        "gain": 0.00135,
+        "noise": 0.00018,
+        "activeBlocks": 1466,
+        "fastActive": 2,
+        "gapFast": 914,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "answer.pcm",
+        "gain": 0.00068,
+        "noise": 0.00018,
+        "activeBlocks": 1466,
+        "fastActive": 9,
+        "gapFast": 982,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v3",
+        "file": "answer.pcm",
+        "gain": 0.00068,
+        "noise": 0.00018,
+        "activeBlocks": 1466,
+        "fastActive": 2,
+        "gapFast": 936,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "answer.pcm",
+        "gain": 0.022,
+        "noise": 0.00049,
+        "activeBlocks": 1466,
+        "fastActive": 1,
+        "gapFast": 898,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v3",
+        "file": "answer.pcm",
+        "gain": 0.022,
+        "noise": 0.00049,
+        "activeBlocks": 1466,
+        "fastActive": 0,
+        "gapFast": 865,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "answer.pcm",
+        "gain": 0.003,
+        "noise": 0.00049,
+        "activeBlocks": 1466,
+        "fastActive": 3,
+        "gapFast": 914,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v3",
+        "file": "answer.pcm",
+        "gain": 0.003,
+        "noise": 0.00049,
+        "activeBlocks": 1466,
+        "fastActive": 0,
+        "gapFast": 877,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "answer.pcm",
+        "gain": 0.00135,
+        "noise": 0.00049,
+        "activeBlocks": 1466,
+        "fastActive": 7,
+        "gapFast": 969,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v3",
+        "file": "answer.pcm",
+        "gain": 0.00135,
+        "noise": 0.00049,
+        "activeBlocks": 1466,
+        "fastActive": 0,
+        "gapFast": 886,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "answer.pcm",
+        "gain": 0.00068,
+        "noise": 0.00049,
+        "activeBlocks": 1466,
+        "fastActive": 469,
+        "gapFast": 1046,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v3",
+        "file": "answer.pcm",
+        "gain": 0.00068,
+        "noise": 0.00049,
+        "activeBlocks": 1466,
+        "fastActive": 0,
+        "gapFast": 912,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "answer.pcm",
+        "gain": 0.022,
+        "noise": 0.0008,
+        "activeBlocks": 1466,
+        "fastActive": 1,
+        "gapFast": 898,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v3",
+        "file": "answer.pcm",
+        "gain": 0.022,
+        "noise": 0.0008,
+        "activeBlocks": 1466,
+        "fastActive": 0,
+        "gapFast": 862,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "answer.pcm",
+        "gain": 0.003,
+        "noise": 0.0008,
+        "activeBlocks": 1466,
+        "fastActive": 5,
+        "gapFast": 914,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v3",
+        "file": "answer.pcm",
+        "gain": 0.003,
+        "noise": 0.0008,
+        "activeBlocks": 1466,
+        "fastActive": 0,
+        "gapFast": 875,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "answer.pcm",
+        "gain": 0.00135,
+        "noise": 0.0008,
+        "activeBlocks": 1466,
+        "fastActive": 13,
+        "gapFast": 982,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v3",
+        "file": "answer.pcm",
+        "gain": 0.00135,
+        "noise": 0.0008,
+        "activeBlocks": 1466,
+        "fastActive": 0,
+        "gapFast": 891,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "answer.pcm",
+        "gain": 0.022,
+        "noise": 0.0012,
+        "activeBlocks": 1466,
+        "fastActive": 1,
+        "gapFast": 897,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v3",
+        "file": "answer.pcm",
+        "gain": 0.022,
+        "noise": 0.0012,
+        "activeBlocks": 1466,
+        "fastActive": 0,
+        "gapFast": 861,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "answer.pcm",
+        "gain": 0.003,
+        "noise": 0.0012,
+        "activeBlocks": 1466,
+        "fastActive": 6,
+        "gapFast": 912,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v3",
+        "file": "answer.pcm",
+        "gain": 0.003,
+        "noise": 0.0012,
+        "activeBlocks": 1466,
+        "fastActive": 0,
+        "gapFast": 876,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "answer.pcm",
+        "gain": 0.00135,
+        "noise": 0.0012,
+        "activeBlocks": 1466,
+        "fastActive": 16,
+        "gapFast": 969,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v3",
+        "file": "answer.pcm",
+        "gain": 0.00135,
+        "noise": 0.0012,
+        "activeBlocks": 1466,
+        "fastActive": 0,
+        "gapFast": 904,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "answer.pcm",
+        "gain": 0.022,
+        "noise": 0.00172,
+        "activeBlocks": 1466,
+        "fastActive": 1,
+        "gapFast": 896,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v3",
+        "file": "answer.pcm",
+        "gain": 0.022,
+        "noise": 0.00172,
+        "activeBlocks": 1466,
+        "fastActive": 0,
+        "gapFast": 717,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "answer.pcm",
+        "gain": 0.003,
+        "noise": 0.00172,
+        "activeBlocks": 1466,
+        "fastActive": 4,
+        "gapFast": 910,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v3",
+        "file": "answer.pcm",
+        "gain": 0.003,
+        "noise": 0.00172,
+        "activeBlocks": 1466,
+        "fastActive": 0,
+        "gapFast": 731,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "end.pcm",
+        "gain": 0.022,
+        "noise": 0.00018,
+        "activeBlocks": 1301,
+        "fastActive": 1,
+        "gapFast": 906,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v3",
+        "file": "end.pcm",
+        "gain": 0.022,
+        "noise": 0.00018,
+        "activeBlocks": 1301,
+        "fastActive": 1,
+        "gapFast": 902,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "end.pcm",
+        "gain": 0.003,
+        "noise": 0.00018,
+        "activeBlocks": 1301,
+        "fastActive": 3,
+        "gapFast": 919,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v3",
+        "file": "end.pcm",
+        "gain": 0.003,
+        "noise": 0.00018,
+        "activeBlocks": 1301,
+        "fastActive": 1,
+        "gapFast": 914,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "end.pcm",
+        "gain": 0.00135,
+        "noise": 0.00018,
+        "activeBlocks": 1301,
+        "fastActive": 9,
+        "gapFast": 936,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v3",
+        "file": "end.pcm",
+        "gain": 0.00135,
+        "noise": 0.00018,
+        "activeBlocks": 1301,
+        "fastActive": 5,
+        "gapFast": 923,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "end.pcm",
+        "gain": 0.00068,
+        "noise": 0.00018,
+        "activeBlocks": 1301,
+        "fastActive": 27,
+        "gapFast": 982,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v3",
+        "file": "end.pcm",
+        "gain": 0.00068,
+        "noise": 0.00018,
+        "activeBlocks": 1301,
+        "fastActive": 7,
+        "gapFast": 943,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "end.pcm",
+        "gain": 0.022,
+        "noise": 0.00049,
+        "activeBlocks": 1301,
+        "fastActive": 1,
+        "gapFast": 908,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v3",
+        "file": "end.pcm",
+        "gain": 0.022,
+        "noise": 0.00049,
+        "activeBlocks": 1301,
+        "fastActive": 0,
+        "gapFast": 872,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "end.pcm",
+        "gain": 0.003,
+        "noise": 0.00049,
+        "activeBlocks": 1301,
+        "fastActive": 5,
+        "gapFast": 926,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v3",
+        "file": "end.pcm",
+        "gain": 0.003,
+        "noise": 0.00049,
+        "activeBlocks": 1301,
+        "fastActive": 0,
+        "gapFast": 885,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "end.pcm",
+        "gain": 0.00135,
+        "noise": 0.00049,
+        "activeBlocks": 1301,
+        "fastActive": 19,
+        "gapFast": 964,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v3",
+        "file": "end.pcm",
+        "gain": 0.00135,
+        "noise": 0.00049,
+        "activeBlocks": 1301,
+        "fastActive": 4,
+        "gapFast": 897,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "end.pcm",
+        "gain": 0.00068,
+        "noise": 0.00049,
+        "activeBlocks": 1301,
+        "fastActive": 341,
+        "gapFast": 1034,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v3",
+        "file": "end.pcm",
+        "gain": 0.00068,
+        "noise": 0.00049,
+        "activeBlocks": 1301,
+        "fastActive": 6,
+        "gapFast": 936,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "end.pcm",
+        "gain": 0.022,
+        "noise": 0.0008,
+        "activeBlocks": 1301,
+        "fastActive": 2,
+        "gapFast": 908,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v3",
+        "file": "end.pcm",
+        "gain": 0.022,
+        "noise": 0.0008,
+        "activeBlocks": 1301,
+        "fastActive": 0,
+        "gapFast": 870,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "end.pcm",
+        "gain": 0.003,
+        "noise": 0.0008,
+        "activeBlocks": 1301,
+        "fastActive": 7,
+        "gapFast": 928,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v3",
+        "file": "end.pcm",
+        "gain": 0.003,
+        "noise": 0.0008,
+        "activeBlocks": 1301,
+        "fastActive": 0,
+        "gapFast": 883,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "end.pcm",
+        "gain": 0.00135,
+        "noise": 0.0008,
+        "activeBlocks": 1301,
+        "fastActive": 38,
+        "gapFast": 1006,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v3",
+        "file": "end.pcm",
+        "gain": 0.00135,
+        "noise": 0.0008,
+        "activeBlocks": 1301,
+        "fastActive": 6,
+        "gapFast": 906,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "end.pcm",
+        "gain": 0.022,
+        "noise": 0.0012,
+        "activeBlocks": 1301,
+        "fastActive": 2,
+        "gapFast": 908,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v3",
+        "file": "end.pcm",
+        "gain": 0.022,
+        "noise": 0.0012,
+        "activeBlocks": 1301,
+        "fastActive": 0,
+        "gapFast": 872,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "end.pcm",
+        "gain": 0.003,
+        "noise": 0.0012,
+        "activeBlocks": 1301,
+        "fastActive": 8,
+        "gapFast": 926,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v3",
+        "file": "end.pcm",
+        "gain": 0.003,
+        "noise": 0.0012,
+        "activeBlocks": 1301,
+        "fastActive": 0,
+        "gapFast": 887,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "end.pcm",
+        "gain": 0.00135,
+        "noise": 0.0012,
+        "activeBlocks": 1301,
+        "fastActive": 30,
+        "gapFast": 1001,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v3",
+        "file": "end.pcm",
+        "gain": 0.00135,
+        "noise": 0.0012,
+        "activeBlocks": 1301,
+        "fastActive": 6,
+        "gapFast": 913,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "end.pcm",
+        "gain": 0.022,
+        "noise": 0.00172,
+        "activeBlocks": 1301,
+        "fastActive": 2,
+        "gapFast": 906,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v3",
+        "file": "end.pcm",
+        "gain": 0.022,
+        "noise": 0.00172,
+        "activeBlocks": 1301,
+        "fastActive": 0,
+        "gapFast": 727,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "end.pcm",
+        "gain": 0.003,
+        "noise": 0.00172,
+        "activeBlocks": 1301,
+        "fastActive": 6,
+        "gapFast": 920,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v3",
+        "file": "end.pcm",
+        "gain": 0.003,
+        "noise": 0.00172,
+        "activeBlocks": 1301,
+        "fastActive": 0,
+        "gapFast": 741,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "question.pcm",
+        "gain": 0.022,
+        "noise": 0.00018,
+        "activeBlocks": 1447,
+        "fastActive": 1,
+        "gapFast": 900,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v3",
+        "file": "question.pcm",
+        "gain": 0.022,
+        "noise": 0.00018,
+        "activeBlocks": 1447,
+        "fastActive": 1,
+        "gapFast": 900,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "question.pcm",
+        "gain": 0.003,
+        "noise": 0.00018,
+        "activeBlocks": 1447,
+        "fastActive": 3,
+        "gapFast": 926,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v3",
+        "file": "question.pcm",
+        "gain": 0.003,
+        "noise": 0.00018,
+        "activeBlocks": 1447,
+        "fastActive": 2,
+        "gapFast": 906,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "question.pcm",
+        "gain": 0.00135,
+        "noise": 0.00018,
+        "activeBlocks": 1447,
+        "fastActive": 23,
+        "gapFast": 1046,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v3",
+        "file": "question.pcm",
+        "gain": 0.00135,
+        "noise": 0.00018,
+        "activeBlocks": 1447,
+        "fastActive": 3,
+        "gapFast": 910,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "question.pcm",
+        "gain": 0.00068,
+        "noise": 0.00018,
+        "activeBlocks": 1447,
+        "fastActive": 60,
+        "gapFast": 1046,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v3",
+        "file": "question.pcm",
+        "gain": 0.00068,
+        "noise": 0.00018,
+        "activeBlocks": 1447,
+        "fastActive": 7,
+        "gapFast": 931,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "question.pcm",
+        "gain": 0.022,
+        "noise": 0.00049,
+        "activeBlocks": 1447,
+        "fastActive": 1,
+        "gapFast": 900,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v3",
+        "file": "question.pcm",
+        "gain": 0.022,
+        "noise": 0.00049,
+        "activeBlocks": 1447,
+        "fastActive": 0,
+        "gapFast": 867,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "question.pcm",
+        "gain": 0.003,
+        "noise": 0.00049,
+        "activeBlocks": 1447,
+        "fastActive": 20,
+        "gapFast": 1046,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v3",
+        "file": "question.pcm",
+        "gain": 0.003,
+        "noise": 0.00049,
+        "activeBlocks": 1447,
+        "fastActive": 1,
+        "gapFast": 874,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "question.pcm",
+        "gain": 0.00135,
+        "noise": 0.00049,
+        "activeBlocks": 1447,
+        "fastActive": 44,
+        "gapFast": 1046,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v3",
+        "file": "question.pcm",
+        "gain": 0.00135,
+        "noise": 0.00049,
+        "activeBlocks": 1447,
+        "fastActive": 3,
+        "gapFast": 895,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "question.pcm",
+        "gain": 0.00068,
+        "noise": 0.00049,
+        "activeBlocks": 1447,
+        "fastActive": 332,
+        "gapFast": 1046,
+        "gapTotal": 1200,
+        "events": 9
+      },
+      {
+        "dir": "v3",
+        "file": "question.pcm",
+        "gain": 0.00068,
+        "noise": 0.00049,
+        "activeBlocks": 1447,
+        "fastActive": 28,
+        "gapFast": 1013,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "question.pcm",
+        "gain": 0.022,
+        "noise": 0.0008,
+        "activeBlocks": 1447,
+        "fastActive": 2,
+        "gapFast": 899,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v3",
+        "file": "question.pcm",
+        "gain": 0.022,
+        "noise": 0.0008,
+        "activeBlocks": 1447,
+        "fastActive": 0,
+        "gapFast": 863,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "question.pcm",
+        "gain": 0.003,
+        "noise": 0.0008,
+        "activeBlocks": 1447,
+        "fastActive": 28,
+        "gapFast": 1046,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v3",
+        "file": "question.pcm",
+        "gain": 0.003,
+        "noise": 0.0008,
+        "activeBlocks": 1447,
+        "fastActive": 2,
+        "gapFast": 872,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "question.pcm",
+        "gain": 0.00135,
+        "noise": 0.0008,
+        "activeBlocks": 1447,
+        "fastActive": 68,
+        "gapFast": 1046,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v3",
+        "file": "question.pcm",
+        "gain": 0.00135,
+        "noise": 0.0008,
+        "activeBlocks": 1447,
+        "fastActive": 18,
+        "gapFast": 1010,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "question.pcm",
+        "gain": 0.022,
+        "noise": 0.0012,
+        "activeBlocks": 1447,
+        "fastActive": 2,
+        "gapFast": 899,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v3",
+        "file": "question.pcm",
+        "gain": 0.022,
+        "noise": 0.0012,
+        "activeBlocks": 1447,
+        "fastActive": 0,
+        "gapFast": 863,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "question.pcm",
+        "gain": 0.003,
+        "noise": 0.0012,
+        "activeBlocks": 1447,
+        "fastActive": 30,
+        "gapFast": 1046,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v3",
+        "file": "question.pcm",
+        "gain": 0.003,
+        "noise": 0.0012,
+        "activeBlocks": 1447,
+        "fastActive": 4,
+        "gapFast": 889,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "question.pcm",
+        "gain": 0.00135,
+        "noise": 0.0012,
+        "activeBlocks": 1447,
+        "fastActive": 74,
+        "gapFast": 1046,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v3",
+        "file": "question.pcm",
+        "gain": 0.00135,
+        "noise": 0.0012,
+        "activeBlocks": 1447,
+        "fastActive": 23,
+        "gapFast": 1010,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "question.pcm",
+        "gain": 0.022,
+        "noise": 0.00172,
+        "activeBlocks": 1447,
+        "fastActive": 1,
+        "gapFast": 897,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v3",
+        "file": "question.pcm",
+        "gain": 0.022,
+        "noise": 0.00172,
+        "activeBlocks": 1447,
+        "fastActive": 0,
+        "gapFast": 666,
+        "gapTotal": 1200,
+        "events": 4
+      },
+      {
+        "dir": "v2",
+        "file": "question.pcm",
+        "gain": 0.003,
+        "noise": 0.00172,
+        "activeBlocks": 1447,
+        "fastActive": 19,
+        "gapFast": 1046,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v3",
+        "file": "question.pcm",
+        "gain": 0.003,
+        "noise": 0.00172,
+        "activeBlocks": 1447,
+        "fastActive": 4,
+        "gapFast": 666,
+        "gapTotal": 1200,
+        "events": 6
+      },
+      {
+        "dir": "v2",
+        "file": "story.pcm",
+        "gain": 0.022,
+        "noise": 0.00018,
+        "activeBlocks": 1657,
+        "fastActive": 1,
+        "gapFast": 900,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v3",
+        "file": "story.pcm",
+        "gain": 0.022,
+        "noise": 0.00018,
+        "activeBlocks": 1657,
+        "fastActive": 1,
+        "gapFast": 897,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "story.pcm",
+        "gain": 0.003,
+        "noise": 0.00018,
+        "activeBlocks": 1657,
+        "fastActive": 3,
+        "gapFast": 907,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v3",
+        "file": "story.pcm",
+        "gain": 0.003,
+        "noise": 0.00018,
+        "activeBlocks": 1657,
+        "fastActive": 1,
+        "gapFast": 903,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "story.pcm",
+        "gain": 0.00135,
+        "noise": 0.00018,
+        "activeBlocks": 1657,
+        "fastActive": 4,
+        "gapFast": 914,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v3",
+        "file": "story.pcm",
+        "gain": 0.00135,
+        "noise": 0.00018,
+        "activeBlocks": 1657,
+        "fastActive": 2,
+        "gapFast": 907,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "story.pcm",
+        "gain": 0.00068,
+        "noise": 0.00018,
+        "activeBlocks": 1657,
+        "fastActive": 27,
+        "gapFast": 935,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v3",
+        "file": "story.pcm",
+        "gain": 0.00068,
+        "noise": 0.00018,
+        "activeBlocks": 1657,
+        "fastActive": 4,
+        "gapFast": 915,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "story.pcm",
+        "gain": 0.022,
+        "noise": 0.00049,
+        "activeBlocks": 1657,
+        "fastActive": 1,
+        "gapFast": 899,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v3",
+        "file": "story.pcm",
+        "gain": 0.022,
+        "noise": 0.00049,
+        "activeBlocks": 1657,
+        "fastActive": 0,
+        "gapFast": 864,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "story.pcm",
+        "gain": 0.003,
+        "noise": 0.00049,
+        "activeBlocks": 1657,
+        "fastActive": 5,
+        "gapFast": 910,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v3",
+        "file": "story.pcm",
+        "gain": 0.003,
+        "noise": 0.00049,
+        "activeBlocks": 1657,
+        "fastActive": 0,
+        "gapFast": 873,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "story.pcm",
+        "gain": 0.00135,
+        "noise": 0.00049,
+        "activeBlocks": 1657,
+        "fastActive": 18,
+        "gapFast": 927,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v3",
+        "file": "story.pcm",
+        "gain": 0.00135,
+        "noise": 0.00049,
+        "activeBlocks": 1657,
+        "fastActive": 0,
+        "gapFast": 880,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "story.pcm",
+        "gain": 0.00068,
+        "noise": 0.00049,
+        "activeBlocks": 1657,
+        "fastActive": 702,
+        "gapFast": 1046,
+        "gapTotal": 1200,
+        "events": 9
+      },
+      {
+        "dir": "v3",
+        "file": "story.pcm",
+        "gain": 0.00068,
+        "noise": 0.00049,
+        "activeBlocks": 1657,
+        "fastActive": 0,
+        "gapFast": 891,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "story.pcm",
+        "gain": 0.022,
+        "noise": 0.0008,
+        "activeBlocks": 1657,
+        "fastActive": 2,
+        "gapFast": 899,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v3",
+        "file": "story.pcm",
+        "gain": 0.022,
+        "noise": 0.0008,
+        "activeBlocks": 1657,
+        "fastActive": 0,
+        "gapFast": 861,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "story.pcm",
+        "gain": 0.003,
+        "noise": 0.0008,
+        "activeBlocks": 1657,
+        "fastActive": 6,
+        "gapFast": 916,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v3",
+        "file": "story.pcm",
+        "gain": 0.003,
+        "noise": 0.0008,
+        "activeBlocks": 1657,
+        "fastActive": 0,
+        "gapFast": 871,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "story.pcm",
+        "gain": 0.00135,
+        "noise": 0.0008,
+        "activeBlocks": 1657,
+        "fastActive": 28,
+        "gapFast": 955,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v3",
+        "file": "story.pcm",
+        "gain": 0.00135,
+        "noise": 0.0008,
+        "activeBlocks": 1657,
+        "fastActive": 0,
+        "gapFast": 878,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "story.pcm",
+        "gain": 0.022,
+        "noise": 0.0012,
+        "activeBlocks": 1657,
+        "fastActive": 2,
+        "gapFast": 899,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v3",
+        "file": "story.pcm",
+        "gain": 0.022,
+        "noise": 0.0012,
+        "activeBlocks": 1657,
+        "fastActive": 0,
+        "gapFast": 863,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "story.pcm",
+        "gain": 0.003,
+        "noise": 0.0012,
+        "activeBlocks": 1657,
+        "fastActive": 7,
+        "gapFast": 914,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v3",
+        "file": "story.pcm",
+        "gain": 0.003,
+        "noise": 0.0012,
+        "activeBlocks": 1657,
+        "fastActive": 0,
+        "gapFast": 873,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "story.pcm",
+        "gain": 0.00135,
+        "noise": 0.0012,
+        "activeBlocks": 1657,
+        "fastActive": 30,
+        "gapFast": 955,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v3",
+        "file": "story.pcm",
+        "gain": 0.00135,
+        "noise": 0.0012,
+        "activeBlocks": 1657,
+        "fastActive": 0,
+        "gapFast": 881,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "story.pcm",
+        "gain": 0.022,
+        "noise": 0.00172,
+        "activeBlocks": 1657,
+        "fastActive": 1,
+        "gapFast": 896,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v3",
+        "file": "story.pcm",
+        "gain": 0.022,
+        "noise": 0.00172,
+        "activeBlocks": 1657,
+        "fastActive": 0,
+        "gapFast": 717,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "story.pcm",
+        "gain": 0.003,
+        "noise": 0.00172,
+        "activeBlocks": 1657,
+        "fastActive": 6,
+        "gapFast": 909,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v3",
+        "file": "story.pcm",
+        "gain": 0.003,
+        "noise": 0.00172,
+        "activeBlocks": 1657,
+        "fastActive": 0,
+        "gapFast": 730,
+        "gapTotal": 1200,
+        "events": 5
+      }
+    ],
+    "max": [
+      {
+        "dir": "v2",
+        "file": "guest.pcm",
+        "gain": 0.04,
+        "noise": 0,
+        "activeBlocks": 2162,
+        "fastActive": 5,
+        "gapFast": 1136,
+        "gapTotal": 1200,
+        "events": 9
+      },
+      {
+        "dir": "v3",
+        "file": "guest.pcm",
+        "gain": 0.04,
+        "noise": 0,
+        "activeBlocks": 2162,
+        "fastActive": 1,
+        "gapFast": 1118,
+        "gapTotal": 1200,
+        "events": 9
+      },
+      {
+        "dir": "v2",
+        "file": "guest.pcm",
+        "gain": 0.004,
+        "noise": 0,
+        "activeBlocks": 2162,
+        "fastActive": 272,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 21
+      },
+      {
+        "dir": "v3",
+        "file": "guest.pcm",
+        "gain": 0.004,
+        "noise": 0,
+        "activeBlocks": 2162,
+        "fastActive": 10,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 9
+      },
+      {
+        "dir": "v2",
+        "file": "guest.pcm",
+        "gain": 0.001,
+        "noise": 0,
+        "activeBlocks": 2162,
+        "fastActive": 1121,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 27
+      },
+      {
+        "dir": "v3",
+        "file": "guest.pcm",
+        "gain": 0.001,
+        "noise": 0,
+        "activeBlocks": 2162,
+        "fastActive": 58,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 11
+      },
+      {
+        "dir": "v2",
+        "file": "guest.pcm",
+        "gain": 0.0005,
+        "noise": 0,
+        "activeBlocks": 2162,
+        "fastActive": 2162,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 1
+      },
+      {
+        "dir": "v3",
+        "file": "guest.pcm",
+        "gain": 0.0005,
+        "noise": 0,
+        "activeBlocks": 2162,
+        "fastActive": 136,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 9
+      },
+      {
+        "dir": "v2",
+        "file": "guest.pcm",
+        "gain": 0.04,
+        "noise": 0.0003,
+        "activeBlocks": 2162,
+        "fastActive": 5,
+        "gapFast": 1136,
+        "gapTotal": 1200,
+        "events": 9
+      },
+      {
+        "dir": "v3",
+        "file": "guest.pcm",
+        "gain": 0.04,
+        "noise": 0.0003,
+        "activeBlocks": 2162,
+        "fastActive": 1,
+        "gapFast": 1124,
+        "gapTotal": 1200,
+        "events": 9
+      },
+      {
+        "dir": "v2",
+        "file": "guest.pcm",
+        "gain": 0.004,
+        "noise": 0.0003,
+        "activeBlocks": 2162,
+        "fastActive": 317,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 19
+      },
+      {
+        "dir": "v3",
+        "file": "guest.pcm",
+        "gain": 0.004,
+        "noise": 0.0003,
+        "activeBlocks": 2162,
+        "fastActive": 13,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 9
+      },
+      {
+        "dir": "v2",
+        "file": "guest.pcm",
+        "gain": 0.001,
+        "noise": 0.0003,
+        "activeBlocks": 2162,
+        "fastActive": 1372,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 21
+      },
+      {
+        "dir": "v3",
+        "file": "guest.pcm",
+        "gain": 0.001,
+        "noise": 0.0003,
+        "activeBlocks": 2162,
+        "fastActive": 130,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 9
+      },
+      {
+        "dir": "v2",
+        "file": "guest.pcm",
+        "gain": 0.0005,
+        "noise": 0.0003,
+        "activeBlocks": 2162,
+        "fastActive": 2162,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 1
+      },
+      {
+        "dir": "v3",
+        "file": "guest.pcm",
+        "gain": 0.0005,
+        "noise": 0.0003,
+        "activeBlocks": 2162,
+        "fastActive": 264,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 15
+      },
+      {
+        "dir": "v2",
+        "file": "guest.pcm",
+        "gain": 0.04,
+        "noise": 0.0009,
+        "activeBlocks": 2162,
+        "fastActive": 5,
+        "gapFast": 1136,
+        "gapTotal": 1200,
+        "events": 9
+      },
+      {
+        "dir": "v3",
+        "file": "guest.pcm",
+        "gain": 0.04,
+        "noise": 0.0009,
+        "activeBlocks": 2162,
+        "fastActive": 3,
+        "gapFast": 1130,
+        "gapTotal": 1200,
+        "events": 9
+      },
+      {
+        "dir": "v2",
+        "file": "guest.pcm",
+        "gain": 0.004,
+        "noise": 0.0009,
+        "activeBlocks": 2162,
+        "fastActive": 396,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 19
+      },
+      {
+        "dir": "v3",
+        "file": "guest.pcm",
+        "gain": 0.004,
+        "noise": 0.0009,
+        "activeBlocks": 2162,
+        "fastActive": 39,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 9
+      },
+      {
+        "dir": "v2",
+        "file": "guest.pcm",
+        "gain": 0.001,
+        "noise": 0.0009,
+        "activeBlocks": 2162,
+        "fastActive": 2162,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 1
+      },
+      {
+        "dir": "v3",
+        "file": "guest.pcm",
+        "gain": 0.001,
+        "noise": 0.0009,
+        "activeBlocks": 2162,
+        "fastActive": 290,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 19
+      },
+      {
+        "dir": "v2",
+        "file": "guest.pcm",
+        "gain": 0.04,
+        "noise": 0.0015,
+        "activeBlocks": 2162,
+        "fastActive": 10,
+        "gapFast": 1136,
+        "gapTotal": 1200,
+        "events": 9
+      },
+      {
+        "dir": "v3",
+        "file": "guest.pcm",
+        "gain": 0.04,
+        "noise": 0.0015,
+        "activeBlocks": 2162,
+        "fastActive": 4,
+        "gapFast": 1130,
+        "gapTotal": 1200,
+        "events": 9
+      },
+      {
+        "dir": "v2",
+        "file": "guest.pcm",
+        "gain": 0.004,
+        "noise": 0.0015,
+        "activeBlocks": 2162,
+        "fastActive": 557,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 17
+      },
+      {
+        "dir": "v3",
+        "file": "guest.pcm",
+        "gain": 0.004,
+        "noise": 0.0015,
+        "activeBlocks": 2162,
+        "fastActive": 72,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 9
+      },
+      {
+        "dir": "v2",
+        "file": "host.pcm",
+        "gain": 0.04,
+        "noise": 0,
+        "activeBlocks": 1590,
+        "fastActive": 1,
+        "gapFast": 1085,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v3",
+        "file": "host.pcm",
+        "gain": 0.04,
+        "noise": 0,
+        "activeBlocks": 1590,
+        "fastActive": 0,
+        "gapFast": 1085,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "host.pcm",
+        "gain": 0.004,
+        "noise": 0,
+        "activeBlocks": 1590,
+        "fastActive": 14,
+        "gapFast": 1131,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v3",
+        "file": "host.pcm",
+        "gain": 0.004,
+        "noise": 0,
+        "activeBlocks": 1590,
+        "fastActive": 1,
+        "gapFast": 1093,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "host.pcm",
+        "gain": 0.001,
+        "noise": 0,
+        "activeBlocks": 1590,
+        "fastActive": 531,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 23
+      },
+      {
+        "dir": "v3",
+        "file": "host.pcm",
+        "gain": 0.001,
+        "noise": 0,
+        "activeBlocks": 1590,
+        "fastActive": 7,
+        "gapFast": 1106,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "host.pcm",
+        "gain": 0.0005,
+        "noise": 0,
+        "activeBlocks": 1590,
+        "fastActive": 1590,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 1
+      },
+      {
+        "dir": "v3",
+        "file": "host.pcm",
+        "gain": 0.0005,
+        "noise": 0,
+        "activeBlocks": 1590,
+        "fastActive": 13,
+        "gapFast": 1113,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "host.pcm",
+        "gain": 0.04,
+        "noise": 0.0003,
+        "activeBlocks": 1590,
+        "fastActive": 1,
+        "gapFast": 1085,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v3",
+        "file": "host.pcm",
+        "gain": 0.04,
+        "noise": 0.0003,
+        "activeBlocks": 1590,
+        "fastActive": 0,
+        "gapFast": 1085,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "host.pcm",
+        "gain": 0.004,
+        "noise": 0.0003,
+        "activeBlocks": 1590,
+        "fastActive": 14,
+        "gapFast": 1132,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v3",
+        "file": "host.pcm",
+        "gain": 0.004,
+        "noise": 0.0003,
+        "activeBlocks": 1590,
+        "fastActive": 2,
+        "gapFast": 1094,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "host.pcm",
+        "gain": 0.001,
+        "noise": 0.0003,
+        "activeBlocks": 1590,
+        "fastActive": 600,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 29
+      },
+      {
+        "dir": "v3",
+        "file": "host.pcm",
+        "gain": 0.001,
+        "noise": 0.0003,
+        "activeBlocks": 1590,
+        "fastActive": 12,
+        "gapFast": 1109,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "host.pcm",
+        "gain": 0.0005,
+        "noise": 0.0003,
+        "activeBlocks": 1590,
+        "fastActive": 1590,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 1
+      },
+      {
+        "dir": "v3",
+        "file": "host.pcm",
+        "gain": 0.0005,
+        "noise": 0.0003,
+        "activeBlocks": 1590,
+        "fastActive": 50,
+        "gapFast": 1121,
+        "gapTotal": 1200,
+        "events": 9
+      },
+      {
+        "dir": "v2",
+        "file": "host.pcm",
+        "gain": 0.04,
+        "noise": 0.0009,
+        "activeBlocks": 1590,
+        "fastActive": 1,
+        "gapFast": 1085,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v3",
+        "file": "host.pcm",
+        "gain": 0.04,
+        "noise": 0.0009,
+        "activeBlocks": 1590,
+        "fastActive": 0,
+        "gapFast": 1085,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "host.pcm",
+        "gain": 0.004,
+        "noise": 0.0009,
+        "activeBlocks": 1590,
+        "fastActive": 55,
+        "gapFast": 1136,
+        "gapTotal": 1200,
+        "events": 9
+      },
+      {
+        "dir": "v3",
+        "file": "host.pcm",
+        "gain": 0.004,
+        "noise": 0.0009,
+        "activeBlocks": 1590,
+        "fastActive": 9,
+        "gapFast": 1097,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "host.pcm",
+        "gain": 0.001,
+        "noise": 0.0009,
+        "activeBlocks": 1590,
+        "fastActive": 1590,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 1
+      },
+      {
+        "dir": "v3",
+        "file": "host.pcm",
+        "gain": 0.001,
+        "noise": 0.0009,
+        "activeBlocks": 1590,
+        "fastActive": 20,
+        "gapFast": 1122,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "host.pcm",
+        "gain": 0.04,
+        "noise": 0.0015,
+        "activeBlocks": 1590,
+        "fastActive": 3,
+        "gapFast": 1085,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v3",
+        "file": "host.pcm",
+        "gain": 0.04,
+        "noise": 0.0015,
+        "activeBlocks": 1590,
+        "fastActive": 0,
+        "gapFast": 1085,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "host.pcm",
+        "gain": 0.004,
+        "noise": 0.0015,
+        "activeBlocks": 1590,
+        "fastActive": 150,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 13
+      },
+      {
+        "dir": "v3",
+        "file": "host.pcm",
+        "gain": 0.004,
+        "noise": 0.0015,
+        "activeBlocks": 1590,
+        "fastActive": 13,
+        "gapFast": 1101,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "reply.pcm",
+        "gain": 0.04,
+        "noise": 0,
+        "activeBlocks": 1081,
+        "fastActive": 2,
+        "gapFast": 1079,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v3",
+        "file": "reply.pcm",
+        "gain": 0.04,
+        "noise": 0,
+        "activeBlocks": 1081,
+        "fastActive": 2,
+        "gapFast": 1077,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "reply.pcm",
+        "gain": 0.004,
+        "noise": 0,
+        "activeBlocks": 1081,
+        "fastActive": 30,
+        "gapFast": 1122,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v3",
+        "file": "reply.pcm",
+        "gain": 0.004,
+        "noise": 0,
+        "activeBlocks": 1081,
+        "fastActive": 2,
+        "gapFast": 1081,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "reply.pcm",
+        "gain": 0.001,
+        "noise": 0,
+        "activeBlocks": 1081,
+        "fastActive": 428,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 19
+      },
+      {
+        "dir": "v3",
+        "file": "reply.pcm",
+        "gain": 0.001,
+        "noise": 0,
+        "activeBlocks": 1081,
+        "fastActive": 6,
+        "gapFast": 1089,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "reply.pcm",
+        "gain": 0.0005,
+        "noise": 0,
+        "activeBlocks": 1081,
+        "fastActive": 1081,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 1
+      },
+      {
+        "dir": "v3",
+        "file": "reply.pcm",
+        "gain": 0.0005,
+        "noise": 0,
+        "activeBlocks": 1081,
+        "fastActive": 23,
+        "gapFast": 1109,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v2",
+        "file": "reply.pcm",
+        "gain": 0.04,
+        "noise": 0.0003,
+        "activeBlocks": 1081,
+        "fastActive": 2,
+        "gapFast": 1079,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v3",
+        "file": "reply.pcm",
+        "gain": 0.04,
+        "noise": 0.0003,
+        "activeBlocks": 1081,
+        "fastActive": 2,
+        "gapFast": 1078,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "reply.pcm",
+        "gain": 0.004,
+        "noise": 0.0003,
+        "activeBlocks": 1081,
+        "fastActive": 27,
+        "gapFast": 1122,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v3",
+        "file": "reply.pcm",
+        "gain": 0.004,
+        "noise": 0.0003,
+        "activeBlocks": 1081,
+        "fastActive": 2,
+        "gapFast": 1081,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "reply.pcm",
+        "gain": 0.001,
+        "noise": 0.0003,
+        "activeBlocks": 1081,
+        "fastActive": 499,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 21
+      },
+      {
+        "dir": "v3",
+        "file": "reply.pcm",
+        "gain": 0.001,
+        "noise": 0.0003,
+        "activeBlocks": 1081,
+        "fastActive": 22,
+        "gapFast": 1095,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v2",
+        "file": "reply.pcm",
+        "gain": 0.0005,
+        "noise": 0.0003,
+        "activeBlocks": 1081,
+        "fastActive": 1081,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 1
+      },
+      {
+        "dir": "v3",
+        "file": "reply.pcm",
+        "gain": 0.0005,
+        "noise": 0.0003,
+        "activeBlocks": 1081,
+        "fastActive": 51,
+        "gapFast": 1123,
+        "gapTotal": 1200,
+        "events": 9
+      },
+      {
+        "dir": "v2",
+        "file": "reply.pcm",
+        "gain": 0.04,
+        "noise": 0.0009,
+        "activeBlocks": 1081,
+        "fastActive": 2,
+        "gapFast": 1079,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v3",
+        "file": "reply.pcm",
+        "gain": 0.04,
+        "noise": 0.0009,
+        "activeBlocks": 1081,
+        "fastActive": 2,
+        "gapFast": 1079,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "reply.pcm",
+        "gain": 0.004,
+        "noise": 0.0009,
+        "activeBlocks": 1081,
+        "fastActive": 49,
+        "gapFast": 1127,
+        "gapTotal": 1200,
+        "events": 9
+      },
+      {
+        "dir": "v3",
+        "file": "reply.pcm",
+        "gain": 0.004,
+        "noise": 0.0009,
+        "activeBlocks": 1081,
+        "fastActive": 8,
+        "gapFast": 1084,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "reply.pcm",
+        "gain": 0.001,
+        "noise": 0.0009,
+        "activeBlocks": 1081,
+        "fastActive": 1081,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 1
+      },
+      {
+        "dir": "v3",
+        "file": "reply.pcm",
+        "gain": 0.001,
+        "noise": 0.0009,
+        "activeBlocks": 1081,
+        "fastActive": 84,
+        "gapFast": 1118,
+        "gapTotal": 1200,
+        "events": 9
+      },
+      {
+        "dir": "v2",
+        "file": "reply.pcm",
+        "gain": 0.04,
+        "noise": 0.0015,
+        "activeBlocks": 1081,
+        "fastActive": 3,
+        "gapFast": 1079,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v3",
+        "file": "reply.pcm",
+        "gain": 0.04,
+        "noise": 0.0015,
+        "activeBlocks": 1081,
+        "fastActive": 2,
+        "gapFast": 1079,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "reply.pcm",
+        "gain": 0.004,
+        "noise": 0.0015,
+        "activeBlocks": 1081,
+        "fastActive": 114,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 15
+      },
+      {
+        "dir": "v3",
+        "file": "reply.pcm",
+        "gain": 0.004,
+        "noise": 0.0015,
+        "activeBlocks": 1081,
+        "fastActive": 16,
+        "gapFast": 1085,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "slow.pcm",
+        "gain": 0.04,
+        "noise": 0,
+        "activeBlocks": 1503,
+        "fastActive": 3,
+        "gapFast": 1083,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v3",
+        "file": "slow.pcm",
+        "gain": 0.04,
+        "noise": 0,
+        "activeBlocks": 1503,
+        "fastActive": 0,
+        "gapFast": 1078,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v2",
+        "file": "slow.pcm",
+        "gain": 0.004,
+        "noise": 0,
+        "activeBlocks": 1503,
+        "fastActive": 40,
+        "gapFast": 1100,
+        "gapTotal": 1200,
+        "events": 9
+      },
+      {
+        "dir": "v3",
+        "file": "slow.pcm",
+        "gain": 0.004,
+        "noise": 0,
+        "activeBlocks": 1503,
+        "fastActive": 3,
+        "gapFast": 1082,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v2",
+        "file": "slow.pcm",
+        "gain": 0.001,
+        "noise": 0,
+        "activeBlocks": 1503,
+        "fastActive": 648,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 23
+      },
+      {
+        "dir": "v3",
+        "file": "slow.pcm",
+        "gain": 0.001,
+        "noise": 0,
+        "activeBlocks": 1503,
+        "fastActive": 12,
+        "gapFast": 1091,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v2",
+        "file": "slow.pcm",
+        "gain": 0.0005,
+        "noise": 0,
+        "activeBlocks": 1503,
+        "fastActive": 1503,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 1
+      },
+      {
+        "dir": "v3",
+        "file": "slow.pcm",
+        "gain": 0.0005,
+        "noise": 0,
+        "activeBlocks": 1503,
+        "fastActive": 27,
+        "gapFast": 1099,
+        "gapTotal": 1200,
+        "events": 9
+      },
+      {
+        "dir": "v2",
+        "file": "slow.pcm",
+        "gain": 0.04,
+        "noise": 0.0003,
+        "activeBlocks": 1503,
+        "fastActive": 2,
+        "gapFast": 1083,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v3",
+        "file": "slow.pcm",
+        "gain": 0.04,
+        "noise": 0.0003,
+        "activeBlocks": 1503,
+        "fastActive": 0,
+        "gapFast": 1078,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v2",
+        "file": "slow.pcm",
+        "gain": 0.004,
+        "noise": 0.0003,
+        "activeBlocks": 1503,
+        "fastActive": 45,
+        "gapFast": 1102,
+        "gapTotal": 1200,
+        "events": 9
+      },
+      {
+        "dir": "v3",
+        "file": "slow.pcm",
+        "gain": 0.004,
+        "noise": 0.0003,
+        "activeBlocks": 1503,
+        "fastActive": 5,
+        "gapFast": 1084,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v2",
+        "file": "slow.pcm",
+        "gain": 0.001,
+        "noise": 0.0003,
+        "activeBlocks": 1503,
+        "fastActive": 740,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 23
+      },
+      {
+        "dir": "v3",
+        "file": "slow.pcm",
+        "gain": 0.001,
+        "noise": 0.0003,
+        "activeBlocks": 1503,
+        "fastActive": 20,
+        "gapFast": 1098,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v2",
+        "file": "slow.pcm",
+        "gain": 0.0005,
+        "noise": 0.0003,
+        "activeBlocks": 1503,
+        "fastActive": 1503,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 1
+      },
+      {
+        "dir": "v3",
+        "file": "slow.pcm",
+        "gain": 0.0005,
+        "noise": 0.0003,
+        "activeBlocks": 1503,
+        "fastActive": 113,
+        "gapFast": 1119,
+        "gapTotal": 1200,
+        "events": 15
+      },
+      {
+        "dir": "v2",
+        "file": "slow.pcm",
+        "gain": 0.04,
+        "noise": 0.0009,
+        "activeBlocks": 1503,
+        "fastActive": 3,
+        "gapFast": 1083,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v3",
+        "file": "slow.pcm",
+        "gain": 0.04,
+        "noise": 0.0009,
+        "activeBlocks": 1503,
+        "fastActive": 0,
+        "gapFast": 1080,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v2",
+        "file": "slow.pcm",
+        "gain": 0.004,
+        "noise": 0.0009,
+        "activeBlocks": 1503,
+        "fastActive": 89,
+        "gapFast": 1113,
+        "gapTotal": 1200,
+        "events": 15
+      },
+      {
+        "dir": "v3",
+        "file": "slow.pcm",
+        "gain": 0.004,
+        "noise": 0.0009,
+        "activeBlocks": 1503,
+        "fastActive": 14,
+        "gapFast": 1088,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v2",
+        "file": "slow.pcm",
+        "gain": 0.001,
+        "noise": 0.0009,
+        "activeBlocks": 1503,
+        "fastActive": 1503,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 1
+      },
+      {
+        "dir": "v3",
+        "file": "slow.pcm",
+        "gain": 0.001,
+        "noise": 0.0009,
+        "activeBlocks": 1503,
+        "fastActive": 117,
+        "gapFast": 1113,
+        "gapTotal": 1200,
+        "events": 17
+      },
+      {
+        "dir": "v2",
+        "file": "slow.pcm",
+        "gain": 0.04,
+        "noise": 0.0015,
+        "activeBlocks": 1503,
+        "fastActive": 8,
+        "gapFast": 1084,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v3",
+        "file": "slow.pcm",
+        "gain": 0.04,
+        "noise": 0.0015,
+        "activeBlocks": 1503,
+        "fastActive": 1,
+        "gapFast": 1080,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v2",
+        "file": "slow.pcm",
+        "gain": 0.004,
+        "noise": 0.0015,
+        "activeBlocks": 1503,
+        "fastActive": 207,
+        "gapFast": 1133,
+        "gapTotal": 1200,
+        "events": 17
+      },
+      {
+        "dir": "v3",
+        "file": "slow.pcm",
+        "gain": 0.004,
+        "noise": 0.0015,
+        "activeBlocks": 1503,
+        "fastActive": 21,
+        "gapFast": 1091,
+        "gapTotal": 1200,
+        "events": 7
+      }
+    ],
+    "maxrumble": [
+      {
+        "dir": "v2",
+        "file": "answer.pcm",
+        "gain": 0.022,
+        "noise": 0.00018,
+        "activeBlocks": 1466,
+        "fastActive": 1,
+        "gapFast": 1091,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v3",
+        "file": "answer.pcm",
+        "gain": 0.022,
+        "noise": 0.00018,
+        "activeBlocks": 1466,
+        "fastActive": 1,
+        "gapFast": 1087,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "answer.pcm",
+        "gain": 0.003,
+        "noise": 0.00018,
+        "activeBlocks": 1466,
+        "fastActive": 112,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v3",
+        "file": "answer.pcm",
+        "gain": 0.003,
+        "noise": 0.00018,
+        "activeBlocks": 1466,
+        "fastActive": 1,
+        "gapFast": 1090,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "answer.pcm",
+        "gain": 0.00135,
+        "noise": 0.00018,
+        "activeBlocks": 1466,
+        "fastActive": 405,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 21
+      },
+      {
+        "dir": "v3",
+        "file": "answer.pcm",
+        "gain": 0.00135,
+        "noise": 0.00018,
+        "activeBlocks": 1466,
+        "fastActive": 2,
+        "gapFast": 1095,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "answer.pcm",
+        "gain": 0.00068,
+        "noise": 0.00018,
+        "activeBlocks": 1466,
+        "fastActive": 1466,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 1
+      },
+      {
+        "dir": "v3",
+        "file": "answer.pcm",
+        "gain": 0.00068,
+        "noise": 0.00018,
+        "activeBlocks": 1466,
+        "fastActive": 2,
+        "gapFast": 1117,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "answer.pcm",
+        "gain": 0.022,
+        "noise": 0.00049,
+        "activeBlocks": 1466,
+        "fastActive": 1,
+        "gapFast": 1091,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v3",
+        "file": "answer.pcm",
+        "gain": 0.022,
+        "noise": 0.00049,
+        "activeBlocks": 1466,
+        "fastActive": 0,
+        "gapFast": 1054,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "answer.pcm",
+        "gain": 0.003,
+        "noise": 0.00049,
+        "activeBlocks": 1466,
+        "fastActive": 124,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v3",
+        "file": "answer.pcm",
+        "gain": 0.003,
+        "noise": 0.00049,
+        "activeBlocks": 1466,
+        "fastActive": 0,
+        "gapFast": 1058,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "answer.pcm",
+        "gain": 0.00135,
+        "noise": 0.00049,
+        "activeBlocks": 1466,
+        "fastActive": 628,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 21
+      },
+      {
+        "dir": "v3",
+        "file": "answer.pcm",
+        "gain": 0.00135,
+        "noise": 0.00049,
+        "activeBlocks": 1466,
+        "fastActive": 0,
+        "gapFast": 1067,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "answer.pcm",
+        "gain": 0.00068,
+        "noise": 0.00049,
+        "activeBlocks": 1466,
+        "fastActive": 1466,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 1
+      },
+      {
+        "dir": "v3",
+        "file": "answer.pcm",
+        "gain": 0.00068,
+        "noise": 0.00049,
+        "activeBlocks": 1466,
+        "fastActive": 0,
+        "gapFast": 1093,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "answer.pcm",
+        "gain": 0.022,
+        "noise": 0.0008,
+        "activeBlocks": 1466,
+        "fastActive": 1,
+        "gapFast": 1091,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v3",
+        "file": "answer.pcm",
+        "gain": 0.022,
+        "noise": 0.0008,
+        "activeBlocks": 1466,
+        "fastActive": 0,
+        "gapFast": 1052,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "answer.pcm",
+        "gain": 0.003,
+        "noise": 0.0008,
+        "activeBlocks": 1466,
+        "fastActive": 185,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 9
+      },
+      {
+        "dir": "v3",
+        "file": "answer.pcm",
+        "gain": 0.003,
+        "noise": 0.0008,
+        "activeBlocks": 1466,
+        "fastActive": 0,
+        "gapFast": 1056,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "answer.pcm",
+        "gain": 0.00135,
+        "noise": 0.0008,
+        "activeBlocks": 1466,
+        "fastActive": 1157,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 9
+      },
+      {
+        "dir": "v3",
+        "file": "answer.pcm",
+        "gain": 0.00135,
+        "noise": 0.0008,
+        "activeBlocks": 1466,
+        "fastActive": 0,
+        "gapFast": 1072,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "answer.pcm",
+        "gain": 0.022,
+        "noise": 0.0012,
+        "activeBlocks": 1466,
+        "fastActive": 2,
+        "gapFast": 1091,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v3",
+        "file": "answer.pcm",
+        "gain": 0.022,
+        "noise": 0.0012,
+        "activeBlocks": 1466,
+        "fastActive": 0,
+        "gapFast": 1052,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "answer.pcm",
+        "gain": 0.003,
+        "noise": 0.0012,
+        "activeBlocks": 1466,
+        "fastActive": 351,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 17
+      },
+      {
+        "dir": "v3",
+        "file": "answer.pcm",
+        "gain": 0.003,
+        "noise": 0.0012,
+        "activeBlocks": 1466,
+        "fastActive": 0,
+        "gapFast": 1059,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "answer.pcm",
+        "gain": 0.00135,
+        "noise": 0.0012,
+        "activeBlocks": 1466,
+        "fastActive": 1466,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 1
+      },
+      {
+        "dir": "v3",
+        "file": "answer.pcm",
+        "gain": 0.00135,
+        "noise": 0.0012,
+        "activeBlocks": 1466,
+        "fastActive": 0,
+        "gapFast": 1085,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v2",
+        "file": "answer.pcm",
+        "gain": 0.022,
+        "noise": 0.00172,
+        "activeBlocks": 1466,
+        "fastActive": 2,
+        "gapFast": 1091,
+        "gapTotal": 1200,
+        "events": 3
+      },
+      {
+        "dir": "v3",
+        "file": "answer.pcm",
+        "gain": 0.022,
+        "noise": 0.00172,
+        "activeBlocks": 1466,
+        "fastActive": 0,
+        "gapFast": 999,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "answer.pcm",
+        "gain": 0.003,
+        "noise": 0.00172,
+        "activeBlocks": 1466,
+        "fastActive": 645,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 19
+      },
+      {
+        "dir": "v3",
+        "file": "answer.pcm",
+        "gain": 0.003,
+        "noise": 0.00172,
+        "activeBlocks": 1466,
+        "fastActive": 0,
+        "gapFast": 1008,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "end.pcm",
+        "gain": 0.022,
+        "noise": 0.00018,
+        "activeBlocks": 1301,
+        "fastActive": 3,
+        "gapFast": 1093,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v3",
+        "file": "end.pcm",
+        "gain": 0.022,
+        "noise": 0.00018,
+        "activeBlocks": 1301,
+        "fastActive": 1,
+        "gapFast": 1090,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "end.pcm",
+        "gain": 0.003,
+        "noise": 0.00018,
+        "activeBlocks": 1301,
+        "fastActive": 171,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 11
+      },
+      {
+        "dir": "v3",
+        "file": "end.pcm",
+        "gain": 0.003,
+        "noise": 0.00018,
+        "activeBlocks": 1301,
+        "fastActive": 2,
+        "gapFast": 1095,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "end.pcm",
+        "gain": 0.00135,
+        "noise": 0.00018,
+        "activeBlocks": 1301,
+        "fastActive": 444,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 17
+      },
+      {
+        "dir": "v3",
+        "file": "end.pcm",
+        "gain": 0.00135,
+        "noise": 0.00018,
+        "activeBlocks": 1301,
+        "fastActive": 5,
+        "gapFast": 1104,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "end.pcm",
+        "gain": 0.00068,
+        "noise": 0.00018,
+        "activeBlocks": 1301,
+        "fastActive": 1301,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 1
+      },
+      {
+        "dir": "v3",
+        "file": "end.pcm",
+        "gain": 0.00068,
+        "noise": 0.00018,
+        "activeBlocks": 1301,
+        "fastActive": 44,
+        "gapFast": 1124,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "end.pcm",
+        "gain": 0.022,
+        "noise": 0.00049,
+        "activeBlocks": 1301,
+        "fastActive": 3,
+        "gapFast": 1096,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v3",
+        "file": "end.pcm",
+        "gain": 0.022,
+        "noise": 0.00049,
+        "activeBlocks": 1301,
+        "fastActive": 0,
+        "gapFast": 1057,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "end.pcm",
+        "gain": 0.003,
+        "noise": 0.00049,
+        "activeBlocks": 1301,
+        "fastActive": 189,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 11
+      },
+      {
+        "dir": "v3",
+        "file": "end.pcm",
+        "gain": 0.003,
+        "noise": 0.00049,
+        "activeBlocks": 1301,
+        "fastActive": 2,
+        "gapFast": 1066,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "end.pcm",
+        "gain": 0.00135,
+        "noise": 0.00049,
+        "activeBlocks": 1301,
+        "fastActive": 560,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 15
+      },
+      {
+        "dir": "v3",
+        "file": "end.pcm",
+        "gain": 0.00135,
+        "noise": 0.00049,
+        "activeBlocks": 1301,
+        "fastActive": 15,
+        "gapFast": 1078,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "end.pcm",
+        "gain": 0.00068,
+        "noise": 0.00049,
+        "activeBlocks": 1301,
+        "fastActive": 1301,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 1
+      },
+      {
+        "dir": "v3",
+        "file": "end.pcm",
+        "gain": 0.00068,
+        "noise": 0.00049,
+        "activeBlocks": 1301,
+        "fastActive": 81,
+        "gapFast": 1104,
+        "gapTotal": 1200,
+        "events": 11
+      },
+      {
+        "dir": "v2",
+        "file": "end.pcm",
+        "gain": 0.022,
+        "noise": 0.0008,
+        "activeBlocks": 1301,
+        "fastActive": 4,
+        "gapFast": 1096,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v3",
+        "file": "end.pcm",
+        "gain": 0.022,
+        "noise": 0.0008,
+        "activeBlocks": 1301,
+        "fastActive": 1,
+        "gapFast": 1056,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "end.pcm",
+        "gain": 0.003,
+        "noise": 0.0008,
+        "activeBlocks": 1301,
+        "fastActive": 230,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 11
+      },
+      {
+        "dir": "v3",
+        "file": "end.pcm",
+        "gain": 0.003,
+        "noise": 0.0008,
+        "activeBlocks": 1301,
+        "fastActive": 3,
+        "gapFast": 1064,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "end.pcm",
+        "gain": 0.00135,
+        "noise": 0.0008,
+        "activeBlocks": 1301,
+        "fastActive": 882,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 11
+      },
+      {
+        "dir": "v3",
+        "file": "end.pcm",
+        "gain": 0.00135,
+        "noise": 0.0008,
+        "activeBlocks": 1301,
+        "fastActive": 21,
+        "gapFast": 1087,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v2",
+        "file": "end.pcm",
+        "gain": 0.022,
+        "noise": 0.0012,
+        "activeBlocks": 1301,
+        "fastActive": 5,
+        "gapFast": 1097,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v3",
+        "file": "end.pcm",
+        "gain": 0.022,
+        "noise": 0.0012,
+        "activeBlocks": 1301,
+        "fastActive": 1,
+        "gapFast": 1056,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "end.pcm",
+        "gain": 0.003,
+        "noise": 0.0012,
+        "activeBlocks": 1301,
+        "fastActive": 327,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 13
+      },
+      {
+        "dir": "v3",
+        "file": "end.pcm",
+        "gain": 0.003,
+        "noise": 0.0012,
+        "activeBlocks": 1301,
+        "fastActive": 4,
+        "gapFast": 1068,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "end.pcm",
+        "gain": 0.00135,
+        "noise": 0.0012,
+        "activeBlocks": 1301,
+        "fastActive": 1301,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 1
+      },
+      {
+        "dir": "v3",
+        "file": "end.pcm",
+        "gain": 0.00135,
+        "noise": 0.0012,
+        "activeBlocks": 1301,
+        "fastActive": 44,
+        "gapFast": 1094,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v2",
+        "file": "end.pcm",
+        "gain": 0.022,
+        "noise": 0.00172,
+        "activeBlocks": 1301,
+        "fastActive": 6,
+        "gapFast": 1099,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v3",
+        "file": "end.pcm",
+        "gain": 0.022,
+        "noise": 0.00172,
+        "activeBlocks": 1301,
+        "fastActive": 1,
+        "gapFast": 1004,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v2",
+        "file": "end.pcm",
+        "gain": 0.003,
+        "noise": 0.00172,
+        "activeBlocks": 1301,
+        "fastActive": 543,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 15
+      },
+      {
+        "dir": "v3",
+        "file": "end.pcm",
+        "gain": 0.003,
+        "noise": 0.00172,
+        "activeBlocks": 1301,
+        "fastActive": 5,
+        "gapFast": 1020,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v2",
+        "file": "question.pcm",
+        "gain": 0.022,
+        "noise": 0.00018,
+        "activeBlocks": 1447,
+        "fastActive": 55,
+        "gapFast": 1093,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v3",
+        "file": "question.pcm",
+        "gain": 0.022,
+        "noise": 0.00018,
+        "activeBlocks": 1447,
+        "fastActive": 6,
+        "gapFast": 1083,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "question.pcm",
+        "gain": 0.003,
+        "noise": 0.00018,
+        "activeBlocks": 1447,
+        "fastActive": 207,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 11
+      },
+      {
+        "dir": "v3",
+        "file": "question.pcm",
+        "gain": 0.003,
+        "noise": 0.00018,
+        "activeBlocks": 1447,
+        "fastActive": 22,
+        "gapFast": 1087,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "question.pcm",
+        "gain": 0.00135,
+        "noise": 0.00018,
+        "activeBlocks": 1447,
+        "fastActive": 410,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 19
+      },
+      {
+        "dir": "v3",
+        "file": "question.pcm",
+        "gain": 0.00135,
+        "noise": 0.00018,
+        "activeBlocks": 1447,
+        "fastActive": 65,
+        "gapFast": 1091,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v2",
+        "file": "question.pcm",
+        "gain": 0.00068,
+        "noise": 0.00018,
+        "activeBlocks": 1447,
+        "fastActive": 1115,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 11
+      },
+      {
+        "dir": "v3",
+        "file": "question.pcm",
+        "gain": 0.00068,
+        "noise": 0.00018,
+        "activeBlocks": 1447,
+        "fastActive": 87,
+        "gapFast": 1112,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v2",
+        "file": "question.pcm",
+        "gain": 0.022,
+        "noise": 0.00049,
+        "activeBlocks": 1447,
+        "fastActive": 51,
+        "gapFast": 1093,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v3",
+        "file": "question.pcm",
+        "gain": 0.022,
+        "noise": 0.00049,
+        "activeBlocks": 1447,
+        "fastActive": 5,
+        "gapFast": 1050,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "question.pcm",
+        "gain": 0.003,
+        "noise": 0.00049,
+        "activeBlocks": 1447,
+        "fastActive": 258,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 11
+      },
+      {
+        "dir": "v3",
+        "file": "question.pcm",
+        "gain": 0.003,
+        "noise": 0.00049,
+        "activeBlocks": 1447,
+        "fastActive": 49,
+        "gapFast": 1055,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v2",
+        "file": "question.pcm",
+        "gain": 0.00135,
+        "noise": 0.00049,
+        "activeBlocks": 1447,
+        "fastActive": 596,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 17
+      },
+      {
+        "dir": "v3",
+        "file": "question.pcm",
+        "gain": 0.00135,
+        "noise": 0.00049,
+        "activeBlocks": 1447,
+        "fastActive": 78,
+        "gapFast": 1076,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v2",
+        "file": "question.pcm",
+        "gain": 0.00068,
+        "noise": 0.00049,
+        "activeBlocks": 1447,
+        "fastActive": 1339,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v3",
+        "file": "question.pcm",
+        "gain": 0.00068,
+        "noise": 0.00049,
+        "activeBlocks": 1447,
+        "fastActive": 145,
+        "gapFast": 1104,
+        "gapTotal": 1200,
+        "events": 9
+      },
+      {
+        "dir": "v2",
+        "file": "question.pcm",
+        "gain": 0.022,
+        "noise": 0.0008,
+        "activeBlocks": 1447,
+        "fastActive": 52,
+        "gapFast": 1100,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v3",
+        "file": "question.pcm",
+        "gain": 0.022,
+        "noise": 0.0008,
+        "activeBlocks": 1447,
+        "fastActive": 9,
+        "gapFast": 1047,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "question.pcm",
+        "gain": 0.003,
+        "noise": 0.0008,
+        "activeBlocks": 1447,
+        "fastActive": 296,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 13
+      },
+      {
+        "dir": "v3",
+        "file": "question.pcm",
+        "gain": 0.003,
+        "noise": 0.0008,
+        "activeBlocks": 1447,
+        "fastActive": 58,
+        "gapFast": 1053,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v2",
+        "file": "question.pcm",
+        "gain": 0.00135,
+        "noise": 0.0008,
+        "activeBlocks": 1447,
+        "fastActive": 902,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 13
+      },
+      {
+        "dir": "v3",
+        "file": "question.pcm",
+        "gain": 0.00135,
+        "noise": 0.0008,
+        "activeBlocks": 1447,
+        "fastActive": 122,
+        "gapFast": 1101,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "question.pcm",
+        "gain": 0.022,
+        "noise": 0.0012,
+        "activeBlocks": 1447,
+        "fastActive": 55,
+        "gapFast": 1105,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v3",
+        "file": "question.pcm",
+        "gain": 0.022,
+        "noise": 0.0012,
+        "activeBlocks": 1447,
+        "fastActive": 10,
+        "gapFast": 1048,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "question.pcm",
+        "gain": 0.003,
+        "noise": 0.0012,
+        "activeBlocks": 1447,
+        "fastActive": 357,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 15
+      },
+      {
+        "dir": "v3",
+        "file": "question.pcm",
+        "gain": 0.003,
+        "noise": 0.0012,
+        "activeBlocks": 1447,
+        "fastActive": 69,
+        "gapFast": 1070,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v2",
+        "file": "question.pcm",
+        "gain": 0.00135,
+        "noise": 0.0012,
+        "activeBlocks": 1447,
+        "fastActive": 1329,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v3",
+        "file": "question.pcm",
+        "gain": 0.00135,
+        "noise": 0.0012,
+        "activeBlocks": 1447,
+        "fastActive": 131,
+        "gapFast": 1101,
+        "gapTotal": 1200,
+        "events": 9
+      },
+      {
+        "dir": "v2",
+        "file": "question.pcm",
+        "gain": 0.022,
+        "noise": 0.00172,
+        "activeBlocks": 1447,
+        "fastActive": 58,
+        "gapFast": 1107,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v3",
+        "file": "question.pcm",
+        "gain": 0.022,
+        "noise": 0.00172,
+        "activeBlocks": 1447,
+        "fastActive": 13,
+        "gapFast": 942,
+        "gapTotal": 1200,
+        "events": 9
+      },
+      {
+        "dir": "v2",
+        "file": "question.pcm",
+        "gain": 0.003,
+        "noise": 0.00172,
+        "activeBlocks": 1447,
+        "fastActive": 455,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 21
+      },
+      {
+        "dir": "v3",
+        "file": "question.pcm",
+        "gain": 0.003,
+        "noise": 0.00172,
+        "activeBlocks": 1447,
+        "fastActive": 80,
+        "gapFast": 972,
+        "gapTotal": 1200,
+        "events": 11
+      },
+      {
+        "dir": "v2",
+        "file": "story.pcm",
+        "gain": 0.022,
+        "noise": 0.00018,
+        "activeBlocks": 1657,
+        "fastActive": 4,
+        "gapFast": 1084,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v3",
+        "file": "story.pcm",
+        "gain": 0.022,
+        "noise": 0.00018,
+        "activeBlocks": 1657,
+        "fastActive": 1,
+        "gapFast": 1080,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "story.pcm",
+        "gain": 0.003,
+        "noise": 0.00018,
+        "activeBlocks": 1657,
+        "fastActive": 199,
+        "gapFast": 1102,
+        "gapTotal": 1200,
+        "events": 13
+      },
+      {
+        "dir": "v3",
+        "file": "story.pcm",
+        "gain": 0.003,
+        "noise": 0.00018,
+        "activeBlocks": 1657,
+        "fastActive": 2,
+        "gapFast": 1084,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "story.pcm",
+        "gain": 0.00135,
+        "noise": 0.00018,
+        "activeBlocks": 1657,
+        "fastActive": 523,
+        "gapFast": 1128,
+        "gapTotal": 1200,
+        "events": 21
+      },
+      {
+        "dir": "v3",
+        "file": "story.pcm",
+        "gain": 0.00135,
+        "noise": 0.00018,
+        "activeBlocks": 1657,
+        "fastActive": 4,
+        "gapFast": 1088,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "story.pcm",
+        "gain": 0.00068,
+        "noise": 0.00018,
+        "activeBlocks": 1657,
+        "fastActive": 1657,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 1
+      },
+      {
+        "dir": "v3",
+        "file": "story.pcm",
+        "gain": 0.00068,
+        "noise": 0.00018,
+        "activeBlocks": 1657,
+        "fastActive": 16,
+        "gapFast": 1096,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v2",
+        "file": "story.pcm",
+        "gain": 0.022,
+        "noise": 0.00049,
+        "activeBlocks": 1657,
+        "fastActive": 4,
+        "gapFast": 1084,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v3",
+        "file": "story.pcm",
+        "gain": 0.022,
+        "noise": 0.00049,
+        "activeBlocks": 1657,
+        "fastActive": 0,
+        "gapFast": 1048,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "story.pcm",
+        "gain": 0.003,
+        "noise": 0.00049,
+        "activeBlocks": 1657,
+        "fastActive": 232,
+        "gapFast": 1108,
+        "gapTotal": 1200,
+        "events": 13
+      },
+      {
+        "dir": "v3",
+        "file": "story.pcm",
+        "gain": 0.003,
+        "noise": 0.00049,
+        "activeBlocks": 1657,
+        "fastActive": 2,
+        "gapFast": 1054,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "story.pcm",
+        "gain": 0.00135,
+        "noise": 0.00049,
+        "activeBlocks": 1657,
+        "fastActive": 702,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 23
+      },
+      {
+        "dir": "v3",
+        "file": "story.pcm",
+        "gain": 0.00135,
+        "noise": 0.00049,
+        "activeBlocks": 1657,
+        "fastActive": 11,
+        "gapFast": 1061,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v2",
+        "file": "story.pcm",
+        "gain": 0.00068,
+        "noise": 0.00049,
+        "activeBlocks": 1657,
+        "fastActive": 1657,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 1
+      },
+      {
+        "dir": "v3",
+        "file": "story.pcm",
+        "gain": 0.00068,
+        "noise": 0.00049,
+        "activeBlocks": 1657,
+        "fastActive": 25,
+        "gapFast": 1072,
+        "gapTotal": 1200,
+        "events": 9
+      },
+      {
+        "dir": "v2",
+        "file": "story.pcm",
+        "gain": 0.022,
+        "noise": 0.0008,
+        "activeBlocks": 1657,
+        "fastActive": 4,
+        "gapFast": 1084,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v3",
+        "file": "story.pcm",
+        "gain": 0.022,
+        "noise": 0.0008,
+        "activeBlocks": 1657,
+        "fastActive": 1,
+        "gapFast": 1045,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "story.pcm",
+        "gain": 0.003,
+        "noise": 0.0008,
+        "activeBlocks": 1657,
+        "fastActive": 323,
+        "gapFast": 1122,
+        "gapTotal": 1200,
+        "events": 17
+      },
+      {
+        "dir": "v3",
+        "file": "story.pcm",
+        "gain": 0.003,
+        "noise": 0.0008,
+        "activeBlocks": 1657,
+        "fastActive": 3,
+        "gapFast": 1052,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "story.pcm",
+        "gain": 0.00135,
+        "noise": 0.0008,
+        "activeBlocks": 1657,
+        "fastActive": 1385,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 9
+      },
+      {
+        "dir": "v3",
+        "file": "story.pcm",
+        "gain": 0.00135,
+        "noise": 0.0008,
+        "activeBlocks": 1657,
+        "fastActive": 16,
+        "gapFast": 1059,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v2",
+        "file": "story.pcm",
+        "gain": 0.022,
+        "noise": 0.0012,
+        "activeBlocks": 1657,
+        "fastActive": 4,
+        "gapFast": 1086,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v3",
+        "file": "story.pcm",
+        "gain": 0.022,
+        "noise": 0.0012,
+        "activeBlocks": 1657,
+        "fastActive": 1,
+        "gapFast": 1045,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "story.pcm",
+        "gain": 0.003,
+        "noise": 0.0012,
+        "activeBlocks": 1657,
+        "fastActive": 468,
+        "gapFast": 1131,
+        "gapTotal": 1200,
+        "events": 19
+      },
+      {
+        "dir": "v3",
+        "file": "story.pcm",
+        "gain": 0.003,
+        "noise": 0.0012,
+        "activeBlocks": 1657,
+        "fastActive": 5,
+        "gapFast": 1054,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v2",
+        "file": "story.pcm",
+        "gain": 0.00135,
+        "noise": 0.0012,
+        "activeBlocks": 1657,
+        "fastActive": 1657,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 1
+      },
+      {
+        "dir": "v3",
+        "file": "story.pcm",
+        "gain": 0.00135,
+        "noise": 0.0012,
+        "activeBlocks": 1657,
+        "fastActive": 19,
+        "gapFast": 1062,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v2",
+        "file": "story.pcm",
+        "gain": 0.022,
+        "noise": 0.00172,
+        "activeBlocks": 1657,
+        "fastActive": 6,
+        "gapFast": 1087,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v3",
+        "file": "story.pcm",
+        "gain": 0.022,
+        "noise": 0.00172,
+        "activeBlocks": 1657,
+        "fastActive": 1,
+        "gapFast": 992,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v2",
+        "file": "story.pcm",
+        "gain": 0.003,
+        "noise": 0.00172,
+        "activeBlocks": 1657,
+        "fastActive": 682,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 23
+      },
+      {
+        "dir": "v3",
+        "file": "story.pcm",
+        "gain": 0.003,
+        "noise": 0.00172,
+        "activeBlocks": 1657,
+        "fastActive": 8,
+        "gapFast": 1005,
+        "gapTotal": 1200,
+        "events": 9
+      }
+    ],
+    "maxloud": [
+      {
+        "dir": "v2",
+        "file": "guest.pcm",
+        "gain": 0.04,
+        "noise": 0.002,
+        "activeBlocks": 2162,
+        "fastActive": 13,
+        "gapFast": 1130,
+        "gapTotal": 1200,
+        "events": 9
+      },
+      {
+        "dir": "v3",
+        "file": "guest.pcm",
+        "gain": 0.04,
+        "noise": 0.002,
+        "activeBlocks": 2162,
+        "fastActive": 4,
+        "gapFast": 1130,
+        "gapTotal": 1200,
+        "events": 9
+      },
+      {
+        "dir": "v2",
+        "file": "guest.pcm",
+        "gain": 0.02,
+        "noise": 0.002,
+        "activeBlocks": 2162,
+        "fastActive": 47,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 9
+      },
+      {
+        "dir": "v3",
+        "file": "guest.pcm",
+        "gain": 0.02,
+        "noise": 0.002,
+        "activeBlocks": 2162,
+        "fastActive": 12,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 9
+      },
+      {
+        "dir": "v2",
+        "file": "guest.pcm",
+        "gain": 0.01,
+        "noise": 0.002,
+        "activeBlocks": 2162,
+        "fastActive": 207,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 15
+      },
+      {
+        "dir": "v3",
+        "file": "guest.pcm",
+        "gain": 0.01,
+        "noise": 0.002,
+        "activeBlocks": 2162,
+        "fastActive": 28,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 11
+      },
+      {
+        "dir": "v2",
+        "file": "guest.pcm",
+        "gain": 0.004,
+        "noise": 0.002,
+        "activeBlocks": 2162,
+        "fastActive": 678,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 25
+      },
+      {
+        "dir": "v3",
+        "file": "guest.pcm",
+        "gain": 0.004,
+        "noise": 0.002,
+        "activeBlocks": 2162,
+        "fastActive": 100,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 11
+      },
+      {
+        "dir": "v2",
+        "file": "guest.pcm",
+        "gain": 0.04,
+        "noise": 0.003,
+        "activeBlocks": 2162,
+        "fastActive": 13,
+        "gapFast": 1130,
+        "gapTotal": 1200,
+        "events": 9
+      },
+      {
+        "dir": "v3",
+        "file": "guest.pcm",
+        "gain": 0.04,
+        "noise": 0.003,
+        "activeBlocks": 2162,
+        "fastActive": 6,
+        "gapFast": 1130,
+        "gapTotal": 1200,
+        "events": 9
+      },
+      {
+        "dir": "v2",
+        "file": "guest.pcm",
+        "gain": 0.02,
+        "noise": 0.003,
+        "activeBlocks": 2162,
+        "fastActive": 65,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 11
+      },
+      {
+        "dir": "v3",
+        "file": "guest.pcm",
+        "gain": 0.02,
+        "noise": 0.003,
+        "activeBlocks": 2162,
+        "fastActive": 21,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 11
+      },
+      {
+        "dir": "v2",
+        "file": "guest.pcm",
+        "gain": 0.01,
+        "noise": 0.003,
+        "activeBlocks": 2162,
+        "fastActive": 276,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 19
+      },
+      {
+        "dir": "v3",
+        "file": "guest.pcm",
+        "gain": 0.01,
+        "noise": 0.003,
+        "activeBlocks": 2162,
+        "fastActive": 46,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 9
+      },
+      {
+        "dir": "v2",
+        "file": "guest.pcm",
+        "gain": 0.004,
+        "noise": 0.003,
+        "activeBlocks": 2162,
+        "fastActive": 1337,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 25
+      },
+      {
+        "dir": "v3",
+        "file": "guest.pcm",
+        "gain": 0.004,
+        "noise": 0.003,
+        "activeBlocks": 2162,
+        "fastActive": 179,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 13
+      },
+      {
+        "dir": "v2",
+        "file": "guest.pcm",
+        "gain": 0.04,
+        "noise": 0.004,
+        "activeBlocks": 2162,
+        "fastActive": 15,
+        "gapFast": 1130,
+        "gapTotal": 1200,
+        "events": 9
+      },
+      {
+        "dir": "v3",
+        "file": "guest.pcm",
+        "gain": 0.04,
+        "noise": 0.004,
+        "activeBlocks": 2162,
+        "fastActive": 9,
+        "gapFast": 1130,
+        "gapTotal": 1200,
+        "events": 9
+      },
+      {
+        "dir": "v2",
+        "file": "guest.pcm",
+        "gain": 0.02,
+        "noise": 0.004,
+        "activeBlocks": 2162,
+        "fastActive": 74,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 11
+      },
+      {
+        "dir": "v3",
+        "file": "guest.pcm",
+        "gain": 0.02,
+        "noise": 0.004,
+        "activeBlocks": 2162,
+        "fastActive": 26,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 11
+      },
+      {
+        "dir": "v2",
+        "file": "guest.pcm",
+        "gain": 0.01,
+        "noise": 0.004,
+        "activeBlocks": 2162,
+        "fastActive": 346,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 19
+      },
+      {
+        "dir": "v3",
+        "file": "guest.pcm",
+        "gain": 0.01,
+        "noise": 0.004,
+        "activeBlocks": 2162,
+        "fastActive": 70,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 9
+      },
+      {
+        "dir": "v2",
+        "file": "guest.pcm",
+        "gain": 0.004,
+        "noise": 0.004,
+        "activeBlocks": 2162,
+        "fastActive": 2058,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v3",
+        "file": "guest.pcm",
+        "gain": 0.004,
+        "noise": 0.004,
+        "activeBlocks": 2162,
+        "fastActive": 259,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 15
+      },
+      {
+        "dir": "v2",
+        "file": "guest.pcm",
+        "gain": 0.04,
+        "noise": 0.006,
+        "activeBlocks": 2162,
+        "fastActive": 17,
+        "gapFast": 1118,
+        "gapTotal": 1200,
+        "events": 9
+      },
+      {
+        "dir": "v3",
+        "file": "guest.pcm",
+        "gain": 0.04,
+        "noise": 0.006,
+        "activeBlocks": 2162,
+        "fastActive": 12,
+        "gapFast": 1117,
+        "gapTotal": 1200,
+        "events": 9
+      },
+      {
+        "dir": "v2",
+        "file": "guest.pcm",
+        "gain": 0.02,
+        "noise": 0.006,
+        "activeBlocks": 2162,
+        "fastActive": 61,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 9
+      },
+      {
+        "dir": "v3",
+        "file": "guest.pcm",
+        "gain": 0.02,
+        "noise": 0.006,
+        "activeBlocks": 2162,
+        "fastActive": 38,
+        "gapFast": 1136,
+        "gapTotal": 1200,
+        "events": 9
+      },
+      {
+        "dir": "v2",
+        "file": "guest.pcm",
+        "gain": 0.01,
+        "noise": 0.006,
+        "activeBlocks": 2162,
+        "fastActive": 257,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 15
+      },
+      {
+        "dir": "v3",
+        "file": "guest.pcm",
+        "gain": 0.01,
+        "noise": 0.006,
+        "activeBlocks": 2162,
+        "fastActive": 140,
+        "gapFast": 1136,
+        "gapTotal": 1200,
+        "events": 11
+      },
+      {
+        "dir": "v2",
+        "file": "guest.pcm",
+        "gain": 0.04,
+        "noise": 0.008,
+        "activeBlocks": 2162,
+        "fastActive": 14,
+        "gapFast": 1092,
+        "gapTotal": 1200,
+        "events": 9
+      },
+      {
+        "dir": "v3",
+        "file": "guest.pcm",
+        "gain": 0.04,
+        "noise": 0.008,
+        "activeBlocks": 2162,
+        "fastActive": 13,
+        "gapFast": 1092,
+        "gapTotal": 1200,
+        "events": 9
+      },
+      {
+        "dir": "v2",
+        "file": "guest.pcm",
+        "gain": 0.02,
+        "noise": 0.008,
+        "activeBlocks": 2162,
+        "fastActive": 29,
+        "gapFast": 1136,
+        "gapTotal": 1200,
+        "events": 9
+      },
+      {
+        "dir": "v3",
+        "file": "guest.pcm",
+        "gain": 0.02,
+        "noise": 0.008,
+        "activeBlocks": 2162,
+        "fastActive": 26,
+        "gapFast": 1136,
+        "gapTotal": 1200,
+        "events": 9
+      },
+      {
+        "dir": "v2",
+        "file": "guest.pcm",
+        "gain": 0.01,
+        "noise": 0.008,
+        "activeBlocks": 2162,
+        "fastActive": 176,
+        "gapFast": 1136,
+        "gapTotal": 1200,
+        "events": 9
+      },
+      {
+        "dir": "v3",
+        "file": "guest.pcm",
+        "gain": 0.01,
+        "noise": 0.008,
+        "activeBlocks": 2162,
+        "fastActive": 173,
+        "gapFast": 1136,
+        "gapTotal": 1200,
+        "events": 9
+      },
+      {
+        "dir": "v2",
+        "file": "host.pcm",
+        "gain": 0.04,
+        "noise": 0.002,
+        "activeBlocks": 1590,
+        "fastActive": 5,
+        "gapFast": 1085,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v3",
+        "file": "host.pcm",
+        "gain": 0.04,
+        "noise": 0.002,
+        "activeBlocks": 1590,
+        "fastActive": 1,
+        "gapFast": 1085,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "host.pcm",
+        "gain": 0.02,
+        "noise": 0.002,
+        "activeBlocks": 1590,
+        "fastActive": 11,
+        "gapFast": 1094,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v3",
+        "file": "host.pcm",
+        "gain": 0.02,
+        "noise": 0.002,
+        "activeBlocks": 1590,
+        "fastActive": 2,
+        "gapFast": 1091,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "host.pcm",
+        "gain": 0.01,
+        "noise": 0.002,
+        "activeBlocks": 1590,
+        "fastActive": 15,
+        "gapFast": 1122,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v3",
+        "file": "host.pcm",
+        "gain": 0.01,
+        "noise": 0.002,
+        "activeBlocks": 1590,
+        "fastActive": 7,
+        "gapFast": 1095,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "host.pcm",
+        "gain": 0.004,
+        "noise": 0.002,
+        "activeBlocks": 1590,
+        "fastActive": 382,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 19
+      },
+      {
+        "dir": "v3",
+        "file": "host.pcm",
+        "gain": 0.004,
+        "noise": 0.002,
+        "activeBlocks": 1590,
+        "fastActive": 14,
+        "gapFast": 1105,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "host.pcm",
+        "gain": 0.04,
+        "noise": 0.003,
+        "activeBlocks": 1590,
+        "fastActive": 8,
+        "gapFast": 1085,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v3",
+        "file": "host.pcm",
+        "gain": 0.04,
+        "noise": 0.003,
+        "activeBlocks": 1590,
+        "fastActive": 2,
+        "gapFast": 1085,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "host.pcm",
+        "gain": 0.02,
+        "noise": 0.003,
+        "activeBlocks": 1590,
+        "fastActive": 13,
+        "gapFast": 1093,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v3",
+        "file": "host.pcm",
+        "gain": 0.02,
+        "noise": 0.003,
+        "activeBlocks": 1590,
+        "fastActive": 5,
+        "gapFast": 1092,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "host.pcm",
+        "gain": 0.01,
+        "noise": 0.003,
+        "activeBlocks": 1590,
+        "fastActive": 18,
+        "gapFast": 1121,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v3",
+        "file": "host.pcm",
+        "gain": 0.01,
+        "noise": 0.003,
+        "activeBlocks": 1590,
+        "fastActive": 10,
+        "gapFast": 1098,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "host.pcm",
+        "gain": 0.004,
+        "noise": 0.003,
+        "activeBlocks": 1590,
+        "fastActive": 1353,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 9
+      },
+      {
+        "dir": "v3",
+        "file": "host.pcm",
+        "gain": 0.004,
+        "noise": 0.003,
+        "activeBlocks": 1590,
+        "fastActive": 17,
+        "gapFast": 1113,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "host.pcm",
+        "gain": 0.04,
+        "noise": 0.004,
+        "activeBlocks": 1590,
+        "fastActive": 10,
+        "gapFast": 1085,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v3",
+        "file": "host.pcm",
+        "gain": 0.04,
+        "noise": 0.004,
+        "activeBlocks": 1590,
+        "fastActive": 2,
+        "gapFast": 1085,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "host.pcm",
+        "gain": 0.02,
+        "noise": 0.004,
+        "activeBlocks": 1590,
+        "fastActive": 15,
+        "gapFast": 1092,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v3",
+        "file": "host.pcm",
+        "gain": 0.02,
+        "noise": 0.004,
+        "activeBlocks": 1590,
+        "fastActive": 7,
+        "gapFast": 1092,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "host.pcm",
+        "gain": 0.01,
+        "noise": 0.004,
+        "activeBlocks": 1590,
+        "fastActive": 22,
+        "gapFast": 1119,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v3",
+        "file": "host.pcm",
+        "gain": 0.01,
+        "noise": 0.004,
+        "activeBlocks": 1590,
+        "fastActive": 13,
+        "gapFast": 1102,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "host.pcm",
+        "gain": 0.004,
+        "noise": 0.004,
+        "activeBlocks": 1590,
+        "fastActive": 1590,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 1
+      },
+      {
+        "dir": "v3",
+        "file": "host.pcm",
+        "gain": 0.004,
+        "noise": 0.004,
+        "activeBlocks": 1590,
+        "fastActive": 20,
+        "gapFast": 1121,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "host.pcm",
+        "gain": 0.04,
+        "noise": 0.006,
+        "activeBlocks": 1590,
+        "fastActive": 11,
+        "gapFast": 1083,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v3",
+        "file": "host.pcm",
+        "gain": 0.04,
+        "noise": 0.006,
+        "activeBlocks": 1590,
+        "fastActive": 5,
+        "gapFast": 1082,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "host.pcm",
+        "gain": 0.02,
+        "noise": 0.006,
+        "activeBlocks": 1590,
+        "fastActive": 16,
+        "gapFast": 1090,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v3",
+        "file": "host.pcm",
+        "gain": 0.02,
+        "noise": 0.006,
+        "activeBlocks": 1590,
+        "fastActive": 10,
+        "gapFast": 1089,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "host.pcm",
+        "gain": 0.01,
+        "noise": 0.006,
+        "activeBlocks": 1590,
+        "fastActive": 24,
+        "gapFast": 1110,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v3",
+        "file": "host.pcm",
+        "gain": 0.01,
+        "noise": 0.006,
+        "activeBlocks": 1590,
+        "fastActive": 16,
+        "gapFast": 1106,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "host.pcm",
+        "gain": 0.04,
+        "noise": 0.008,
+        "activeBlocks": 1590,
+        "fastActive": 9,
+        "gapFast": 1080,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v3",
+        "file": "host.pcm",
+        "gain": 0.04,
+        "noise": 0.008,
+        "activeBlocks": 1590,
+        "fastActive": 7,
+        "gapFast": 1080,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "host.pcm",
+        "gain": 0.02,
+        "noise": 0.008,
+        "activeBlocks": 1590,
+        "fastActive": 14,
+        "gapFast": 1086,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v3",
+        "file": "host.pcm",
+        "gain": 0.02,
+        "noise": 0.008,
+        "activeBlocks": 1590,
+        "fastActive": 13,
+        "gapFast": 1086,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "host.pcm",
+        "gain": 0.01,
+        "noise": 0.008,
+        "activeBlocks": 1590,
+        "fastActive": 19,
+        "gapFast": 1097,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v3",
+        "file": "host.pcm",
+        "gain": 0.01,
+        "noise": 0.008,
+        "activeBlocks": 1590,
+        "fastActive": 18,
+        "gapFast": 1097,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "reply.pcm",
+        "gain": 0.04,
+        "noise": 0.002,
+        "activeBlocks": 1081,
+        "fastActive": 6,
+        "gapFast": 1079,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v3",
+        "file": "reply.pcm",
+        "gain": 0.04,
+        "noise": 0.002,
+        "activeBlocks": 1081,
+        "fastActive": 2,
+        "gapFast": 1079,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "reply.pcm",
+        "gain": 0.02,
+        "noise": 0.002,
+        "activeBlocks": 1081,
+        "fastActive": 12,
+        "gapFast": 1084,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v3",
+        "file": "reply.pcm",
+        "gain": 0.02,
+        "noise": 0.002,
+        "activeBlocks": 1081,
+        "fastActive": 3,
+        "gapFast": 1080,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "reply.pcm",
+        "gain": 0.01,
+        "noise": 0.002,
+        "activeBlocks": 1081,
+        "fastActive": 37,
+        "gapFast": 1108,
+        "gapTotal": 1200,
+        "events": 9
+      },
+      {
+        "dir": "v3",
+        "file": "reply.pcm",
+        "gain": 0.01,
+        "noise": 0.002,
+        "activeBlocks": 1081,
+        "fastActive": 7,
+        "gapFast": 1084,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "reply.pcm",
+        "gain": 0.004,
+        "noise": 0.002,
+        "activeBlocks": 1081,
+        "fastActive": 190,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 15
+      },
+      {
+        "dir": "v3",
+        "file": "reply.pcm",
+        "gain": 0.004,
+        "noise": 0.002,
+        "activeBlocks": 1081,
+        "fastActive": 35,
+        "gapFast": 1086,
+        "gapTotal": 1200,
+        "events": 9
+      },
+      {
+        "dir": "v2",
+        "file": "reply.pcm",
+        "gain": 0.04,
+        "noise": 0.003,
+        "activeBlocks": 1081,
+        "fastActive": 7,
+        "gapFast": 1079,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v3",
+        "file": "reply.pcm",
+        "gain": 0.04,
+        "noise": 0.003,
+        "activeBlocks": 1081,
+        "fastActive": 2,
+        "gapFast": 1079,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "reply.pcm",
+        "gain": 0.02,
+        "noise": 0.003,
+        "activeBlocks": 1081,
+        "fastActive": 18,
+        "gapFast": 1084,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v3",
+        "file": "reply.pcm",
+        "gain": 0.02,
+        "noise": 0.003,
+        "activeBlocks": 1081,
+        "fastActive": 6,
+        "gapFast": 1081,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "reply.pcm",
+        "gain": 0.01,
+        "noise": 0.003,
+        "activeBlocks": 1081,
+        "fastActive": 55,
+        "gapFast": 1104,
+        "gapTotal": 1200,
+        "events": 9
+      },
+      {
+        "dir": "v3",
+        "file": "reply.pcm",
+        "gain": 0.01,
+        "noise": 0.003,
+        "activeBlocks": 1081,
+        "fastActive": 14,
+        "gapFast": 1084,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "reply.pcm",
+        "gain": 0.004,
+        "noise": 0.003,
+        "activeBlocks": 1081,
+        "fastActive": 847,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 9
+      },
+      {
+        "dir": "v3",
+        "file": "reply.pcm",
+        "gain": 0.004,
+        "noise": 0.003,
+        "activeBlocks": 1081,
+        "fastActive": 47,
+        "gapFast": 1090,
+        "gapTotal": 1200,
+        "events": 9
+      },
+      {
+        "dir": "v2",
+        "file": "reply.pcm",
+        "gain": 0.04,
+        "noise": 0.004,
+        "activeBlocks": 1081,
+        "fastActive": 11,
+        "gapFast": 1079,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v3",
+        "file": "reply.pcm",
+        "gain": 0.04,
+        "noise": 0.004,
+        "activeBlocks": 1081,
+        "fastActive": 3,
+        "gapFast": 1079,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "reply.pcm",
+        "gain": 0.02,
+        "noise": 0.004,
+        "activeBlocks": 1081,
+        "fastActive": 37,
+        "gapFast": 1082,
+        "gapTotal": 1200,
+        "events": 9
+      },
+      {
+        "dir": "v3",
+        "file": "reply.pcm",
+        "gain": 0.02,
+        "noise": 0.004,
+        "activeBlocks": 1081,
+        "fastActive": 7,
+        "gapFast": 1081,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "reply.pcm",
+        "gain": 0.01,
+        "noise": 0.004,
+        "activeBlocks": 1081,
+        "fastActive": 90,
+        "gapFast": 1104,
+        "gapTotal": 1200,
+        "events": 9
+      },
+      {
+        "dir": "v3",
+        "file": "reply.pcm",
+        "gain": 0.01,
+        "noise": 0.004,
+        "activeBlocks": 1081,
+        "fastActive": 16,
+        "gapFast": 1085,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "reply.pcm",
+        "gain": 0.004,
+        "noise": 0.004,
+        "activeBlocks": 1081,
+        "fastActive": 1081,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 1
+      },
+      {
+        "dir": "v3",
+        "file": "reply.pcm",
+        "gain": 0.004,
+        "noise": 0.004,
+        "activeBlocks": 1081,
+        "fastActive": 82,
+        "gapFast": 1104,
+        "gapTotal": 1200,
+        "events": 9
+      },
+      {
+        "dir": "v2",
+        "file": "reply.pcm",
+        "gain": 0.04,
+        "noise": 0.006,
+        "activeBlocks": 1081,
+        "fastActive": 14,
+        "gapFast": 1078,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v3",
+        "file": "reply.pcm",
+        "gain": 0.04,
+        "noise": 0.006,
+        "activeBlocks": 1081,
+        "fastActive": 6,
+        "gapFast": 1077,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "reply.pcm",
+        "gain": 0.02,
+        "noise": 0.006,
+        "activeBlocks": 1081,
+        "fastActive": 38,
+        "gapFast": 1081,
+        "gapTotal": 1200,
+        "events": 9
+      },
+      {
+        "dir": "v3",
+        "file": "reply.pcm",
+        "gain": 0.02,
+        "noise": 0.006,
+        "activeBlocks": 1081,
+        "fastActive": 14,
+        "gapFast": 1080,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "reply.pcm",
+        "gain": 0.01,
+        "noise": 0.006,
+        "activeBlocks": 1081,
+        "fastActive": 88,
+        "gapFast": 1090,
+        "gapTotal": 1200,
+        "events": 9
+      },
+      {
+        "dir": "v3",
+        "file": "reply.pcm",
+        "gain": 0.01,
+        "noise": 0.006,
+        "activeBlocks": 1081,
+        "fastActive": 38,
+        "gapFast": 1088,
+        "gapTotal": 1200,
+        "events": 9
+      },
+      {
+        "dir": "v2",
+        "file": "reply.pcm",
+        "gain": 0.04,
+        "noise": 0.008,
+        "activeBlocks": 1081,
+        "fastActive": 8,
+        "gapFast": 1075,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v3",
+        "file": "reply.pcm",
+        "gain": 0.04,
+        "noise": 0.008,
+        "activeBlocks": 1081,
+        "fastActive": 7,
+        "gapFast": 1075,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "reply.pcm",
+        "gain": 0.02,
+        "noise": 0.008,
+        "activeBlocks": 1081,
+        "fastActive": 20,
+        "gapFast": 1079,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v3",
+        "file": "reply.pcm",
+        "gain": 0.02,
+        "noise": 0.008,
+        "activeBlocks": 1081,
+        "fastActive": 16,
+        "gapFast": 1079,
+        "gapTotal": 1200,
+        "events": 5
+      },
+      {
+        "dir": "v2",
+        "file": "reply.pcm",
+        "gain": 0.01,
+        "noise": 0.008,
+        "activeBlocks": 1081,
+        "fastActive": 54,
+        "gapFast": 1084,
+        "gapTotal": 1200,
+        "events": 9
+      },
+      {
+        "dir": "v3",
+        "file": "reply.pcm",
+        "gain": 0.01,
+        "noise": 0.008,
+        "activeBlocks": 1081,
+        "fastActive": 49,
+        "gapFast": 1084,
+        "gapTotal": 1200,
+        "events": 9
+      },
+      {
+        "dir": "v2",
+        "file": "slow.pcm",
+        "gain": 0.04,
+        "noise": 0.002,
+        "activeBlocks": 1503,
+        "fastActive": 10,
+        "gapFast": 1084,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v3",
+        "file": "slow.pcm",
+        "gain": 0.04,
+        "noise": 0.002,
+        "activeBlocks": 1503,
+        "fastActive": 3,
+        "gapFast": 1080,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v2",
+        "file": "slow.pcm",
+        "gain": 0.02,
+        "noise": 0.002,
+        "activeBlocks": 1503,
+        "fastActive": 17,
+        "gapFast": 1090,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v3",
+        "file": "slow.pcm",
+        "gain": 0.02,
+        "noise": 0.002,
+        "activeBlocks": 1503,
+        "fastActive": 8,
+        "gapFast": 1084,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v2",
+        "file": "slow.pcm",
+        "gain": 0.01,
+        "noise": 0.002,
+        "activeBlocks": 1503,
+        "fastActive": 30,
+        "gapFast": 1099,
+        "gapTotal": 1200,
+        "events": 9
+      },
+      {
+        "dir": "v3",
+        "file": "slow.pcm",
+        "gain": 0.01,
+        "noise": 0.002,
+        "activeBlocks": 1503,
+        "fastActive": 13,
+        "gapFast": 1087,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v2",
+        "file": "slow.pcm",
+        "gain": 0.004,
+        "noise": 0.002,
+        "activeBlocks": 1503,
+        "fastActive": 368,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 17
+      },
+      {
+        "dir": "v3",
+        "file": "slow.pcm",
+        "gain": 0.004,
+        "noise": 0.002,
+        "activeBlocks": 1503,
+        "fastActive": 26,
+        "gapFast": 1094,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v2",
+        "file": "slow.pcm",
+        "gain": 0.04,
+        "noise": 0.003,
+        "activeBlocks": 1503,
+        "fastActive": 13,
+        "gapFast": 1087,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v3",
+        "file": "slow.pcm",
+        "gain": 0.04,
+        "noise": 0.003,
+        "activeBlocks": 1503,
+        "fastActive": 5,
+        "gapFast": 1081,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v2",
+        "file": "slow.pcm",
+        "gain": 0.02,
+        "noise": 0.003,
+        "activeBlocks": 1503,
+        "fastActive": 22,
+        "gapFast": 1091,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v3",
+        "file": "slow.pcm",
+        "gain": 0.02,
+        "noise": 0.003,
+        "activeBlocks": 1503,
+        "fastActive": 11,
+        "gapFast": 1085,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v2",
+        "file": "slow.pcm",
+        "gain": 0.01,
+        "noise": 0.003,
+        "activeBlocks": 1503,
+        "fastActive": 48,
+        "gapFast": 1105,
+        "gapTotal": 1200,
+        "events": 9
+      },
+      {
+        "dir": "v3",
+        "file": "slow.pcm",
+        "gain": 0.01,
+        "noise": 0.003,
+        "activeBlocks": 1503,
+        "fastActive": 18,
+        "gapFast": 1088,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v2",
+        "file": "slow.pcm",
+        "gain": 0.004,
+        "noise": 0.003,
+        "activeBlocks": 1503,
+        "fastActive": 1068,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 15
+      },
+      {
+        "dir": "v3",
+        "file": "slow.pcm",
+        "gain": 0.004,
+        "noise": 0.003,
+        "activeBlocks": 1503,
+        "fastActive": 37,
+        "gapFast": 1098,
+        "gapTotal": 1200,
+        "events": 9
+      },
+      {
+        "dir": "v2",
+        "file": "slow.pcm",
+        "gain": 0.04,
+        "noise": 0.004,
+        "activeBlocks": 1503,
+        "fastActive": 17,
+        "gapFast": 1087,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v3",
+        "file": "slow.pcm",
+        "gain": 0.04,
+        "noise": 0.004,
+        "activeBlocks": 1503,
+        "fastActive": 7,
+        "gapFast": 1083,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v2",
+        "file": "slow.pcm",
+        "gain": 0.02,
+        "noise": 0.004,
+        "activeBlocks": 1503,
+        "fastActive": 27,
+        "gapFast": 1094,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v3",
+        "file": "slow.pcm",
+        "gain": 0.02,
+        "noise": 0.004,
+        "activeBlocks": 1503,
+        "fastActive": 12,
+        "gapFast": 1087,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v2",
+        "file": "slow.pcm",
+        "gain": 0.01,
+        "noise": 0.004,
+        "activeBlocks": 1503,
+        "fastActive": 95,
+        "gapFast": 1112,
+        "gapTotal": 1200,
+        "events": 15
+      },
+      {
+        "dir": "v3",
+        "file": "slow.pcm",
+        "gain": 0.01,
+        "noise": 0.004,
+        "activeBlocks": 1503,
+        "fastActive": 21,
+        "gapFast": 1091,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v2",
+        "file": "slow.pcm",
+        "gain": 0.004,
+        "noise": 0.004,
+        "activeBlocks": 1503,
+        "fastActive": 1503,
+        "gapFast": 1137,
+        "gapTotal": 1200,
+        "events": 1
+      },
+      {
+        "dir": "v3",
+        "file": "slow.pcm",
+        "gain": 0.004,
+        "noise": 0.004,
+        "activeBlocks": 1503,
+        "fastActive": 91,
+        "gapFast": 1105,
+        "gapTotal": 1200,
+        "events": 15
+      },
+      {
+        "dir": "v2",
+        "file": "slow.pcm",
+        "gain": 0.04,
+        "noise": 0.006,
+        "activeBlocks": 1503,
+        "fastActive": 19,
+        "gapFast": 1087,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v3",
+        "file": "slow.pcm",
+        "gain": 0.04,
+        "noise": 0.006,
+        "activeBlocks": 1503,
+        "fastActive": 11,
+        "gapFast": 1083,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v2",
+        "file": "slow.pcm",
+        "gain": 0.02,
+        "noise": 0.006,
+        "activeBlocks": 1503,
+        "fastActive": 28,
+        "gapFast": 1091,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v3",
+        "file": "slow.pcm",
+        "gain": 0.02,
+        "noise": 0.006,
+        "activeBlocks": 1503,
+        "fastActive": 18,
+        "gapFast": 1087,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v2",
+        "file": "slow.pcm",
+        "gain": 0.01,
+        "noise": 0.006,
+        "activeBlocks": 1503,
+        "fastActive": 91,
+        "gapFast": 1108,
+        "gapTotal": 1200,
+        "events": 15
+      },
+      {
+        "dir": "v3",
+        "file": "slow.pcm",
+        "gain": 0.01,
+        "noise": 0.006,
+        "activeBlocks": 1503,
+        "fastActive": 27,
+        "gapFast": 1094,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v2",
+        "file": "slow.pcm",
+        "gain": 0.04,
+        "noise": 0.008,
+        "activeBlocks": 1503,
+        "fastActive": 14,
+        "gapFast": 1083,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v3",
+        "file": "slow.pcm",
+        "gain": 0.04,
+        "noise": 0.008,
+        "activeBlocks": 1503,
+        "fastActive": 12,
+        "gapFast": 1083,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v2",
+        "file": "slow.pcm",
+        "gain": 0.02,
+        "noise": 0.008,
+        "activeBlocks": 1503,
+        "fastActive": 24,
+        "gapFast": 1087,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v3",
+        "file": "slow.pcm",
+        "gain": 0.02,
+        "noise": 0.008,
+        "activeBlocks": 1503,
+        "fastActive": 21,
+        "gapFast": 1087,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v2",
+        "file": "slow.pcm",
+        "gain": 0.01,
+        "noise": 0.008,
+        "activeBlocks": 1503,
+        "fastActive": 60,
+        "gapFast": 1098,
+        "gapTotal": 1200,
+        "events": 7
+      },
+      {
+        "dir": "v3",
+        "file": "slow.pcm",
+        "gain": 0.01,
+        "noise": 0.008,
+        "activeBlocks": 1503,
+        "fastActive": 36,
+        "gapFast": 1098,
+        "gapTotal": 1200,
+        "events": 7
+      }
+    ]
+  },
+  "earlierBrowserTests": {
+    "chromeForTesting": "159.0.8154.6",
+    "note": "v3 before the final high-slider adjustment. The popup and player selection code did not change. Only the detector, its wrapper and the controller passing gain changed after the last complete browser check.",
+    "differentFiles": {
+      "chunks/356.js": "03ccae07a7ae01fb0cc8e7e49fae8ce875d4d32d67282c03dd7b221fcb74f1de",
+      "chunks/444.js": "b166bb6583e443ff623f70434795df977ee7b50d18d195201a43474fd5e50423",
+      "content/SilenceDetectorProcessor.js": "5ffdc600edcd7983e65f288292358ea44da102a28a99244139caae4743265040"
+    },
+    "offlineRender": [
+      {
+        "events": 119,
+        "ms": 467.6,
+        "n": 0,
+        "ver": 2
+      },
+      {
+        "events": 119,
+        "ms": 188.1,
+        "n": 0,
+        "ver": 3
+      },
+      {
+        "events": 0,
+        "ms": 63.3,
+        "n": 0,
+        "ver": 0
+      },
+      {
+        "events": 119,
+        "ms": 160.1,
+        "n": 1,
+        "ver": 3
+      },
+      {
+        "events": 119,
+        "ms": 327.9,
+        "n": 1,
+        "ver": 2
+      },
+      {
+        "events": 0,
+        "ms": 51.8,
+        "n": 1,
+        "ver": 0
+      },
+      {
+        "events": 119,
+        "ms": 311.9,
+        "n": 2,
+        "ver": 2
+      },
+      {
+        "events": 119,
+        "ms": 168.6,
+        "n": 2,
+        "ver": 3
+      },
+      {
+        "events": 0,
+        "ms": 56.5,
+        "n": 2,
+        "ver": 0
+      },
+      {
+        "events": 119,
+        "ms": 226.5,
+        "n": 3,
+        "ver": 3
+      },
+      {
+        "events": 119,
+        "ms": 334.8,
+        "n": 3,
+        "ver": 2
+      },
+      {
+        "events": 0,
+        "ms": 50.5,
+        "n": 3,
+        "ver": 0
+      },
+      {
+        "events": 119,
+        "ms": 285.7,
+        "n": 4,
+        "ver": 2
+      },
+      {
+        "events": 119,
+        "ms": 126.4,
+        "n": 4,
+        "ver": 3
+      },
+      {
+        "events": 0,
+        "ms": 51.2,
+        "n": 4,
+        "ver": 0
+      },
+      {
+        "events": 119,
+        "ms": 131.9,
+        "n": 5,
+        "ver": 3
+      },
+      {
+        "events": 119,
+        "ms": 352.3,
+        "n": 5,
+        "ver": 2
+      },
+      {
+        "events": 0,
+        "ms": 57.1,
+        "n": 5,
+        "ver": 0
+      },
+      {
+        "events": 119,
+        "ms": 419.3,
+        "n": 6,
+        "ver": 2
+      },
+      {
+        "events": 119,
+        "ms": 149.7,
+        "n": 6,
+        "ver": 3
+      },
+      {
+        "events": 0,
+        "ms": 51.6,
+        "n": 6,
+        "ver": 0
+      },
+      {
+        "events": 119,
+        "ms": 173,
+        "n": 7,
+        "ver": 3
+      },
+      {
+        "events": 119,
+        "ms": 450.6,
+        "n": 7,
+        "ver": 2
+      },
+      {
+        "events": 0,
+        "ms": 53.5,
+        "n": 7,
+        "ver": 0
+      },
+      {
+        "events": 119,
+        "ms": 292.4,
+        "n": 8,
+        "ver": 2
+      },
+      {
+        "events": 119,
+        "ms": 139.4,
+        "n": 8,
+        "ver": 3
+      },
+      {
+        "events": 0,
+        "ms": 56.3,
+        "n": 8,
+        "ver": 0
+      }
+    ],
+    "lifecycle": {
+      "v2": {
+        "cosmeticWrites": 24,
+        "customFast": 3,
+        "pauseAtSelected": true,
+        "handoffRates": [
+          1,
+          1,
+          1.25
+        ],
+        "offRates": [
+          1,
+          1,
+          1
+        ],
+        "finalRates": [
+          1,
+          1,
+          1
+        ],
+        "loads": 24,
+        "exceptions": []
+      },
+      "v3": {
+        "cosmeticWrites": 0,
+        "customFast": 3,
+        "pauseAtSelected": true,
+        "handoffRates": [
+          1,
+          1,
+          1.25
+        ],
+        "offRates": [
+          1,
+          1,
+          1
+        ],
+        "finalRates": [
+          1,
+          1,
+          1
+        ],
+        "loads": 1,
+        "exceptions": []
+      },
+      "v3FirstLoadFails": {
+        "nativeContinued": true,
+        "recovered": true,
+        "loads": 2,
+        "exceptions": []
+      }
+    },
+    "overlap": {
+      "v2": {
+        "active": true,
+        "audibleTakesOver": true,
+        "mainRestored": false,
+        "rates": [
+          1,
+          1.002
+        ],
+        "zeroPreviewIgnored": false
+      },
+      "v3": {
+        "active": true,
+        "audibleTakesOver": true,
+        "mainRestored": true,
+        "rates": [
+          2.4,
+          1
+        ],
+        "zeroPreviewIgnored": true
+      }
+    },
+    "player": {
+      "lowVolume": {
+        "firstProtected": true,
+        "log": [
+          [
+            0.021,
+            1.002
+          ],
+          [
+            0.021,
+            1.002
+          ],
+          [
+            4.366,
+            2.4
+          ],
+          [
+            6.004,
+            1.002
+          ]
+        ],
+        "nextProtected": true,
+        "pauseCompressed": true
+      },
+      "remute": {
+        "detectedAgain": true,
+        "gapAccelerated": true,
+        "log": [
+          [
+            0,
+            1.002,
+            false,
+            1
+          ],
+          [
+            0,
+            1.002,
+            false,
+            1
+          ],
+          [
+            3.393,
+            2.4,
+            false,
+            1
+          ],
+          [
+            3.903,
+            1.002,
+            true,
+            1
+          ],
+          [
+            4.463,
+            2.4,
+            false,
+            1
+          ],
+          [
+            6.034,
+            1.002,
+            false,
+            1
+          ]
+        ],
+        "mutedSpeechNormal": true,
+        "noStaleRate": true,
+        "restoredOnMute": true,
+        "speechOnUnmuteNormal": true,
+        "zeroVolumeNormal": true
+      },
+      "podcast": {
+        "log": [
+          [
+            0,
+            1.002
+          ],
+          [
+            0,
+            1.002
+          ],
+          [
+            3.893,
+            2.4
+          ],
+          [
+            5.8,
+            1.002
+          ],
+          [
+            7.397,
+            2.4
+          ],
+          [
+            7.731,
+            1.002
+          ]
+        ],
+        "longGapFaster": true,
+        "nextGapFaster": true,
+        "pauseAtRegularSpeed": true,
+        "quietPreserved": true,
+        "seekAtRegularSpeed": true,
+        "shortGapPreserved": true,
+        "speechRestored": true
+      },
+      "switch": {
+        "initialSilence": true,
+        "newSilence": true,
+        "newSpeech": true,
+        "restartedAtNormalSpeed": true,
+        "resumedSilence": true
+      },
+      "unmute": {
+        "lateMute": true,
+        "plain": true,
+        "volumeWhileMuted": true
+      }
+    },
+    "playback": {
+      "standard": {
+        "v2": [
+          {
+            "elapsedMs": 8117,
+            "gapFastMs": 2875,
+            "log": [
+              [
+                0.021,
+                1.002
+              ],
+              [
+                0.021,
+                1.002
+              ],
+              [
+                5.688,
+                2.4
+              ],
+              [
+                8.565,
+                1.002
+              ]
+            ],
+            "overrunMs": 2,
+            "speechFastMs": 0
+          },
+          {
+            "elapsedMs": 8010,
+            "gapFastMs": 2808,
+            "log": [
+              [
+                0,
+                1.002
+              ],
+              [
+                0,
+                1.002
+              ],
+              [
+                5.755,
+                2.4
+              ],
+              [
+                8.571,
+                1.002
+              ]
+            ],
+            "overrunMs": 8,
+            "speechFastMs": 0
+          },
+          {
+            "elapsedMs": 8020,
+            "gapFastMs": 2877,
+            "log": [
+              [
+                0,
+                1.002
+              ],
+              [
+                0,
+                1.002
+              ],
+              [
+                5.686,
+                2.4
+              ],
+              [
+                8.566,
+                1.002
+              ]
+            ],
+            "overrunMs": 3,
+            "speechFastMs": 0
+          },
+          {
+            "elapsedMs": 7899,
+            "gapFastMs": 2877,
+            "log": [
+              [
+                0.005,
+                1.002
+              ],
+              [
+                0.005,
+                1.002
+              ],
+              [
+                5.686,
+                2.4
+              ],
+              [
+                8.564,
+                1.002
+              ]
+            ],
+            "overrunMs": 1,
+            "speechFastMs": 0
+          },
+          {
+            "elapsedMs": 7848,
+            "gapFastMs": 2877,
+            "log": [
+              [
+                0,
+                1.002
+              ],
+              [
+                0,
+                1.002
+              ],
+              [
+                5.686,
+                2.4
+              ],
+              [
+                8.564,
+                1.002
+              ]
+            ],
+            "overrunMs": 1,
+            "speechFastMs": 0
+          }
+        ],
+        "v3": [
+          {
+            "elapsedMs": 8180,
+            "gapFastMs": 2815,
+            "log": [
+              [
+                0.021,
+                1.002
+              ],
+              [
+                0.021,
+                1.002
+              ],
+              [
+                5.748,
+                2.4
+              ],
+              [
+                8.586,
+                1.002
+              ]
+            ],
+            "overrunMs": 23,
+            "speechFastMs": 0
+          },
+          {
+            "elapsedMs": 7930,
+            "gapFastMs": 2887,
+            "log": [
+              [
+                0,
+                1.002
+              ],
+              [
+                0,
+                1.002
+              ],
+              [
+                5.676,
+                2.4
+              ],
+              [
+                8.591,
+                1.002
+              ]
+            ],
+            "overrunMs": 28,
+            "speechFastMs": 0
+          },
+          {
+            "elapsedMs": 7916,
+            "gapFastMs": 2887,
+            "log": [
+              [
+                0,
+                1.002
+              ],
+              [
+                0,
+                1.002
+              ],
+              [
+                5.676,
+                2.4
+              ],
+              [
+                8.591,
+                1.002
+              ]
+            ],
+            "overrunMs": 28,
+            "speechFastMs": 0
+          },
+          {
+            "elapsedMs": 8203,
+            "gapFastMs": 2866,
+            "log": [
+              [
+                0,
+                1.002
+              ],
+              [
+                0,
+                1.002
+              ],
+              [
+                5.697,
+                2.4
+              ],
+              [
+                8.583,
+                1.002
+              ]
+            ],
+            "overrunMs": 20,
+            "speechFastMs": 0
+          },
+          {
+            "elapsedMs": 7854,
+            "gapFastMs": 2887,
+            "log": [
+              [
+                0,
+                1.002
+              ],
+              [
+                0,
+                1.002
+              ],
+              [
+                5.676,
+                2.4
+              ],
+              [
+                8.591,
+                1.002
+              ]
+            ],
+            "overrunMs": 28,
+            "speechFastMs": 0
+          }
+        ]
+      },
+      "noisySpeech": {
+        "v2": [
+          {
+            "activeMs": 3680,
+            "fastActiveMs": 2410,
+            "gapFastMs": 2800,
+            "log": [
+              [
+                0.0213,
+                1.002
+              ],
+              [
+                0.0213,
+                1.002
+              ],
+              [
+                1.9001,
+                2.4
+              ],
+              [
+                3.196,
+                1.002
+              ],
+              [
+                3.5905,
+                2.4
+              ],
+              [
+                4.4802,
+                1.002
+              ],
+              [
+                5.1714,
+                2.4
+              ],
+              [
+                5.6631,
+                1.002
+              ],
+              [
+                6.0329,
+                2.4
+              ]
+            ]
+          },
+          {
+            "activeMs": 3680,
+            "fastActiveMs": 2350,
+            "gapFastMs": 2801,
+            "log": [
+              [
+                0,
+                1.002
+              ],
+              [
+                0,
+                1.002
+              ],
+              [
+                1.8989,
+                2.4
+              ],
+              [
+                4.445,
+                1.002
+              ],
+              [
+                5.1765,
+                2.4
+              ],
+              [
+                6.0744,
+                1.002
+              ],
+              [
+                6.4448,
+                2.4
+              ],
+              [
+                7.1394,
+                1.002
+              ],
+              [
+                7.5312,
+                2.4
+              ]
+            ]
+          },
+          {
+            "activeMs": 3680,
+            "fastActiveMs": 2350,
+            "gapFastMs": 2801,
+            "log": [
+              [
+                0,
+                1.002
+              ],
+              [
+                0,
+                1.002
+              ],
+              [
+                1.8989,
+                2.4
+              ],
+              [
+                4.445,
+                1.002
+              ],
+              [
+                5.1767,
+                2.4
+              ],
+              [
+                6.0744,
+                1.002
+              ],
+              [
+                6.4448,
+                2.4
+              ],
+              [
+                7.1394,
+                1.002
+              ],
+              [
+                7.5313,
+                2.4
+              ]
+            ]
+          },
+          {
+            "activeMs": 3680,
+            "fastActiveMs": 2350,
+            "gapFastMs": 2801,
+            "log": [
+              [
+                0,
+                1.002
+              ],
+              [
+                0,
+                1.002
+              ],
+              [
+                1.8989,
+                2.4
+              ],
+              [
+                4.445,
+                1.002
+              ],
+              [
+                5.176,
+                2.4
+              ],
+              [
+                6.0744,
+                1.002
+              ],
+              [
+                6.4448,
+                2.4
+              ],
+              [
+                7.1394,
+                1.002
+              ],
+              [
+                7.5325,
+                2.4
+              ]
+            ]
+          },
+          {
+            "activeMs": 3680,
+            "fastActiveMs": 2350,
+            "gapFastMs": 2801,
+            "log": [
+              [
+                0,
+                1.002
+              ],
+              [
+                0,
+                1.002
+              ],
+              [
+                1.8989,
+                2.4
+              ],
+              [
+                4.445,
+                1.002
+              ],
+              [
+                5.176,
+                2.4
+              ],
+              [
+                6.0744,
+                1.002
+              ],
+              [
+                6.4448,
+                2.4
+              ],
+              [
+                7.1394,
+                1.002
+              ],
+              [
+                7.531,
+                2.4
+              ]
+            ]
+          }
+        ],
+        "v3": [
+          {
+            "activeMs": 3680,
+            "fastActiveMs": 140,
+            "gapFastMs": 2795,
+            "log": [
+              [
+                0.0213,
+                1.002
+              ],
+              [
+                0.0213,
+                1.002
+              ],
+              [
+                1.8901,
+                2.4
+              ],
+              [
+                3.164,
+                1.002
+              ],
+              [
+                5.5179,
+                2.4
+              ],
+              [
+                5.6133,
+                1.002
+              ],
+              [
+                7.6777,
+                2.4
+              ]
+            ]
+          },
+          {
+            "activeMs": 3680,
+            "fastActiveMs": 20,
+            "gapFastMs": 2791,
+            "log": [
+              [
+                0,
+                1.002
+              ],
+              [
+                0,
+                1.002
+              ],
+              [
+                1.8888,
+                2.4
+              ],
+              [
+                3.1249,
+                1.002
+              ],
+              [
+                5.5224,
+                2.4
+              ],
+              [
+                5.5319,
+                1.002
+              ],
+              [
+                7.6824,
+                2.4
+              ]
+            ]
+          },
+          {
+            "activeMs": 3680,
+            "fastActiveMs": 30,
+            "gapFastMs": 2791,
+            "log": [
+              [
+                0,
+                1.002
+              ],
+              [
+                0,
+                1.002
+              ],
+              [
+                1.8888,
+                2.4
+              ],
+              [
+                3.1247,
+                1.002
+              ],
+              [
+                5.5218,
+                2.4
+              ],
+              [
+                5.5359,
+                1.002
+              ],
+              [
+                7.6824,
+                2.4
+              ]
+            ]
+          },
+          {
+            "activeMs": 3680,
+            "fastActiveMs": 30,
+            "gapFastMs": 2791,
+            "log": [
+              [
+                0,
+                1.002
+              ],
+              [
+                0,
+                1.002
+              ],
+              [
+                1.8888,
+                2.4
+              ],
+              [
+                3.127,
+                1.002
+              ],
+              [
+                5.5224,
+                2.4
+              ],
+              [
+                5.531,
+                1.002
+              ],
+              [
+                7.6824,
+                2.4
+              ]
+            ]
+          },
+          {
+            "activeMs": 3680,
+            "fastActiveMs": 20,
+            "gapFastMs": 2791,
+            "log": [
+              [
+                0,
+                1.002
+              ],
+              [
+                0,
+                1.002
+              ],
+              [
+                1.8888,
+                2.4
+              ],
+              [
+                3.1243,
+                1.002
+              ],
+              [
+                5.5217,
+                2.4
+              ],
+              [
+                5.5309,
+                1.002
+              ],
+              [
+                7.6824,
+                2.4
+              ]
+            ]
+          }
+        ]
+      },
+      "listen": {
+        "v2": [
+          {
+            "elapsedMs": 7990,
+            "gapFastMs": 2917,
+            "log": [
+              [
+                0,
+                1.002
+              ],
+              [
+                0,
+                1.002
+              ],
+              [
+                5.646,
+                2.4
+              ],
+              [
+                8.585,
+                1.002
+              ]
+            ],
+            "overrunMs": 22,
+            "speechFastMs": 0
+          }
+        ],
+        "v3": [
+          {
+            "elapsedMs": 7870,
+            "gapFastMs": 2913,
+            "log": [
+              [
+                0.011,
+                1.002
+              ],
+              [
+                0.011,
+                1.002
+              ],
+              [
+                5.65,
+                2.4
+              ],
+              [
+                8.592,
+                1.002
+              ]
+            ],
+            "overrunMs": 29,
+            "speechFastMs": 0
+          }
+        ]
+      }
+    },
+    "earlierOnsets": {
+      "v2": [
+        {
+          "elapsedMs": 12622,
+          "starts": [
+            389,
+            388,
+            381,
+            204,
+            390,
+            405,
+            218,
+            384,
+            391
+          ],
+          "tails": [
+            31,
+            64,
+            43,
+            42,
+            63,
+            61,
+            11,
+            63,
+            47
+          ]
+        },
+        {
+          "elapsedMs": 12562,
+          "starts": [
+            388,
+            388,
+            381,
+            204,
+            397,
+            388,
+            233,
+            399,
+            397
+          ],
+          "tails": [
+            31,
+            64,
+            43,
+            41,
+            28,
+            47,
+            16,
+            69,
+            38
+          ]
+        },
+        {
+          "elapsedMs": 12395,
+          "starts": [
+            389,
+            388,
+            381,
+            204,
+            390,
+            393,
+            237,
+            403,
+            393
+          ],
+          "tails": [
+            31,
+            64,
+            43,
+            41,
+            42,
+            52,
+            21,
+            25,
+            36
+          ]
+        },
+        {
+          "elapsedMs": 12390,
+          "starts": [
+            388,
+            388,
+            381,
+            204,
+            390,
+            405,
+            219,
+            385,
+            391
+          ],
+          "tails": [
+            31,
+            64,
+            43,
+            41,
+            63,
+            61,
+            11,
+            63,
+            47
+          ]
+        },
+        {
+          "elapsedMs": 12376,
+          "starts": [
+            391,
+            388,
+            381,
+            204,
+            390,
+            393,
+            237,
+            403,
+            393
+          ],
+          "tails": [
+            31,
+            64,
+            43,
+            41,
+            42,
+            52,
+            21,
+            25,
+            36
+          ]
+        }
+      ],
+      "v3": [
+        {
+          "elapsedMs": 12873,
+          "starts": [
+            390,
+            389,
+            382,
+            369,
+            395,
+            390,
+            380,
+            383,
+            392
+          ],
+          "tails": [
+            32,
+            29,
+            27,
+            23,
+            32,
+            8,
+            20,
+            14,
+            21
+          ]
+        },
+        {
+          "elapsedMs": 12688,
+          "starts": [
+            389,
+            388,
+            395,
+            370,
+            396,
+            387,
+            382,
+            385,
+            385
+          ],
+          "tails": [
+            31,
+            28,
+            28,
+            23,
+            27,
+            20,
+            21,
+            16,
+            23
+          ]
+        },
+        {
+          "elapsedMs": 12650,
+          "starts": [
+            388,
+            388,
+            392,
+            370,
+            396,
+            387,
+            382,
+            384,
+            384
+          ],
+          "tails": [
+            31,
+            28,
+            28,
+            23,
+            27,
+            19,
+            21,
+            16,
+            23
+          ]
+        },
+        {
+          "elapsedMs": 12684,
+          "starts": [
+            389,
+            388,
+            392,
+            370,
+            396,
+            387,
+            382,
+            384,
+            387
+          ],
+          "tails": [
+            31,
+            28,
+            28,
+            23,
+            27,
+            20,
+            21,
+            16,
+            23
+          ]
+        },
+        {
+          "elapsedMs": 12680,
+          "starts": [
+            388,
+            388,
+            392,
+            370,
+            396,
+            387,
+            382,
+            384,
+            384
+          ],
+          "tails": [
+            31,
+            28,
+            28,
+            23,
+            27,
+            19,
+            21,
+            16,
+            23
+          ]
+        }
+      ]
+    },
+    "popup": {
+      "v2": {
+        "requests": 2,
+        "mounts": 2,
+        "intervalsAtFirstPaint": 6,
+        "nullGetAttributeError": true
+      },
+      "v3": {
+        "requests": 1,
+        "mounts": 1,
+        "intervalsAtFirstPaint": 1,
+        "intervalsAfterTeardown": 0,
+        "pauseResume": true,
+        "disableEnable": true,
+        "navigation": true,
+        "problems": []
+      }
+    }
+  }
+}

@@ -26,8 +26,7 @@ along with Jump Cutter Browser Extension.  If not, see <https://www.gnu.org/lice
   const defaultDocumentTitle = 'Jump Cutter: local video player'; // TODO translate?
   document.title = defaultDocumentTitle;
 
-  type HTMLInputElementTypeFile = HTMLInputElement & { files: NonNullable<HTMLInputElement['files']> };
-  let inputEl: HTMLInputElementTypeFile;
+  let inputEl: HTMLInputElement;
   let videoEl: HTMLVideoElement;
   let objectURL: ReturnType<typeof URL.createObjectURL> | undefined;
 
@@ -35,17 +34,15 @@ along with Jump Cutter Browser Extension.  If not, see <https://www.gnu.org/lice
   // Need this because Svelte's reactivity doesn't appear to work properly with `FileList`.
   let files: File[] = [];
   async function onInputChange() {
-    const numFiles = inputEl.files.length;
-    if (numFiles <= 0) {
+    const selected = inputEl.files;
+    if (!selected?.length) {
       // In case it was un-selected (I think that's the only case when it can happen).
       document.title = defaultDocumentTitle;
       return;
     }
 
-    files = [...files, ...inputEl.files];
-
-    const oldFilesLength = files.length - inputEl.files.length;
-    const firstAddedElementInd = (oldFilesLength - 1) + 1;
+    const firstAddedElementInd = files.length;
+    files = [...files, ...selected];
 
     playFile(firstAddedElementInd);
   }

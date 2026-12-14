@@ -22,7 +22,7 @@ along with Jump Cutter Browser Extension.  If not, see <https://www.gnu.org/lice
 />
 <script lang="ts">
   import { onMount } from 'svelte';
-  import type { SmoothieChart, TimeSeries } from '@wofwca/smoothie';
+  import { SmoothieChart, TimeSeries } from '@wofwca/smoothie';
   import { assertDev, /* SpeedName, */ SpeedName_SILENCE, SpeedName_SOUNDED } from '@/helpers';
   import type {
     StretchInfo, AnyTime as TimeS, MediaTime, AudioContextTime, TimeDelta, AnyTime,
@@ -46,7 +46,6 @@ along with Jump Cutter Browser Extension.  If not, see <https://www.gnu.org/lice
   ;
   export let latestTelemetryRecord: TelemetryRecord | undefined;
   export let volumeThreshold: number;
-  export let loadedPromise: Promise<any>;
   export let widthPx: number;
   export let heightPx: number;
   export let lengthSeconds: number;
@@ -130,16 +129,6 @@ along with Jump Cutter Browser Extension.  If not, see <https://www.gnu.org/lice
     debouncedSetMaxChartValueToBest();
   }
   $: meterMaxValue = volumeThreshold / bestYAxisRelativeVolumeThreshold;
-
-  // TODO perf: `preload` doesn't work on Chromium:
-  // A preload for 'chrome-extension://.../chunks/655.js' is found, but is not used because the request credentials mode does not match. Consider taking a look at crossorigin attribute.
-  // I believe this started happening since the migration to Manifest V3 (1348cd8)
-  // Though it's not happening for `tippy.js`, which we also preload hmm.
-  const smoothieImportP = import(
-    /* webpackPreload: true */
-    /* webpackExports: ['SmoothieChart', 'TimeSeries'] */
-    '@wofwca/smoothie' // TODO replace it with just 'smoothie' when it starts being released.
-  );
 
   type TimeMs = number;
   function sToMs(seconds: TimeS): TimeMs {
@@ -242,10 +231,9 @@ along with Jump Cutter Browser Extension.  If not, see <https://www.gnu.org/lice
     : toUnixTimeMs;
 
   let referenceTelemetry: Parameters<typeof toIntrinsicTime>[1] | undefined;
-  async function initSmoothie() {
-    const { SmoothieChart, TimeSeries } = await smoothieImportP;
+  function initSmoothie() {
     // TODO make all these numbers customizable.
-    smoothie = new SmoothieChart({
+    const chart = new SmoothieChart({
       millisPerPixel, // To be adjusted dynamically
       interpolation: 'step',
       // responsive: true, ?
@@ -279,27 +267,20 @@ along with Jump Cutter Browser Extension.  If not, see <https://www.gnu.org/lice
         }
       },
     });
-    smoothie.streamTo(canvasEl);
-    smoothie.stop();
+    smoothie = chart;
+    chart.streamTo(canvasEl);
+    chart.stop();
 
-    loadedPromise.then(() => {
-      setMaxChartValueToBest();
-      // So it doesn't play the scaling animation.
-      const scaleSmoothing = smoothie!.options.scaleSmoothing;
-      smoothie!.options.scaleSmoothing = 1;
-      smoothie!.render();
-      smoothie!.options.scaleSmoothing = scaleSmoothing;
-    });
-
+    // Only the volume range is used by yRangeFunction. Other series need no bounds timers.
     volumeSeries = new TimeSeries();
-    soundedSpeedSeries = new TimeSeries() as TimeSeriesWithPrivateFields;
-    silenceSpeedSeries = new TimeSeries() as TimeSeriesWithPrivateFields;
-    volumeThresholdSeries = new TimeSeries();
+    soundedSpeedSeries = new TimeSeries({ resetBounds: false }) as TimeSeriesWithPrivateFields;
+    silenceSpeedSeries = new TimeSeries({ resetBounds: false }) as TimeSeriesWithPrivateFields;
+    volumeThresholdSeries = new TimeSeries({ resetBounds: false });
     if (PLOT_STRETCHER_DELAY) {
-      stretcherDelaySeries = new TimeSeries();
+      stretcherDelaySeries = new TimeSeries({ resetBounds: false });
     }
-    stretchSeries = new TimeSeries();
-    shrinkSeries = new TimeSeries();
+    stretchSeries = new TimeSeries({ resetBounds: false });
+    shrinkSeries = new TimeSeries({ resetBounds: false });
     // Order determines z-index
     // WET, see the styles at the bottom of the file and `background: rgb(` in `{#await}` in './App.svelte'.
     const soundedSpeedColor = 'rgba(0, 255, 0, 0.3)';
@@ -425,6 +406,7 @@ along with Jump Cutter Browser Extension.  If not, see <https://www.gnu.org/lice
     };
 
     updateSmoothieVolumeThreshold();
+    onNewTelemetry(latestTelemetryRecord);
 
     const canvasContext = canvasEl.getContext('2d')!;
 
@@ -468,7 +450,8 @@ along with Jump Cutter Browser Extension.  If not, see <https://www.gnu.org/lice
         - time % jumpPeriodMs;
     }
     onJumpPeriodChange = updateOffsetAdjustmentSoChartDoesntJumpImmediately;
-    (function drawAndScheduleAnother() {
+    let frame: number;
+    function drawAndScheduleAnother() {
       if (latestTelemetryRecord) {
         const time = getCurrentTime(latestTelemetryRecord);
         let timeAtChartEdge = time;
@@ -519,7 +502,7 @@ along with Jump Cutter Browser Extension.  If not, see <https://www.gnu.org/lice
 
           // This is a hack to get rid of the fact that smoothie won't `render` if it has been passed the
           // `time` the same as before (actually it would, but only 6 times per second).
-          (smoothie as SmoothieChartWithPrivateFields).lastChartTimestamp = null;
+          (chart as SmoothieChartWithPrivateFields).lastChartTimestamp = null;
         }
 
         // This is a workaround for (apparently) a Chromium bug - on some devices, if a line's points are
@@ -534,11 +517,11 @@ along with Jump Cutter Browser Extension.  If not, see <https://www.gnu.org/lice
         // TODO this is jumpy with `jumpPeriodMs > 0`. Need to also tween `jumpPeriodMs` because it depends on
         // `millisPerPixel`.
         const millisPerPixelTweened = getTweenedMillisPerPixel(jumpPeriodMs > 0 ? 0 : undefined);
-        smoothie.options.millisPerPixel = millisPerPixelTweened;
+        chart.options.millisPerPixel = millisPerPixelTweened;
 
-        const renderTimeBefore = (smoothie as SmoothieChartWithPrivateFields).lastRenderTimeMillis;
-        smoothie.render(canvasEl, timeAtChartEdge);
-        const renderTimeAfter = (smoothie as SmoothieChartWithPrivateFields).lastRenderTimeMillis;
+        const renderTimeBefore = (chart as SmoothieChartWithPrivateFields).lastRenderTimeMillis;
+        chart.render(canvasEl, timeAtChartEdge);
+        const renderTimeAfter = (chart as SmoothieChartWithPrivateFields).lastRenderTimeMillis;
         const canvasRepainted = renderTimeBefore !== renderTimeAfter; // Not true for FPS > 1000.
 
         extrapolatedFor.forEach(dropExtrapolatedData);
@@ -579,8 +562,17 @@ along with Jump Cutter Browser Extension.  If not, see <https://www.gnu.org/lice
         }
       }
 
-      requestAnimationFrame(drawAndScheduleAnother);
-    })();
+      frame = requestAnimationFrame(drawAndScheduleAnother);
+    }
+    const scaleSmoothing = chart.options.scaleSmoothing;
+    chart.options.scaleSmoothing = 1;
+    drawAndScheduleAnother();
+    chart.options.scaleSmoothing = scaleSmoothing;
+    return () => {
+      cancelAnimationFrame(frame);
+      debouncedSetMaxChartValueToBest.cancel();
+      chart.removeTimeSeries(volumeSeries);
+    };
   }
   onMount(initSmoothie);
 

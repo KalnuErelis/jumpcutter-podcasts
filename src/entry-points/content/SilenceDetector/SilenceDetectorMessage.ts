@@ -25,4 +25,16 @@ export const enum SilenceDetectorEventType {
   SILENCE_START,
 }
 
-export type SilenceDetectorMessage = [type: SilenceDetectorEventType, time: AudioContextTime];
+export type DetectorEngine = 'rust' | 'typescript';
+
+export type SilenceDetectorMessage = [type: SilenceDetectorEventType, time: AudioContextTime, generation: number];
+
+export type DetectionSettings = {
+  volumeThreshold: number,
+  inputGain?: number,
+  durationThreshold: number,
+  adaptive: boolean,
+  suspended?: boolean,
+};
+
+export type DetectorOptions = DetectionSettings & { smoothingWindowLength: number, wasmModule?: WebAssembly.Module };

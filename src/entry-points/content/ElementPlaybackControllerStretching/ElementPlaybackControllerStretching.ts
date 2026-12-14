@@ -18,6 +18,7 @@
  * along with Jump Cutter Browser Extension.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+import detectorBytes from '../../../../rust/detector.wasm';
 import { browserOrChrome } from '@/webextensions-api-browser-or-chrome';
 import { audioContext } from '@/entry-points/content/audioContext';
 import {
@@ -31,22 +32,22 @@ import {
   maybeClosestNonNormalSpeed,
   destroyAudioWorkletNode,
   isPlaybackActive,
+  addPlaybackStopListener,
+  addPlaybackResumeListener,
 } from '@/entry-points/content/helpers';
 import type { StretchInfo, AudioContextTime, UnixTime, TimeDelta, MediaTime } from '@/helpers';
 import type { Settings as ExtensionSettings } from '@/settings';
 import { ControllerKind } from '@/settings';
 import type StretcherAndPitchCorrectorNode from './StretcherAndPitchCorrectorNode';
 import { assertDev, SpeedName } from '@/helpers';
-import SilenceDetectorNode, { SilenceDetectorEventType, SilenceDetectorMessage }
+import SilenceDetectorNode, { type DetectorEngine, SilenceDetectorEventType, SilenceDetectorMessage }
   from '@/entry-points/content/SilenceDetector/SilenceDetectorNode';
-import VolumeFilterNode from '@/entry-points/content/VolumeFilter/VolumeFilterNode';
 import type TimeSavedTracker from '@/entry-points/content/TimeSavedTracker';
 import {
   setPlaybackRateAndRememberIt,
   setDefaultPlaybackRateAndRememberIt,
 } from '../playbackRateChangeTracking';
 import { browserHasAudioDesyncBug } from '@/helpers/browserHasAudioDesyncBug';
-import requestIdlePromise from '../helpers/requestIdlePromise';
 
 
 // Assuming normal speech speed. Looked here https://en.wikipedia.org/wiki/Sampling_(signal_processing)#Sampling_rate
@@ -56,19 +57,12 @@ const MAX_MARGIN_BEFORE_INTRINSIC_TIME = 0.5;
 const MIN_SPEED = 0.25;
 const MAX_MARGIN_BEFORE_REAL_TIME = MAX_MARGIN_BEFORE_INTRINSIC_TIME / MIN_SPEED;
 
-const logging = IS_DEV_MODE && false;
-
 type ControllerInitialized =
   Controller
   & { initialized: true }
   & Required<Pick<Controller, 'initialized' | 'audioContext' | '_silenceDetectorNode'
-    | '_analyzerIn' | '_volumeInfoBuffer' | '_lastActualPlaybackRateChange'>>;
+    | '_lastActualPlaybackRateChange'>>;
 type ControllerWithStretcher = Controller & Required<Pick<Controller, '_lookahead' | '_stretcherAndPitch'>>;
-type ControllerLogging = Controller & Required<Pick<Controller, '_log' | '_analyzerOut'>>;
-
-// Not a method so it gets eliminated at optimization.
-const isLogging = (controller: Controller): controller is ControllerLogging => logging;
-
 export type ControllerSettings =
   Pick<
     ExtensionSettings,
@@ -77,6 +71,7 @@ export type ControllerSettings =
     | 'marginBefore'
     | 'marginAfter'
     | 'enableDesyncCorrection'
+    | 'advancedMode'
   > & {
     silenceSpeed: number,
     /**
@@ -95,6 +90,7 @@ export interface TelemetryRecord {
   elementPlaybackActive: boolean,
   contextTime: AudioContextTime,
   inputVolume: number,
+  detectorEngine?: DetectorEngine,
   lastActualPlaybackRateChange: ControllerInitialized['_lastActualPlaybackRateChange'],
   elementVolume: number,
   totalOutputDelay: TimeDelta,
@@ -108,6 +104,26 @@ function isStretcherEnabled(settings: ControllerSettings) {
 }
 
 const getActualPlaybackRateForSpeed = maybeClosestNonNormalSpeed;
+
+// Every stretching controller on this page shares the same audio context.
+let detectorModule: Promise<WebAssembly.Module | undefined> | undefined;
+async function compileDetector() {
+  try {
+    return await WebAssembly.compile(detectorBytes);
+  } catch {
+    // Older engines and pages with restricted WebAssembly can use the JS detector.
+    return undefined;
+  }
+}
+function loadDetector() {
+  return detectorModule ??= Promise.all([
+    audioContext.audioWorklet.addModule(browserOrChrome.runtime.getURL('content/SilenceDetectorProcessor.js')),
+    compileDetector(),
+  ]).then(([, module]) => module).catch(error => {
+    detectorModule = undefined;
+    throw error;
+  });
+}
 
 /**
  * Controls playback rate (and `.currentTime`) of an `HTMLMediaElement` (like the other ones).
@@ -130,10 +146,9 @@ export default class Controller {
   readonly element: HTMLMediaElement;
   settings: ControllerSettings;
   initialized = false;
-  _resolveInitPromise!: (result: Controller) => void;
-  // TODO how about also rejecting it when `init()` throws? Would need to put the whole initialization in the promise
-  // executor?
-  _initPromise = new Promise<Controller>(resolve => this._resolveInitPromise = resolve);
+  private finishInit!: () => void;
+  private initDone = new Promise<void>(resolve => this.finishInit = resolve);
+  private stopping = false;
   // Settings updates that haven't been applied because `updateSettingsAndMaybeCreateNewInstance` was called before
   // `init` finished.
   _pendingSettingsUpdates: ControllerSettings | undefined;
@@ -142,8 +157,9 @@ export default class Controller {
   private _destroyedPromise = new Promise<void>(r => this._resolveDestroyedPromise = r);
   audioContext?: AudioContext;
   _silenceDetectorNode?: SilenceDetectorNode;
-  _analyzerIn?: AnalyserNode;
-  _volumeInfoBuffer?: Float32Array;
+  private inputVolume = 0;
+  private detectorEngine?: DetectorEngine;
+  private levelPending = false;
   /**
    * A delay so that we have some time to process the audio before deciding how to manipulate it.
    * You can imagine that what the `HTMLMediaElement` outputs is at the output of this node,
@@ -159,10 +175,6 @@ export default class Controller {
     name: SpeedName,
   };
   _didNotDoDesyncCorrectionForNSpeedSwitches = 0;
-  _analyzerOut?: AnalyserNode;
-  /* eslint-disable-next-line @typescript-eslint/no-explicit-any */
-  _log?: (msg?: any) => void;
-
   constructor(
     videoElement: HTMLMediaElement,
     controllerSettings: ControllerSettings,
@@ -183,10 +195,21 @@ export default class Controller {
   }
 
   async init(): Promise<this> {
+    try {
+      // Keep native audio intact if the browser refuses the worklet.
+      const wasmModule = await loadDetector();
+      if (!this.stopping) await this.initializeAudio(wasmModule);
+      return this;
+    } catch (error) {
+      this._resolveDestroyedPromise();
+      throw error;
+    } finally {
+      this.finishInit();
+    }
+  }
+
+  private async initializeAudio(wasmModule?: WebAssembly.Module) {
     const element = this.element;
-
-    const toAwait: Array<Promise<void>> = [];
-
     const {
       playbackRate: elementPlaybackRateBeforeInitialization,
       defaultPlaybackRate: elementDefaultPlaybackRateBeforeInitialization,
@@ -198,56 +221,25 @@ export default class Controller {
 
     this.audioContext = audioContext;
 
-    const addWorkletProcessor = (url: string) =>
-      audioContext.audioWorklet.addModule(browserOrChrome.runtime.getURL(url));
-
-    const volumeFilterSmoothingWindowLength = 0.03; // TODO make a setting out of it.
-    const volumeFilterProcessorP = addWorkletProcessor('content/VolumeFilterProcessor.js');
-    const volumeFilterP = volumeFilterProcessorP.then(() => {
-      const volumeFilter = new VolumeFilterNode(
-        audioContext,
-        volumeFilterSmoothingWindowLength,
-        volumeFilterSmoothingWindowLength
-      );
-      this._destroyedPromise.then(() => destroyAudioWorkletNode(volumeFilter));
-      return volumeFilter;
-    });
-    const silenceDetectorP = addWorkletProcessor('content/SilenceDetectorProcessor.js').then(() => {
-      const silenceDetector = new SilenceDetectorNode(audioContext, this._getSilenceDetectorNodeDurationThreshold())
-      this._silenceDetectorNode = silenceDetector;
-      this._destroyedPromise.then(() => destroyAudioWorkletNode(silenceDetector));
-      // So the message handler can no longer be triggered. Yes, I know it's currently being closed anyway on any
-      // AudioWorkletNode destruction a line above, but let's future-prove it.
-      this._destroyedPromise.then(() => silenceDetector.port.close());
-      return silenceDetector;
-    });
-
-    this._analyzerIn = audioContext.createAnalyser();
-    // Using the minimum possible value for performance, as we're only using the node to get unchanged output values.
-    this._analyzerIn.fftSize = 2 ** 5;
-    this._volumeInfoBuffer = new Float32Array(this._analyzerIn.fftSize);
-    // let outVolumeFilter: this extends ControllerLogging ? AudioWorkletNode : undefined;
-    let outVolumeFilterP: Promise<AudioWorkletNode> | undefined;
-    if (isLogging(this)) {
-      outVolumeFilterP = volumeFilterProcessorP.then(() => {
-        const outVolumeFilter = new VolumeFilterNode(
-          audioContext,
-          volumeFilterSmoothingWindowLength,
-          volumeFilterSmoothingWindowLength
-        );
-        this._destroyedPromise.then(() => destroyAudioWorkletNode(outVolumeFilter));
-        return outVolumeFilter;
-      });
-      this._analyzerOut = audioContext.createAnalyser();
+    const options = { ...this.detectionSettings(), smoothingWindowLength: 0.03 };
+    let silenceDetector: SilenceDetectorNode;
+    try {
+      silenceDetector = new SilenceDetectorNode(audioContext, { ...options, wasmModule });
+    } catch (error) {
+      // Some engines cannot clone a compiled module into the audio worklet.
+      if (!wasmModule || (error as Error).name !== 'DataCloneError') throw error;
+      silenceDetector = new SilenceDetectorNode(audioContext, options);
     }
-    // Actually this check is not required as the extension handles marginBefore being 0 and stretcher being enabled
-    // well. This is purely for performance. TODO?
+    this._silenceDetectorNode = silenceDetector;
+    this._destroyedPromise.then(() => destroyAudioWorkletNode(silenceDetector));
+
     if (this.isStretcherEnabled()) {
       this._lookahead = audioContext.createDelay(MAX_MARGIN_BEFORE_REAL_TIME);
       const StretcherAndPitchCorrectorNode = (await import(
         /* webpackExports: ['default'] */
         './StretcherAndPitchCorrectorNode'
       )).default;
+      if (this.stopping) return;
       const maxSpeedToPreserveSpeech = audioContext.sampleRate / MIN_HUMAN_SPEECH_ADEQUATE_SAMPLE_RATE;
       const maxMaginStretcherDelay = MAX_MARGIN_BEFORE_REAL_TIME * (maxSpeedToPreserveSpeech / MIN_SPEED);
       this._stretcherAndPitch = new StretcherAndPitchCorrectorNode(
@@ -311,6 +303,10 @@ export default class Controller {
       element,
       () => audioContext
     );
+    this._destroyedPromise.then(() => {
+      mediaElementSource.disconnect();
+      mediaElementSource.connect(audioContext.destination);
+    });
     let toDestinationChainLastConnectedLink: { connect: (destinationNode: AudioNode) => void }
       = mediaElementSource;
     if (this.isStretcherEnabled()) {
@@ -318,62 +314,50 @@ export default class Controller {
       this._stretcherAndPitch.connectInputFrom(this._lookahead);
       toDestinationChainLastConnectedLink = this._stretcherAndPitch;
     }
-    toAwait.push(volumeFilterP.then(async volumeFilter => {
-      mediaElementSource.connect(volumeFilter);
-      this._destroyedPromise.then(() => {
-        // This is so the next line doesn't throw in case it is already disconnected (e.g. by some other
-        // onDestroyCallback). The spec says this is fine:
-        // https://webaudio.github.io/web-audio-api/#dom-audionode-connect
-        // "Multiple connections with the same termini are ignored."
-        mediaElementSource.connect(volumeFilter);
-        mediaElementSource.disconnect(volumeFilter);
-      });
-      volumeFilter.connect(this._analyzerIn!);
-      const silenceDetector = await silenceDetectorP;
-      await requestIdlePromise({ timeout: 5000 })
-      volumeFilter.connect(silenceDetector);
-    }));
     toDestinationChainLastConnectedLink.connect(audioContext.destination);
 
-    this._destroyedPromise.then(() => {
-      mediaElementSource.disconnect();
-      mediaElementSource.connect(audioContext.destination);
-    });
-
-    if (isLogging(this)) {
-      toAwait.push(outVolumeFilterP!.then(outVolumeFilter => {
-        if (this.isStretcherEnabled()) {
-          this._stretcherAndPitch.connect(outVolumeFilter);
-        } else {
-          mediaElementSource.connect(outVolumeFilter);
+    {
+      // A seek or buffer underrun produces zeroes unrelated to the episode's audio.
+      // Ignore messages still in flight from the old timeline, even after a quick resume.
+      let generation = 0;
+      const reset = () => {
+        silenceDetector.port.postMessage(++generation);
+        if (this._lastActualPlaybackRateChange?.name === SpeedName.SILENCE) {
+          const time = this._setSpeedAndLog(SpeedName.SOUNDED);
+          this._stretcherAndPitch?.onSilenceEnd(time);
         }
-        outVolumeFilter.connect(this._analyzerOut!);
-      }));
-    }
-
-    if (isLogging(this)) {
-      const logArr = [];
-      const logBuffer = new Float32Array(this._analyzerOut.fftSize);
-      this._log = (msg = null) => {
-
-        this._analyzerOut!.getFloatTimeDomainData(logBuffer);
-        const outVol = logBuffer[logBuffer.length - 1];
-        this._analyzerIn!.getFloatTimeDomainData(logBuffer);
-        const inVol = logBuffer[logBuffer.length - 1];
-        logArr.push({
-          msg,
-          t: audioContext.currentTime,
-          // delay: stretcherInitialDelay, // TODO fix this. It's not `initialDelay` it should be `stretcher.delay`
-          speed: element.playbackRate,
-          inVol,
-          outVol,
-        });
-      }
-    }
-
-    toAwait.push(silenceDetectorP.then(silenceDetector => {
-      silenceDetector.port.onmessage = ({ data }: MessageEvent<SilenceDetectorMessage>) => {
-        const [silenceStartOrEnd] = data;
+      };
+      const onVolumeChange = () => {
+        // Chromium includes the player's gain in the measured signal. Forget
+        // samples captured at the old gain, including zeros produced by mute.
+        if (silenceDetector.configure(this.detectionSettings())) reset();
+      };
+      element.addEventListener('volumechange', onVolumeChange);
+      this._destroyedPromise.then(() => element.removeEventListener('volumechange', onVolumeChange));
+      this._destroyedPromise.then(addPlaybackStopListener(element, reset));
+      this._destroyedPromise.then(addPlaybackResumeListener(element, reset));
+      element.addEventListener('seeking', reset);
+      element.addEventListener('seeked', reset);
+      this._destroyedPromise.then(() => {
+        element.removeEventListener('seeking', reset);
+        element.removeEventListener('seeked', reset);
+      });
+      silenceDetector.port.onmessage = ({ data }: MessageEvent<SilenceDetectorMessage | number | DetectorEngine>) => {
+        if (typeof data === 'string') {
+          this.detectorEngine = data;
+          return;
+        }
+        if (typeof data === 'number') {
+          this.inputVolume = data;
+          this.levelPending = false;
+          return;
+        }
+        const [silenceStartOrEnd, , messageGeneration] = data;
+        if (this.stopping || !this.initialized || generation !== messageGeneration || !isPlaybackActive(element)
+          || element.muted || element.volume === 0) return;
+        const wasSilent = this._lastActualPlaybackRateChange?.name === SpeedName.SILENCE;
+        const nowSilent = silenceStartOrEnd === SilenceDetectorEventType.SILENCE_START;
+        if (wasSilent === nowSilent) return;
         let elementSpeedSwitchedAt: AudioContextTime;
         if (silenceStartOrEnd === SilenceDetectorEventType.SILENCE_END) {
           // Keep in mind that we need to do `el.playbackRate =` as fast as possible here in order to not
@@ -446,52 +430,23 @@ export default class Controller {
           }
         }
       }
-      // IDK why, but not doing this causes a pretty solid memory leak when you enable-disable the extension
-      // (like 200 kB per toggle).
-      // Not doint this in `ElementPlaybackControllerCloning/Lookahead.ts` does not appear
-      // to cause a memory leak for some reason.
-      // Doing `this._silenceDetectorNode = null` does not get rid of it, so I think the AudioWorkletNode is the only
-      // thing retaining a reference to the listener. TODO
+      // Drop the callback as well as closing the port so it cannot retain this player.
       this._destroyedPromise.then(() => silenceDetector.port.onmessage = null);
-    }));
-
-    if (isLogging(this)) {
-      const logIntervalId = (setInterval as typeof window.setInterval)(() => {
-        this._log!();
-      }, 1);
-      this._destroyedPromise.then(() => clearInterval(logIntervalId));
     }
 
-    await Promise.all(toAwait);
-    await requestIdlePromise({ timeout: 2000 })
-
     this.initialized = true;
-    this._resolveInitPromise(this);
-
     Object.assign(this.settings, this._pendingSettingsUpdates);
     this._setStateAccordingToNewSettings(this.settings, null);
     delete this._pendingSettingsUpdates;
-
-    return this;
+    // The detector only emits transitions. Connect after applying the real settings
+    // so an initial silence cannot be consumed before the controller is ready.
+    mediaElementSource.connect(silenceDetector);
   }
 
-  /**
-   * Assumes `init()` to has been or will be called (but not necessarily that its return promise has been resolved),
-   * othersie it will never resolve its promise.
-   * TODO make it work when it's false?
-   */
   async destroy(): Promise<void> {
-    // `await this._initPromise` because the `init` function has side-effects (e.g. doing
-    // `elementMediaSource.disconnect()`) (which it should, because it's supposed to CONTROL the element),
-    // so the outside scipt needs to make sure that two `init` methods from two different controllers
-    // don't get executed at the same time for the same element (e.g. if we need to swtich from one controller
-    // type to another).
-    await this._initPromise; // TODO would actually be better to interrupt it if it's still going.
-    assertDev(this.isInitialized());
-
+    this.stopping = true;
+    await this.initDone;
     this._resolveDestroyedPromise();
-
-    // TODO make sure built-in nodes (like gain) are also garbage-collected (I think they should be).
   }
 
   /**
@@ -532,8 +487,7 @@ export default class Controller {
       this._setSpeedAndLog(this._lastActualPlaybackRateChange.name);
     }
 
-    this._silenceDetectorNode.volumeThreshold = this.settings.volumeThreshold;
-    this._silenceDetectorNode.durationThreshold = this._getSilenceDetectorNodeDurationThreshold();
+    this._silenceDetectorNode.configure(this.detectionSettings());
     if (this.isStretcherEnabled()) {
       this._lookahead.delayTime.value = getOptimalLookaheadDelay(
         this.settings.marginBefore,
@@ -569,6 +523,17 @@ export default class Controller {
       }
       return this;
     }
+  }
+
+  private detectionSettings() {
+    const { advancedMode, volumeThreshold } = this.settings;
+    return {
+      suspended: this.element.muted || this.element.volume === 0,
+      adaptive: !advancedMode,
+      durationThreshold: this._getSilenceDetectorNodeDurationThreshold(),
+      volumeThreshold,
+      inputGain: advancedMode ? 1 : this.element.volume,
+    };
   }
 
   private _getSilenceDetectorNodeDurationThreshold() {
@@ -615,8 +580,14 @@ export default class Controller {
   get telemetry(): TelemetryRecord {
     assertDev(this.isInitialized());
 
-    this._analyzerIn.getFloatTimeDomainData(this._volumeInfoBuffer);
-    const inputVolume = this._volumeInfoBuffer[this._volumeInfoBuffer.length - 1];
+    // Only poll while the popup requests telemetry. A suspended context can
+    // have at most one outstanding meter request.
+    if (!this.levelPending && this.audioContext.state === 'running') {
+      this.levelPending = true;
+      if (!this.detectorEngine) this._silenceDetectorNode.port.postMessage('engine');
+      this._silenceDetectorNode.port.postMessage('level');
+    }
+    const inputVolume = this.audioContext.state === 'running' ? this.inputVolume : 0;
 
     const lookaheadDelay = this._lookahead?.delayTime.value ?? 0;
     const stretcherDelay = this._stretcherAndPitch?.stretcherDelay ?? 0;
@@ -639,6 +610,7 @@ export default class Controller {
       elementPlaybackActive: isPlaybackActive(this.element),
       contextTime: this.audioContext.currentTime,
       inputVolume,
+      detectorEngine: this.detectorEngine,
       lastActualPlaybackRateChange: this._lastActualPlaybackRateChange,
       elementVolume: this.element.volume,
       totalOutputDelay: getTotalOutputDelay(

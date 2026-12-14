@@ -34,7 +34,6 @@ import type TimeSavedTracker from './TimeSavedTracker';
 import extensionSettings2ControllerSettings from './helpers/extensionSettings2ControllerSettings';
 import broadcastStatus from './broadcastStatus';
 import once from 'lodash/once';
-import debounce from 'lodash/debounce';
 import {
   mediaElementSourcesMap
 } from '@/entry-points/content/getOrCreateMediaElementSourceAndUpdateMap';
@@ -48,6 +47,10 @@ type SomeController =
   ElementPlaybackControllerStretching
   | ElementPlaybackControllerCloning
   | ElementPlaybackControllerAlwaysSounded;
+
+function controllerKind(controller: SomeController): ControllerKind {
+  return (controller.constructor as ControllerType<ControllerKind>).controllerType;
+}
 
 export type TelemetryMessage =
   SomeController['telemetry']
@@ -135,18 +138,16 @@ async function importAndCreateController<T extends ControllerKind>(
 }
 
 function isElementIneligibleBecauseMuted(el: HTMLMediaElement, settings: Pick<Settings, 'omitMutedElements'>) {
-  return settings.omitMutedElements
-    ? el.muted
-    : false;
+  return settings.omitMutedElements && (el.muted || el.volume === 0);
 }
 
 // type BasicSettings = Pick<Settings, 'omitMutedElements'>;
 export default class AllMediaElementsController {
   activeMediaElement: HTMLMediaElement | undefined;
   activeMediaElementSourceIsCrossOrigin: boolean | undefined;
-  unhandledNewElements = new Set<HTMLMediaElement>();
-  handledElements = new WeakSet<HTMLMediaElement>();
-  private handledMutedElements = new WeakSet<HTMLMediaElement>();
+  private destroyed = false;
+  private mayHaveOtherPlayers = false;
+  private readonly disconnectPorts = new Set<() => void>();
   elementLastActivatedAt: number | undefined;
   controller: SomeController | undefined;
 
@@ -187,6 +188,8 @@ export default class AllMediaElementsController {
     this._destroyedPromise.then(removeListener);
   }
   private destroy() {
+    this.destroyed = true;
+    for (const disconnect of this.disconnectPorts) disconnect();
     this.detachFromActiveElement();
     this._resolveDestroyedPromise();
 
@@ -199,7 +202,8 @@ export default class AllMediaElementsController {
     //
     // Also keep in mind that it's possible to never attached to any elements at all, even if `onNewMediaElements()`
     // has been called (see that function).
-    this.controller?.destroy();
+    void this.controller?.destroy();
+    this.timeSavedTracker = undefined;
     this.controller = undefined;
     this._onDetachFromActiveElement?.();
     this._onDetachFromActiveElement = undefined;
@@ -221,9 +225,8 @@ export default class AllMediaElementsController {
 
     if (Object.keys(newValues).length === 0) return;
 
-    if (this.basicSettings) {
-      // This also saves keys other than `keyof typeof this.basicSettings`. Who asked tho?
-      Object.assign(this.basicSettings, newValues);
+    if (this.basicSettings && newValues.omitMutedElements !== undefined) {
+      this.basicSettings.omitMutedElements = newValues.omitMutedElements;
     }
 
     if (!this.settings) {
@@ -232,41 +235,22 @@ export default class AllMediaElementsController {
       // Might want to refactor this in the future.
       return;
     }
+    const before = extensionSettings2ControllerSettings(this.settings);
     Object.assign(this.settings, newValues);
-    assertDev(this.controller);
-
+    // A settings update can arrive while a different player is loading.
+    const current = this.controller;
+    if (!current) return;
     if (controllerTypeDependsOnSettings.some(key => key in newValues)) {
-      const currentController = this.controller;
-      const el = currentController.element;
-      assertDev(typeof this.activeMediaElementSourceIsCrossOrigin === 'boolean');
-      const newControllerType = getAppropriateControllerType(this.settings, this.activeMediaElementSourceIsCrossOrigin);
-      if (newControllerType !== (currentController.constructor as any).controllerType) {
-        const oldController = currentController;
-        this.controller = undefined;
-        (async () => {
-          await oldController.destroy();
-          assertDev(this.settings);
-          const controller = this.controller = await importAndCreateController(
-            newControllerType,
-            () => [
-              el,
-              // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
-              extensionSettings2ControllerSettings(this.settings!),
-              (...args) => this.onSilenceSkippingSeek?.(...args),
-            ]
-          );
-          controller.init();
-          // Controller destruction is done in `detachFromActiveElement`.
-        })();
+      const expected = getAppropriateControllerType(this.settings, !!this.activeMediaElementSourceIsCrossOrigin);
+      if (expected !== controllerKind(current)) {
+        this.detachFromActiveElement();
+        void this.ensureAttachToElement(current.element);
+        return;
       }
-    } else {
-      // See the `updateSettingsAndMaybeCreateNewInstance` method - `this.controller` may be uninitialized after that.
-      // TODO maybe it would be more clear to explicitly reinstantiate it in this file, rather than in that method?
-      this.controller = this.controller.updateSettingsAndMaybeCreateNewInstance(
-        extensionSettings2ControllerSettings(this.settings) // TODO creating a new object on each settings change? SMH.
-      );
-      // Controller destruction is done in `detachFromActiveElement`.
     }
+    const after = extensionSettings2ControllerSettings(this.settings);
+    const changed = (Object.keys(after) as (keyof typeof after)[]).some(key => before[key] !== after[key]);
+    if (changed) this.controller = current.updateSettingsAndMaybeCreateNewInstance(after);
   }
 
   private onConnect = (port: browser.runtime.Port | chrome.runtime.Port) => {
@@ -276,8 +260,7 @@ export default class AllMediaElementsController {
     switch (port.name) {
       case 'telemetry': {
         let shouldRespondToNextRequest = true;
-        const setShouldRespondToNextRequestToTrue =
-          () => shouldRespondToNextRequest = true;
+        const allowNextRequest = () => shouldRespondToNextRequest = true;
         listener = (msg: unknown) => {
           if (IS_DEV_MODE) {
             if (msg !== 'getTelemetry') {
@@ -285,27 +268,10 @@ export default class AllMediaElementsController {
             }
           }
 
-          if (!shouldRespondToNextRequest) {
-            // This is most usable for the initial page load where the listener
-            // would queue up a lot of messages and they would all fire
-            // almost at the same time.
-            //
-            // Actually, measuring time it takes to execute this function,
-            // It's below 1 ms (yep) 90% of the time, but it might affect
-            // performance indirectly, loading up GC and IPC.
-            //
-            // Would be ideal if the popup didn't send the messages
-            // at all if we didn't respond for a while. I tried to do that,
-            // but it's a bit of a headache to do this
-            // without degrading performance.
-            // Perhaps let's just wait until we get around to switching
-            // to "subscription"-based telemetry.
-            return;
-          }
+          if (!shouldRespondToNextRequest) return;
           shouldRespondToNextRequest = false;
-          // Whichever is faster
-          requestIdleCallbackPolyfill(setShouldRespondToNextRequestToTrue);
-          setTimeout(setShouldRespondToNextRequestToTrue, 200);
+          // Bound pending work to one callback even while the player is busy.
+          requestIdleCallbackPolyfill(allowNextRequest, { timeout: 200 });
 
           if (
             !this.controller?.initialized
@@ -321,7 +287,7 @@ export default class AllMediaElementsController {
             ...this.controller.telemetry,
             sessionTimeSaved: this.timeSavedTracker.timeSavedData,
             lifetimeTimeSaved: this.getLifetimeTimeSaved(),
-            controllerType: (this.controller.constructor as any).controllerType,
+            controllerType: controllerKind(this.controller),
             elementLikelyCorsRestricted,
             // `undefined` for performance.
             elementCurrentSrc: elementLikelyCorsRestricted ? this.activeMediaElement.currentSrc : undefined,
@@ -359,7 +325,14 @@ export default class AllMediaElementsController {
       }
     }
     port.onMessage.addListener(listener);
-    this._destroyedPromise.then(() => port.onMessage.removeListener(listener));
+    const disconnect = () => {
+      port.onMessage.removeListener(listener);
+      port.onDisconnect.removeListener(disconnect);
+      this.disconnectPorts.delete(disconnect);
+      port.disconnect();
+    };
+    this.disconnectPorts.add(disconnect);
+    port.onDisconnect.addListener(disconnect);
   }
   private _addOnConnectListener() {
     browserOrChrome.runtime.onConnect.addListener(this.onConnect);
@@ -411,6 +384,7 @@ export default class AllMediaElementsController {
       return;
     }
     if (this.activeMediaElement) {
+      if (!this.activeMediaElement.paused) this.mayHaveOtherPlayers = true;
       this.detachFromActiveElement();
     }
     this.activeMediaElement = el;
@@ -434,9 +408,33 @@ export default class AllMediaElementsController {
     // in the line above after the `detachFromActiveElement` call.
     onDetach(() => this.activeMediaElement = undefined);
 
+    const attachment = this._onDetachFromActiveElement;
+    const current = () => !this.destroyed && this._onDetachFromActiveElement === attachment;
     await this.ensureLoadSettings();
+    if (!current()) return;
     assertDev(this.settings)
 
+    const settings = this.settings;
+    const restoreOtherPlayer = () => {
+      if (!this.mayHaveOtherPlayers || !current()) return;
+      if (!el.paused && !isElementIneligibleBecauseMuted(el, settings)) return;
+      // Only look for a fallback when a player displaced another playing video.
+      // Keep no strong references to discarded previews.
+      const selector = settings.applyTo === 'videoOnly' ? 'video'
+        : settings.applyTo === 'audioOnly' ? 'audio' : 'video,audio';
+      const other = Array.from(document.querySelectorAll<HTMLMediaElement>(selector))
+        .find(candidate => candidate !== el && !candidate.paused
+          && !isElementIneligibleBecauseMuted(candidate, settings)
+          && candidate.readyState >= HTMLMediaElement.HAVE_METADATA);
+      if (other) void this.ensureAttachToElement(other);
+      else this.mayHaveOtherPlayers = false;
+    };
+    el.addEventListener('pause', restoreOtherPlayer);
+    el.addEventListener('volumechange', restoreOtherPlayer);
+    onDetach(() => {
+      el.removeEventListener('pause', restoreOtherPlayer);
+      el.removeEventListener('volumechange', restoreOtherPlayer);
+    });
     const elCrossOrigin = this.activeMediaElementSourceIsCrossOrigin = isSourceCrossOrigin(el);
     const onMaybeSourceChange = () => {
       this.activeMediaElementSourceIsCrossOrigin = isSourceCrossOrigin(el);
@@ -461,10 +459,16 @@ export default class AllMediaElementsController {
         (...args) => this.onSilenceSkippingSeek?.(...args),
       ]
     ).then(async controller => {
+      if (!current()) return false;
       this.controller = controller;
       await controller.init();
-      // Controller destruction is done in `detachFromActiveElement`.
-      return controller;
+      return current();
+    }).catch(error => {
+      if (current()) {
+        this.detachFromActiveElement();
+        console.warn('Jump Cutter could not attach to this player. Keeping native playback.', error);
+      }
+      return false;
     });
 
     let hotkeyListenerP;
@@ -487,7 +491,7 @@ export default class AllMediaElementsController {
     // TODO an option to disable it.
     const timeSavedTrackerPromise = (async () => {
       const TimeSavedTracker = (await TimeSavedTrackerPromise).default
-      await controllerP; // It doesn't make sense to measure its effectiveness if it hasn't actually started working yet.
+      if (!await controllerP || !current()) return;
       const timeSavedTracker = this.timeSavedTracker = new TimeSavedTracker(
         el,
         // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
@@ -512,9 +516,7 @@ export default class AllMediaElementsController {
       (async () => {
         const startTrackingLifetimeTimeSaved = (await importP).default
         const TimeSavedTracker = (await TimeSavedTrackerPromise).default
-        await controllerP; // Same as above
-        // Note that this will delay all telemetry.
-        await requestIdlePromise({ timeout: 10_000 })
+        if (!await controllerP || !current()) return;
 
         const {
           getLifetimeTimeSaved,
@@ -678,30 +680,32 @@ export default class AllMediaElementsController {
 
     // TODO feat: don't require page reload for this settings change
     // to take effect.
-    let sendingTimeSavedMessagesForBadgeP: undefined | Promise<void>
     if (this.settings.badgeWhatSettingToDisplayByDefault === 'timeSaved') {
-      sendingTimeSavedMessagesForBadgeP = (async () => {
+      void (async () => {
         const startSendingTimeSavedMessagesForBadge = (await import(
           /* webpackExports: ['startSendingTimeSavedMessagesForBadge'] */
           './badgeTimeSaved'
         )).startSendingTimeSavedMessagesForBadge;
-        await requestIdlePromise({ timeout: 20_000 })
+        const tracker = await timeSavedTrackerPromise;
+        if (!tracker) return;
+        await requestIdlePromise({ timeout: 20_000 });
+        if (!current()) return;
 
         await startSendingTimeSavedMessagesForBadge(
           el,
           this.settings!,
           addOnStorageChangedListener,
-          timeSavedTrackerPromise,
+          Promise.resolve(tracker),
           onDetach
         );
       })();
     }
 
-    await controllerP;
+    if (!await controllerP) return;
     hotkeyListenerP && await hotkeyListenerP;
     await timeSavedTrackerPromise;
-    sendingTimeSavedMessagesForBadgeP && await sendingTimeSavedMessagesForBadgeP
 
+    if (!current()) return;
     this.ensureAddOnConnectListener();
     // Not doing this at the beginning of the function, beside `this.activeMediaElement = el;` because the popup
     // considers that `elementLastActivatedAt !== undefined` means that it's free to connect, but
@@ -710,117 +714,18 @@ export default class AllMediaElementsController {
     this.broadcastStatus();
   }
 
-  private ensureAttachToEventTargetElementIfEligible = async (e: Event) => {
-    await this.basicSettingsP;
-    assertDev(this.basicSettings);
-
-    const el = e.target as HTMLMediaElement;
-    if (!isElementIneligibleBecauseMuted(el, this.basicSettings)) {
-      this.ensureAttachToElement(el);
+  public async onNewMediaElements(...elements: HTMLMediaElement[]): Promise<void> {
+    const settings = await this.basicSettingsP;
+    if (this.destroyed) return;
+    const eligible = elements.filter(el => el.isConnected
+      && !isElementIneligibleBecauseMuted(el, settings)
+      && el.readyState >= HTMLMediaElement.HAVE_METADATA);
+    const active = eligible.find(el => !el.paused);
+    if (active) {
+      await this.ensureAttachToElement(active);
+    } else if (!this.activeMediaElement) {
+      const resumed = eligible.find(el => el.currentTime > 0 && el.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA);
+      if (resumed) await this.ensureAttachToElement(resumed);
     }
-  }
-  // private ensureAttachToEventTargetElementIfGotUnmutedAndIsPlayingAndOmitMutedIsTrue = async (e: Event) => {
-  private onvolumechange = async (e: Event) => {
-    const el = e.target as HTMLMediaElement;
-
-    // I think the fact that the element was muted when we attached the 'volumechange' listener and the
-    // listener got invoked doesn't necessarily mean that it's now not muted, because it may get
-    // unmuted and then muted again in the same event loop cycle, so we need to check `el.muted`
-    // in addition to `handledMutedElements.has(el)`.
-    const gotUnmuted = this.handledMutedElements.has(el) && !el.muted;
-    this.handledMutedElements.delete(el);
-
-    if (gotUnmuted && !el.paused) {
-      await this.basicSettingsP;
-      assertDev(this.basicSettings);
-      if (this.basicSettings.omitMutedElements) {
-        this.ensureAttachToElement(el);
-      }
-    }
-  }
-  private handleNewElements(basicSettings: Exclude<typeof this.basicSettings, undefined>) {
-    const newElements = this.unhandledNewElements;
-    this.unhandledNewElements = new Set();
-
-    for (const el of newElements) {
-      if (this.handledElements.has(el)) {
-        continue;
-      }
-      this.handledElements.add(el);
-
-      // Make the active element the one that got started last.
-      // Why not 'play'? See the comment about `el.readyState` below.
-      el.addEventListener('playing', this.ensureAttachToEventTargetElementIfEligible, { passive: true });
-      this._destroyedPromise.then(() => el.removeEventListener('playing', this.ensureAttachToEventTargetElementIfEligible));
-
-      if (el.muted) {
-        this.handledMutedElements.add(el);
-      }
-      el.addEventListener('volumechange', this.onvolumechange, { passive: true });
-      this._destroyedPromise.then(() => el.removeEventListener('volumechange', this.onvolumechange));
-
-      // TODO should we detach when it gets muted again? Maybe make a separate option for this?
-      // Or should we maybe move this logic to the Controller?
-
-      // TODO also react to settings changes, e.g. if `omitMutedElements` becomes false, attach to a muted one?
-    }
-
-    const eligibleForAttachmentElements: HTMLMediaElement[] = [];
-    newElements.forEach(el => {
-      if (!isElementIneligibleBecauseMuted(el, basicSettings)) {
-        eligibleForAttachmentElements.push(el);
-      }
-    })
-
-    // Attach to the first new element that is not paused, even if we're already attached to another.
-    // The thoguht process is like this - if such an element has been inserted, it is most likely due to the user
-    // wanting to switch his attention to it (e.g. pressing the "play" button on a custom media player, or scrolling
-    // a page with an infinite scroll with autoplaying videos).
-    // It may be that the designer of the website is an asshole and inserts new media elements whenever he feels like
-    // it, or I missed some other common cases. TODO think about it.
-    for (const el of eligibleForAttachmentElements) {
-      if (!el.paused) {
-        this.ensureAttachToElement(el);
-        break;
-      }
-    }
-    // Useful when the extension is disabled at first, then the user pauses the video to give himself time to enable it.
-    if (!this.activeMediaElement) {
-      for (const el of eligibleForAttachmentElements) {
-        if (
-          el.currentTime > 0
-          // It is possilble for an element to have `currentTime > 0` while having its `readyState === HAVE_NOTHING`.
-          // For example, this can happen if a website resumes playback from where the user stopped watching it on
-          // another occasion (e.g. Odysee). Or with streams. This is mostly to ensure that we don't attach to
-          // an element until its `currentSrc` is set to check if it cross-origin or not.
-          // If this happens, we'll attach to it later, on a 'playing' event.
-          // How about move this condition to `isElementIneligible` in order to also check it before
-          // every other call to `ensureAttach`. Or make `ensureAttach` an async function
-          // that awaits for the element to become ready. Don't forget to cancel the attachment
-          // if it was called again with a new element.
-          && el.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA
-        ) {
-          this.ensureAttachToElement(el);
-          break;
-        }
-      }
-    }
-    // Otherwise it seems that the only benefit of attaching to some other element is that it can be started with a
-    // pause/unpause hotkey.
-  }
-  private debouncedHandleNewElements = debounce(this.handleNewElements, 0, { maxWait: 3000 });
-  /**
-   * Calling with the same element multiple times is fine, calling multiple times on the same tick is fine.
-   * Order in which elements are passed in fact matters, but in practice not very much.
-   */
-  public onNewMediaElements(...newElements: HTMLMediaElement[]): void {
-    newElements.forEach(el => this.unhandledNewElements.add(el));
-    // TODO actually we don't currently have to await for `this.basicSettingsP` if the element is not muted,
-    // so something like `isPotentiallyIneligibleForAttachment` would do in that case. It would probably
-    // unreasonably complicate the code a lot though.
-    this.basicSettingsP.then(() => {
-      assertDev(this.basicSettings);
-      this.debouncedHandleNewElements(this.basicSettings);
-    })
   }
 }
